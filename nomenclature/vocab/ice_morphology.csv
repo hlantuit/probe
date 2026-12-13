@@ -1,0 +1,45 @@
+attribute,value,label,rule,source
+bubble_type,ROUND,round,,AND2026 Table 2
+bubble_type,TUBULAR,tubular,give width and length,AND2026 Table 2
+bubble_type,IRREGULAR,irregular,give width and length,AND2026 Table 2
+bubble_type,NONE,none,,AND2026 Table 2
+bubble_size,VF,very fine,<0.5 mm (diameter),AND2026 Table 2
+bubble_size,F,fine,0.5-<1 mm,AND2026 Table 2
+bubble_size,M,medium,1-<3 mm,AND2026 Table 2
+bubble_size,CO,coarse,3-<5 mm,AND2026 Table 2
+bubble_size,L,large,5-<10 mm,AND2026 Table 2
+bubble_size,XL,extremely large,>10 mm,AND2026 Table 2
+bubble_length,S,short,<3 mm (tubular/irregular),AND2026 Table 2
+bubble_length,M,medium,3-<10 mm,AND2026 Table 2
+bubble_length,L,long,10-<30 mm,AND2026 Table 2
+bubble_length,XL,extremely long,>30 mm,AND2026 Table 2
+bubble_distribution,HOM,homogeneous,bubbles uniformly distributed,AND2026 Table 2
+bubble_distribution,HET_NR,heterogeneous non-random,aligned / predictable / locally organized,AND2026 Table 2
+bubble_distribution,HET_R,heterogeneous random,no predictable pattern,AND2026 Table 2
+bubble_abundance,FEW,few,0-10 %,AND2026 Table 2
+bubble_abundance,COMMON,common,10-20 %,AND2026 Table 2
+bubble_abundance,MANY,many,20-30 %,AND2026 Table 2
+bubble_orientation,VERT,vertical,,AND2026 Table 2
+bubble_orientation,INCL,inclined,,AND2026 Table 2
+bubble_orientation,HORIZ,horizontal,,AND2026 Table 2
+bubble_orientation,RAND,random,,AND2026 Table 2
+ice_clarity,CLEAR,clear,,"AND2026 Table 3; PJ1963 Table II 'Clear ice: transparent, moderate number of air bubbles'"
+ice_clarity,OPAQUE,opaque,,AND2026 Table 3 (PJ1963 'cloudy': relatively opaque but sound and non-pervious)
+ice_colour,WHITE,white,,AND2026 Table 3
+ice_colour,GRAY,gray,,AND2026 Table 3
+ice_colour,BROWN,brown,,"AND2026 Table 3 ('Brown, etc.')"
+ice_inclusion,MINERAL,mineral,estimate size/shape/abundance like bubbles,AND2026 Table 3
+ice_inclusion,ROCK,rock,,AND2026 Table 3
+ice_inclusion,ORGANIC,organic,,AND2026 Table 3
+foliation_orientation,VERT,vertical,,AND2026 Table 3
+foliation_orientation,HORIZ,horizontal,,AND2026 Table 3
+foliation_orientation,INCL,inclined,,AND2026 Table 3
+foliation_spacing_mm,NUM,numerical estimate (mm),,AND2026 Table 3
+ice_hardness,HARD,hard,"of the mass, not crystals",PJ1963 Table I C
+ice_hardness,SOFT,soft,,PJ1963 Table I C
+ice_structure_pj,CLEAR,clear,,PJ1963 Table I C / Table II
+ice_structure_pj,CLOUDY,cloudy,"relatively opaque (air bubbles or other reasons), sound and non-pervious",PJ1963 Table II
+ice_structure_pj,POROUS,porous,numerous interconnected voids,PJ1963 Table II
+ice_structure_pj,CANDLED,candled,"rotted into long, loosely bonded columnar crystals",PJ1963 Table II
+ice_structure_pj,GRANULAR,granular,coarse equidimensional weakly bonded crystals,PJ1963 Table II
+ice_structure_pj,STRATIFIED,stratified,,PJ1963 Table I C

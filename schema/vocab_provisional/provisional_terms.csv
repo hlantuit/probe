@@ -1,0 +1,102 @@
+slot,code,label,canonical_unit,family,note
+material_type,ice,ground ice (any genetic type),,,PROVISIONAL placeholder until nomenclature/vocab exists
+material_type,meltwater,meltwater of a thawed ice sample,,,PROVISIONAL
+material_type,pore_water,pore water extracted from frozen sediment,,,PROVISIONAL
+material_type,bulk_frozen_sediment,frozen sediment with its ice (bulk core material),,,PROVISIONAL
+material_type,sediment,mineral sediment / soil,,,PROVISIONAL
+material_type,peat,peat / organic soil,,,PROVISIONAL
+material_type,plant_macrofossil,plant macro remains (dated fraction),,,PROVISIONAL
+material_type,surface_water,surface water,,,PROVISIONAL
+ice_type,ice_wedge,wedge ice,,,PROVISIONAL (agent 1 owns genetic ice types)
+ice_type,massive_ice,massive ice (genesis unspecified),,,PROVISIONAL
+ice_type,buried_glacier_ice,buried (basal) glacier ice - genetic interpretation,,,PROVISIONAL
+ice_type,buried_lake_ice,buried lake ice - genetic interpretation,,,PROVISIONAL
+ice_type,segregated_ice,segregated / intrasedimental ice,,,PROVISIONAL
+ice_type,intrasedimental_ice,intrasedimental ice (as used by Fritz et al. 2011),,,PROVISIONAL
+sampling_feature_type,core,core / borehole with recovered core,,,PROVISIONAL
+sampling_feature_type,borehole,borehole log (engineering),,,PROVISIONAL
+sampling_feature_type,exposure,natural exposure / cliff section,,,PROVISIONAL
+sampling_feature_type,thaw_slump_headwall,retrogressive thaw slump headwall exposure,,,PROVISIONAL
+sampling_feature_type,transect_horizontal,horizontal sampling transect (e.g. across an ice wedge),,,PROVISIONAL
+sampling_feature_type,transect_vertical,vertical sampling transect,,,PROVISIONAL
+sampling_feature_type,ice_body,an ice wedge or massive-ice body sampled as a unit,,,PROVISIONAL
+sampling_feature_type,grab_locality,locality of grab samples without further structure,,,PROVISIONAL
+sampling_feature_type,pit,soil pit / active-layer pit,,,PROVISIONAL
+sampling_feature_type,literature_site_record,site known only from a compilation or paper,,,PROVISIONAL
+sampling_device,rotary_core_drill,rotary core drilling,,,PROVISIONAL
+sampling_device,hand_ice_drill,hand ice drill / ice screw,,,PROVISIONAL
+sampling_device,chain_saw,chain saw,,,PROVISIONAL
+sampling_device,hand_sampling,sampling by hand (knife / axe / hammer),,,PROVISIONAL
+sampling_device,sipre_corer,SIPRE corer,,,PROVISIONAL
+sampling_device,soil_sampling_ring,soil sampling ring (fixed volume),,,PROVISIONAL
+sampling_device,hole_saw_subsampling,laboratory hole-saw subsampling of a core,,,PROVISIONAL
+sampling_device,grab_engineering,grab sample from drill cuttings (disturbed),,,PROVISIONAL
+sampling_device,crrel_core,CRREL core barrel (undisturbed),,,PROVISIONAL
+sampling_device,unknown,not stated,,,PROVISIONAL
+location_accuracy,gps_survey,GPS / GNSS position stated <= 10 m,,,PROVISIONAL
+location_accuracy,gps_handheld,handheld GPS (unspecified accuracy),,,PROVISIONAL
+location_accuracy,map_derived,read from a map,,,PROVISIONAL
+location_accuracy,rounded_coordinates,coordinates rounded to few decimals in the source,,,PROVISIONAL
+location_accuracy,place_name_only,only a place name / description,,,PROVISIONAL
+licence,CC-BY-3.0,Creative Commons Attribution 3.0,,,PROVISIONAL
+licence,CC-BY-4.0,Creative Commons Attribution 4.0,,,PROVISIONAL
+licence,GSC-EUA-2009,Geological Survey of Canada end-user agreement (2009 CD-ROM),,,PROVISIONAL - restrictive; see REPORT
+licence,publisher_copyright,journal article under publisher copyright (facts extracted),,,PROVISIONAL
+variable,d18O_water,delta 18O of water/ice,permil_VSMOW,water_chemistry_isotopes,PROVISIONAL
+variable,dD_water,delta D of water/ice,permil_VSMOW,water_chemistry_isotopes,PROVISIONAL
+variable,d_excess,deuterium excess,permil,water_chemistry_isotopes,PROVISIONAL
+variable,dD_d18O_slope,slope of dD vs d18O regression,dimensionless,water_chemistry_isotopes,PROVISIONAL
+variable,dD_d18O_intercept,intercept of dD vs d18O regression,permil,water_chemistry_isotopes,PROVISIONAL
+variable,dD_d18O_r2,R2 of dD vs d18O regression,dimensionless,water_chemistry_isotopes,PROVISIONAL
+variable,ec_water,electrical conductivity of water,uS_per_cm,water_chemistry_isotopes,PROVISIONAL
+variable,ph_water,pH of water,pH,water_chemistry_isotopes,PROVISIONAL
+variable,doc_water,dissolved organic carbon,mg_per_L,organic_carbon,PROVISIONAL
+variable,dic_water,dissolved inorganic carbon,mg_per_L,water_chemistry_isotopes,PROVISIONAL
+variable,chloride_water,Cl- in water,mg_per_L,water_chemistry_isotopes,PROVISIONAL
+variable,sulfate_water,SO4 2- in water,mg_per_L,water_chemistry_isotopes,PROVISIONAL
+variable,nitrate_water,NO3- in water,mg_per_L,water_chemistry_isotopes,PROVISIONAL
+variable,bicarbonate_water,HCO3- in water,mg_per_L,water_chemistry_isotopes,PROVISIONAL
+variable,calcium_water,Ca2+ in water,mg_per_L,water_chemistry_isotopes,PROVISIONAL
+variable,potassium_water,K+ in water,mg_per_L,water_chemistry_isotopes,PROVISIONAL
+variable,magnesium_water,Mg2+ in water,mg_per_L,water_chemistry_isotopes,PROVISIONAL
+variable,sodium_water,Na+ in water,mg_per_L,water_chemistry_isotopes,PROVISIONAL
+variable,toc_mass_fraction,total organic carbon of solids,percent,organic_carbon,PROVISIONAL
+variable,tn_mass_fraction,total nitrogen of solids,percent,organic_carbon,PROVISIONAL
+variable,tc_mass_fraction,total carbon of solids,percent,organic_carbon,PROVISIONAL
+variable,tic_mass_fraction,total inorganic carbon of solids,percent,organic_carbon,PROVISIONAL
+variable,ts_mass_fraction,total sulfur of solids,percent,sediment,PROVISIONAL
+variable,c_n_ratio,TOC/TN mass ratio,dimensionless,organic_carbon,PROVISIONAL
+variable,d13C_org,delta 13C of organic carbon,permil_VPDB,organic_carbon,PROVISIONAL
+variable,hydrogen_index,Rock-Eval hydrogen index,mg_per_g,organic_carbon,PROVISIONAL
+variable,oxygen_index,Rock-Eval oxygen index,mg_per_g,organic_carbon,PROVISIONAL
+variable,dry_bulk_density,dry bulk density,g_per_cm3,sediment,PROVISIONAL
+variable,magnetic_susceptibility_vol,volume magnetic susceptibility,1e-6_SI,sediment,PROVISIONAL
+variable,water_content_dry_basis_as_labelled,"water content labelled 'dry mass' by the source (basis questionable, see qc)",percent,cryostratigraphy,PROVISIONAL
+variable,gravimetric_water_content_dry_basis,gravimetric moisture content (% of dry mass),percent,cryostratigraphy,PROVISIONAL
+variable,volumetric_water_content,volumetric water content (% of volume),percent,cryostratigraphy,PROVISIONAL
+variable,water_mass_per_volume,water mass per sample volume,g_per_cm3,cryostratigraphy,PROVISIONAL
+variable,visible_ice_volume_fraction,visible ice estimated by volume,percent,cryostratigraphy,PROVISIONAL
+variable,porewater_salinity,pore-water salinity,g_per_kg,geotechnical_thermal,PROVISIONAL
+variable,liquid_limit,Atterberg liquid limit,percent,geotechnical_thermal,PROVISIONAL
+variable,plastic_limit,Atterberg plastic limit,percent,geotechnical_thermal,PROVISIONAL
+variable,mercury_total_solid,total mercury in solids,ng_per_g,contaminants,PROVISIONAL
+variable,c14_age_conventional,conventional radiocarbon age,yr_BP,geochronology,PROVISIONAL
+variable,grain_size_mean,mean grain size,um,sediment,PROVISIONAL
+variable,sample_count,number of samples summarised,count,meta,PROVISIONAL
+variable,pollen_concentration,total pollen concentration,count_per_cm3,palaeoecology,PROVISIONAL
+location_accuracy,precise_method_unstated,"coordinates given with >=4 decimals, positioning method not stated",,,"PROVISIONAL; class-default radius 100 m is a CONVENTION pending PI decision"
+licence,OGL-Canada,Open Government Licence - Canada,,,PROVISIONAL
+variable,bulk_density_unspecified,"bulk density, wet/dry basis not stated by the source",g_per_cm3,sediment,PROVISIONAL
+variable,u_th_age,U/Th (230Th/U) age,yr_BP,geochronology,PROVISIONAL (audit 2026-10-16): PANGAEA 'Age dated' columns whose METHOD is U/Th; previously stored as radiocarbon_age
+variable,pb210_age,210Pb (or 137Cs) age,yr_BP,geochronology,PROVISIONAL (audit 2026-10-16): lead-210 / caesium-137 chronology ages; previously stored as radiocarbon_age
+variable,age_unspecified,"Age, dating method not stated",yr_BP,geochronology,PROVISIONAL (audit 2026-10-16): 'Age dated' with no method that cannot be radiocarbon (beyond 60 ka or stated non-14C)
+variable,pollen_percentage,Pollen taxon percentage,percent,palaeoecology,PROVISIONAL (audit 2026-10-16): taxon share of the pollen sum (was stored under pollen_taxon_count)
+variable,cn_ratio_unspecified,"C/N ratio, mass or atomic basis not stated and not testable",dimensionless,organic_carbon,PROVISIONAL (audit 2026-10-16): a C/N column that does not say molar and has no TOC/TN on the same samples to test it against
+variable,element_concentration_dissolved,"Dissolved element concentration in water, meltwater or pore water",ug_per_L,water_chemistry_isotopes,PROVISIONAL (audit 2026-10-16): trace and major elements measured in water (µg/l, mg/l); element_concentration stays for solids (µg/g)
+variable,fines_fraction_uscs,"Fines (silt + clay), passing the No. 200 sieve (<0.075 mm)",percent,sediment,"PROVISIONAL 2026-10-23 (audit R3-01): geotechnical tables (GSC OF 4924, Yukon) that give one value for silt and clay together; dry mass basis"
+variable,gravel_fraction_uscs,"Gravel retained on the No. 4 sieve (>4.75 mm, USCS/ASTM D2487)",percent,sediment,PROVISIONAL 2026-10-23 (audit R3-02): not the >2 mm gravel of gravel_fraction
+variable,sand_fraction_uscs,"Sand between the No. 200 and No. 4 sieves (0.075-4.75 mm, USCS/ASTM D2487)",percent,sediment,PROVISIONAL 2026-10-23 (audit R3-02): not the 0.063-2 mm sand of sand_fraction
+variable,ice_content_gravimetric_wet,"Ice (total water) mass per total wet mass of the frozen sample, x100; cannot exceed 100",percent,cryostratigraphy,PROVISIONAL 2026-10-23 (audit P3-04): AWI absolute ice content wt% and other wet-basis gravimetric ice contents
+variable,organic_carbon_from_loi,Organic carbon estimated from loss on ignition (conversion factor as stated by the source),percent,organic_carbon,"PROVISIONAL 2026-10-23 (audit R3-06): an LOI-based SOC estimate, not a measured TOC"
+variable,tc_tn_ratio_mass,"TC/TN ratio (mass), total carbon over total nitrogen",dimensionless,organic_carbon,"PROVISIONAL 2026-10-24 (audit R4, PI column check HC057): a C/N column that equals TC/TN by mass on samples without TOC (PANGAEA 832973); not a TOC/TN ratio when carbonate is present"
+variable,organic_nitrogen,Organic nitrogen content,percent,organic_carbon,"PROVISIONAL 2026-10-24 (audit R4, pangaea_042/109): PANGAEA 'Nitrogen, organic' (N org, 818008); dry mass basis; partner of a C/N column when no TN is given"

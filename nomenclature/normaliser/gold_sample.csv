@@ -1,0 +1,253 @@
+id,split,source,column,field_hint,raw
+S03178,dev,ADC,layer,layer,IL s+p
+S03177,dev,ADC,layer,layer,"IL, silt"
+S03190,dev,ADC,layer,layer,ALF p+s
+S03345,dev,GOSTR58325,type,cryostructure,Корковая
+S03346,dev,GOSTR58325,type,cryostructure,"Порфировая, пятнистая"
+S03285,dev,GSC_OF6041,ICE_COMMENTS,description,Temperature readings taken on 24-09-2007 indicate the borehole is frozen from 2.366 m to 8.0 m.
+S03271,dev,GSC_OF6041,ICE_COMMENTS,description,With excess unfrozen water
+S03289,dev,GSC_OF6041,ICE_COMMENTS,description,Ice rich zones Vx up to 10-20% spaced approximately 1 to 1.5 m apart
+S03266,dev,GSC_OF6041,GR_ICE_DES,nrc_code,Vx
+S03265,dev,GSC_OF6041,GR_ICE_DES,nrc_code,Vr
+S03417,dev,IRYP2,stratigrap,description,yedoma
+S03416,dev,IRYP2,stratigrap,description,Yedoma
+S00015,dev,PANGAEA,Cryostructures,cryostructure,"Thick layered and suspended, locally basal; visible ice content 60-70 %; soil looks like a layered cake after thawing of ice layers"
+S00337,dev,PANGAEA,Cryostructures,cryostructure,"ice-rich, banded"
+S00075,dev,PANGAEA,Ground ice cryostructure,cryostructure,horizontal lenses up to 2 cm
+S00095,dev,PANGAEA,Ground ice cryostructure,cryostructure,chaotic ice lenses 19-21 cm (partly reticulated)
+S00215,dev,PANGAEA,Cryostructures,cryostructure,Thawed
+S00043,dev,PANGAEA,Ground ice cryostructure,cryostructure,"chaotic/reticulated ice bands, 1 mm width"
+S00051,dev,PANGAEA,Ground ice cryostructure,cryostructure,micro lenticular
+S00016,dev,PANGAEA,Cryostructures,cryostructure,Medium cross-laminated within 1.0-1.8 m; lenticular-layered within 1.8-2.4 m; fine and medium lenticular within 2.1-2.4 m
+S00076,dev,PANGAEA,Ground ice cryostructure,cryostructure,">80 % boundary ice-wedge sediment, side; few bubbles"
+S00124,dev,PANGAEA,Cryostructures,cryostructure,Lenticular
+S00036,dev,PANGAEA,Ground ice cryostructure,cryostructure,"horizontal lenses up to 1 cm length, 1 mm thick"
+S00253,dev,PANGAEA,Cryostructures (Visual description),cryostructure,Massive in the upper part and layered in the lower part
+S00326,dev,PANGAEA,Cryostructures,cryostructure,Vertically layered ice of the central stock deposit
+S00241,dev,PANGAEA,Cryostructures (Visual description),cryostructure,Curved layered
+S00038,dev,PANGAEA,Ground ice cryostructure,cryostructure,-
+S00065,dev,PANGAEA,Ground ice cryostructure,cryostructure,vertical bands; horizontal bands in between (o.5 cm wide over 2 cm depth)
+S00031,dev,PANGAEA,Ground ice cryostructure,cryostructure,few micro lenses (in lower part)
+S00185,dev,PANGAEA,Cryostructures,cryostructure,Coss lenticular-layered
+S00018,dev,PANGAEA,Cryostructures,cryostructure,Reticulate
+S00385,dev,PANGAEA,Cryostructures,cryostructure,finely distributed
+S00040,dev,PANGAEA,Ground ice cryostructure,cryostructure,diagonal-horizontal macro lenses
+S00121,dev,PANGAEA,Cryostructures,cryostructure,Lenticular and massive
+S00196,dev,PANGAEA,Sample comment (Ice content and cryogenic fea...),ice_content,Ice content to 50-60%
+S00195,dev,PANGAEA,Sample comment (Ice content and cryogenic fea...),ice_content,"Segregated ice, about 0.2-0.3m, at 4.7m depth, ice lens, 0.5m wide and 1.5m high, at 5.5m depth"
+S00703,dev,PANGAEA,Material,ice_type,Roots
+S01847,dev,PANGAEA,Samp type,ice_type,Ice wedge cluster 2
+S00773,dev,PANGAEA,Samp type,ice_type,Modern ice wedge
+S00902,dev,PANGAEA,Sample comment (Ice description),ice_type,Opaque light gray ice
+S00938,dev,PANGAEA,Ice type,ice_type,"The same ice, 4 m left of  sample 11-YuV-2/3 and 1 m below"
+S01825,dev,PANGAEA,Samp type,ice_type,Pond
+S00694,dev,PANGAEA,Material,ice_type,Wood
+S00904,dev,PANGAEA,Sample comment (Ice description),ice_type,Dark gray thin-layered ice with small inclusions of loam up to 4 mm in size
+S01853,dev,PANGAEA,Samp type,ice_type,Ice wedges
+S01138,dev,PANGAEA,Samp type,ice_type,Blister ice
+S00879,dev,PANGAEA,Sample comment (Ice description),ice_type,"Opaque, Light gray, coarsely crystalline ice"
+S00880,dev,PANGAEA,Sample comment (Ice description),ice_type,Transparent bubble-rich ice
+S00600,dev,PANGAEA,Samp type,ice_type,Peat
+S00877,dev,PANGAEA,Sample comment (Ice description),ice_type,Transparent ice with inclusions of sandy Loam
+S02240,dev,PANGAEA,Samp type,ice_type,texture ice
+S01137,dev,PANGAEA,Samp type,ice_type,Ice  wedge
+S00604,dev,PANGAEA,Ice type,ice_type,Segregated ice
+S00462,dev,PANGAEA,Ice type,ice_type,Snow pack ice
+S01851,dev,PANGAEA,Samp type,ice_type,Ice wedge cluster 1
+S00937,dev,PANGAEA,Ice type,ice_type,"The same ice, 4 m left of  sample 11-YuV-2/3"
+S01852,dev,PANGAEA,Samp type,ice_type,Texture ice
+S00688,dev,PANGAEA,Samp type,ice_type,Modern ice vein (veinlet)
+S00900,dev,PANGAEA,Sample comment (Ice description),ice_type,Transparent ice with rare air bubbles
+S00868,dev,PANGAEA,Ice type,ice_type,Ice soil overlying massive ice
+S00317,dev,PANGAEA,Ice type,ice_type,Crystal clear
+S01121,dev,PANGAEA,Samp type,ice_type,Segr. ice from sandy loam
+S00702,dev,PANGAEA,Material,ice_type,Soil
+S00547,dev,PANGAEA,Samp type,ice_type,Fresh massive ice (average)
+S01144,dev,PANGAEA,Samp type,ice_type,Snow abowe icing
+S00881,dev,PANGAEA,Sample comment (Ice description),ice_type,"Gray, layered, strongly bubbled ice"
+S00460,dev,PANGAEA,Ice type,ice_type,Non-massive intrasedimental ice
+S00867,dev,PANGAEA,Ice type,ice_type,"White transparent, horizontal layered ice"
+S00929,dev,PANGAEA,Samp type,ice_type,Brown non-laminated massive ice
+S00917,dev,PANGAEA,Sample comment (Ice description),ice_type,Clay-reach sand with mid- Lenticular cryostructure with ice lenses of 1-1.5 cm thick
+S00637,dev,PANGAEA,Samp type,ice_type,Segregation ice from peat
+S00323,dev,PANGAEA,Ice type,ice_type,Transparent gray
+S00693,dev,PANGAEA,Material,ice_type,Plant fragments
+S00705,dev,PANGAEA,Material,ice_type,Large branches
+S03301,dev,PJ1963,log,description,THAWED
+S03300,dev,PJ1963,log,description,"loa _ft, cloudy, milky whita"
+S03332,dev,SHUR2010,caption,description,"Silt with micro-braided - micro-lenticular cryostructure, with ice veins"
+S03318,dev,SHUR2010,caption,description,Silt with latent micro-lenticular cryostructure
+S03319,dev,SHUR2010,caption,description,Silt with micro-lenticular cryostructure (0-4cm - porous invisible)
+S03331,dev,SHUR2010,caption,description,Silt with latent micro-lenticular - micro-lenticular cryostructure
+S03338,dev,STE2010,cryofacies description,description,"Ice-rich diamicton (fine-grained matrix) with decimeters thick peatier diamicton layers increasing with depth. Dominant cryostructure: porous visible, lenticular and suspended."
+S03334,dev,STE2010,cryofacies description,description,"Ice-rich peaty silt to silty peat. Dominant cryostructure: microlenticular, 10 mm thick ice lens at 140 cm."
+S03410,dev,VTY1974,adjective before 'криотекстура',cryostructure,сегрегашонно-шлировая
+S03411,dev,VTY1974,adjective before 'криотекстура',cryostructure,шлировой
+S03394,dev,VTY1974,adjective before 'криотекстура',cryostructure,ячеистую
+S03380,dev,VTY1974,adjective before 'криотекстура',cryostructure,частослоистая
+S03383,dev,VTY1974,adjective before 'криотекстура',cryostructure,сетчато-слоистой
+S03357,dev,VTY1974,adjective before 'криотекстура',cryostructure,горизонтально-слоистую
+S03361,dev,VTY1974,adjective before 'криотекстура',cryostructure,слоистую
+S03393,dev,VTY1974,adjective before 'криотекстура',cryostructure,цементно-шлировая
+S03415,dev,VTY1974,adjective before 'криотекстура',cryostructure,базально-массивной
+S03358,dev,VTY1974,adjective before 'криотекстура',cryostructure,микрошлировая
+S03211,heldout,ADC,layer,layer,PSP oss
+S03198,heldout,ADC,layer,layer,QSP s+p
+S03201,heldout,ADC,layer,layer,IL/PSP sand+p
+S03210,heldout,ADC,layer,layer,SP os
+S03449,heldout,IRYP2,addition,description,"Approximate location, Kobuk River"
+S03425,heldout,IRYP2,addition,description,14C dating problems and review
+S03483,heldout,IRYP2,addition,description,L312
+S03535,heldout,IRYP2,addition,description,"review of 14C dating Yedoma by this time, sites map, 14? data (diagram)"
+S03428,heldout,IRYP2,addition,description,"physical properties (bulk density,organic mineral impurities, blistering)"
+S03513,heldout,IRYP2,addition,description,"exposure, cryolithological description"
+S02763,heldout,PANGAEA,Description (Field Description),description,"fine, well sorted silty sand"
+S00982,heldout,PANGAEA,Unit,description,I
+S02361,heldout,PANGAEA,Comment (additional information relate...),description,"water depth 19 cm, open water not included in ALT"
+S00651,heldout,PANGAEA,Sample comment,description,Vertical sampling
+S01786,heldout,PANGAEA,Sample comment,description,museum of LDR
+S02313,heldout,PANGAEA,Sample comment (sample 1),description,BYK17- ICE 29
+S02616,heldout,PANGAEA,Comment,description,bottom 3rd Unit
+S01662,heldout,PANGAEA,Description,description,"Gravel layer with sparse pebbles up to 2 cm in diameter, with up to 40% aggregates of light brown-gray loam, CS: massive /sample Bbg 13/4 0,7-0,8)"
+S00278,heldout,PANGAEA,Description,description,"bubble-rich clear ice with bubbles (1 to 23 mm in diameter), non-regularly distributed, ice crystals 1 x 2 cm"
+S02285,heldout,PANGAEA,Sample comment,description,"#30, 123-133"
+S02496,heldout,PANGAEA,Comment,description,TLS SP5; ld1709_samoylov_soil_20170912.RiSCAN
+S01095,heldout,PANGAEA,Sample comment,description,IW - 7
+S02986,heldout,PANGAEA,Comment,description,Lake size: 13000 x 7000 m; max. depth: 3.1 m
+S01127,heldout,PANGAEA,Sample comment,description,"Ice wedge 4, δ18О mean value -23.0‰"
+S02298,heldout,PANGAEA,Sample comment,description,"#21, 90-100"
+S01506,heldout,PANGAEA,Description,description,"Soil and plant cover in sand - sandy loam with gravel and small fragments (sample Bbg-10/1 0,0 - 0,1)"
+S02218,heldout,PANGAEA,Sample comment,description,Sizintsev I. P.; 1988
+S01513,heldout,PANGAEA,Description,description,"Loam with detritus, relatively uniform in size small pebbles, gravel, CS: frozen, icy interlayers (sample Bbg-11/11 5.2 - 5.4)"
+S02455,heldout,PANGAEA,Comment,description,TEV valley outlet
+S02701,heldout,PANGAEA,Comment (Field Notes),description,off tip of Simpson Pt
+S02368,heldout,PANGAEA,Comment (additional information relate...),description,"""Measurements were conducted within the polygon with coordinate corners: 1) N 72,375897, E 126,462373; 2) N 72,383159, E 126,466428; 3) N 72,382241, E 126,490640; 4) N 72,370764, E 126,486783"""
+S02780,heldout,PANGAEA,Description (Field Description),description,"well sorted fine sand, rare gravel"
+S02073,heldout,PANGAEA,Comment,description,GIN-9877
+S02279,heldout,PANGAEA,Sample comment,description,"#24,87-97"
+S00165,heldout,PANGAEA,Soil comp (Peat and soil composition),description,"Black-brown peat,maximum thickness in polygon center, decreasing to 4.2-4.5m toward ice wedges"
+S02898,heldout,PANGAEA,Comment,description,Batagaika River directly downstream of slump outflow
+S01098,heldout,PANGAEA,Comment,description,organic layer sample
+S02784,heldout,PANGAEA,Description (Field Description),description,15x7x4 cm clast
+S02726,heldout,PANGAEA,Comment (Field Notes),description,ca. 50 m from last pt
+S02587,heldout,PANGAEA,Description,description,"""Pond, Komakuk, size: 5 x 3 m"""
+S00222,heldout,PANGAEA,"Maj comp (Sediments, Visual description)",description,Fine sand with small inclusions of peat
+S01561,heldout,PANGAEA,Description,description,"Ice ground, dark gray aleurit, on contact with ice a gravel layer with small dark-colored pebbles (sampleBbg 8  4,55-4,7),"
+S01362,heldout,PANGAEA,Soil comp,description,"Sandy-peat alternating strata of pale yellow-brown color. Average thickness of medium-, and coarse-grained sand and peat interlayers is 1.5-2 cm. The maximum peat inter-layer is 5 cm thick."
+S02365,heldout,PANGAEA,Comment (additional information relate...),description,"""Measurements were conducted within the polygon with coordinate corners: 1) N 72,382253, E 126,486597; 2) N 72,382096, E 126,503410; 3) N 72,379448, E 126,487295; 4). N 72,379219, E 126,502294"""
+S03043,heldout,PANGAEA,Comment,description,"old river bank, low centre polygons"
+S01333,heldout,PANGAEA,Soil comp,description,Sandy loam of grey color with plant remains
+S00683,heldout,PANGAEA,Comment,description,Min
+S00948,heldout,PANGAEA,Sample comment,description,Ice sampling at a depth of 0.6 m
+S02374,heldout,PANGAEA,Comment,description,catchment East; site D; D03 water level
+S03061,heldout,PANGAEA,Comment,description,fS-mS
+S00728,heldout,PANGAEA,Sample comment,description,Syngenetic Late-Pleistocene ice wedges in the yedoma
+S02465,heldout,PANGAEA,Comment,description,Transect B Icecomplex to snow field
+S00005,heldout,PANGAEA,Lithology,description,"Frozen dark-gray and brownish gray fine and medium-grained plane-bedded sand; thin layers and nests of peat at the contact with clay silt; same sand underlying modern yellow alluvial sand, where top of dark-gray sand lies 1.8 m below"
+S02443,heldout,PANGAEA,Comment,description,catchment East; site D; D00 surface
+S01000,heldout,PANGAEA,Soil hori,description,O
+S03018,heldout,PANGAEA,Comment,description,"shells, daphnia eggs"
+S00131,heldout,PANGAEA,Sample comment (Palsa comment),description,Palsa 2 (pit and borehole on the lower part of the slope)
+S02561,heldout,PANGAEA,Comment,description,catchment East; site D; D01 water level
+S02751,heldout,PANGAEA,Description (Field Description),description,very coarse cobble
+S00681,heldout,PANGAEA,Comment,description,Average
+S01726,heldout,PANGAEA,Sample comment,description,C 14
+S02161,heldout,PANGAEA,Sample comment,description,Yakshina I. A.; 2000
+S02297,heldout,PANGAEA,Sample comment,description,"#30, 133-143"
+S01595,heldout,PANGAEA,Description,description,"Transparent ice without bubbles, rare small to 3 mm inclusions of clay material, horizontal contact (sample: Bbg 15 13,7-13,8)"
+S01023,heldout,PANGAEA,Sample comment,description,Ice wedge of the upper  stage
+S02398,heldout,PANGAEA,Comment,description,SfM control point; center of wooden plate
+S01769,heldout,PANGAEA,Sample comment,description,rounded (ice abrasion marks?)
+S01285,heldout,PANGAEA,Sample comment,description,LE16-25-1134
+S01677,heldout,PANGAEA,Description,description,"Gravel with loamy filling up to 15%, CS: pore ice and contact ct (samples Bbg 16 1,5-1,6, Bbg 16 1,6-1,7)"
+S02379,heldout,PANGAEA,Comment,description,Ground surface SaTrans; Jan's transect along polygon rim
+S02158,heldout,PANGAEA,Sample comment,description,Abramov A. A.; 1996
+S02373,heldout,PANGAEA,Comment,description,valley floor at crossing point
+S02210,heldout,PANGAEA,Sample comment,description,Klimenko A. N.; 2000
+S02493,heldout,PANGAEA,Comment,description,Waldemar's field; 9A top
+S00402,heldout,PANGAEA,Lithology,description,cryoturbated silt-sand-alternation
+S00481,heldout,PANGAEA,Unit (ecological unit),description,Avadlek
+S01080,heldout,PANGAEA,Comment,description,"ice-wedge profile SOB14-IW4 at 1,5-cm-resolution"
+S02091,heldout,PANGAEA,Comment,description,GIN-9871
+S01814,heldout,PANGAEA,Soil hori,description,Bg
+S00843,heldout,PANGAEA,Sample comment,description,Late Pleistocene ice wedge in the yedoma of the Stanchikovsky Yar
+S01742,heldout,PANGAEA,Sample comment,description,"Probably, samples from 30-i to 30-z from one individual, juv."
+S02115,heldout,PANGAEA,Comment,description,Ice Wedge below 53 cm
+S03153,heldout,PANGAEA,Comment,description,plot centre
+S01570,heldout,PANGAEA,Description,description,"Gravel bed with sparse pebbles and up to 40% aggregate of gray-brown fine and medium poorly sorted sand and light sandy loam, CS: massive and porous (sample Bbg 13/5 0,8-1,0)"
+S02340,heldout,PANGAEA,Comment (additional information relate...),description,next to 512
+S02716,heldout,PANGAEA,Comment (Field Notes),description,50 m seaward of last pt
+S03071,heldout,PANGAEA,Comment,description,"lake centre, red sedges, lake diameter ca. 50m"
+S01175,heldout,PANGAEA,Lithology,description,"disturbed bedding, grading to massive"
+S01839,heldout,PANGAEA,Lithology,description,"Plants, detritus, low decomposed"
+S00832,heldout,PANGAEA,Comment,description,Ice-wedge 3
+S02473,heldout,PANGAEA,Comment,description,TLS SP4; ld2017_kurungnakh_20170918.RiSCAN
+S01344,heldout,PANGAEA,Soil comp,description,"Fine- and medium-grained pale-yellow, polymict non-layered sands with sepa-rate plant remains. Ferrugination spots and leaks of ocherous color are noted."
+S01522,heldout,PANGAEA,Description,description,"Gray-brown loam without inclusions, at the bottom a 0,5-1 cm thin interbed of medium-brown peat, CS: massive, (sample Bbg-8/15 2,55 - 2,65)"
+S01688,heldout,PANGAEA,Soil hori (General description of soil w...),description,Coffee-colored organic matter of mostly Sphagnum steam leaves and gramminiod fragments
+S02445,heldout,PANGAEA,Comment,description,TLS R3 1.567m; ld2017_samoylov_20170919.RiSCAN
+S02295,heldout,PANGAEA,Sample comment,description,"#28, 70-80"
+S00983,heldout,PANGAEA,Unit,description,IVb
+S02793,heldout,PANGAEA,Description (Field Description),description,"greenish grey silty mud (clay), articulated bivalve ca. 1 cm, plant debris"
+S00519,heldout,PANGAEA,Comment,description,L6 / block 7 / 21 cm wide / 26 samples / 0.8 cm sampling resolution
+S01671,heldout,PANGAEA,Description,description,"1,4-1,9 - ice clear transparent,"
+S00224,heldout,PANGAEA,"Maj comp (Sediments, Visual description)",description,Layered sandy loam with lenses of black peat (up to 0.5 m thick) at the base
+S00358,heldout,PANGAEA,Lithology,description,"yellowish-grey, bedded, sand"
+S00609,heldout,PANGAEA,Description,description,"Sand, darkgrey/black with peat inclusions"
+S01173,heldout,PANGAEA,Lithology,description,brecciated diamict
+S01459,heldout,PANGAEA,Description,description,"5,7-5,8 - ice"
+S01755,heldout,PANGAEA,Sample comment,description,iron crust
+S01737,heldout,PANGAEA,Sample comment,description,Rounded
+S01348,heldout,PANGAEA,Soil comp,description,"Silt-peat-sand alternating strata. The thickness of interlayers of pale-yellow inequigranular sands of polymict composition is up to 6 cm, grey silts are 1-2 cm and peat lay-ers up to 1 cm thick. Lamination is horizontal."
+S02812,heldout,PANGAEA,Description (Field Description),description,"greenish grey muddy sand, plant debris"
+S02777,heldout,PANGAEA,Description (Field Description),description,"muddy fine sand, peat"
+S03031,heldout,PANGAEA,Comment,description,"erosional ravine, disturbed surface"
+S02442,heldout,PANGAEA,Comment,description,TLS R5 1.572m; ld2017_kurungnakh_20170908.RiSCAN
+S01773,heldout,PANGAEA,Sample comment,description,recent
+S01635,heldout,PANGAEA,Description,description,"Gravel fine-grained sand, CS: porous (sample Bbg 18 0-0,15)"
+S01515,heldout,PANGAEA,Description,description,"Ice ground, ice content up to 90%"
+S02566,heldout,PANGAEA,Comment,description,TLS R3 1.874m; ld2017_kurungnakh_20170908.RiSCAN
+S01565,heldout,PANGAEA,Description,description,"Medium-sized pebbles and gravel in loamy filling up to 15%, rare plant remains, CS: pore ice and contact ct (samples: Bbg 16 5,4-5,6, Bbg 16 5,8-6,0, Bbg 16 6,3-6,5, Bbg 16 6,5-6,7, Bbg 16 6,8-7,0)"
+S02886,heldout,PANGAEA,Comment,description,river: NA; station: Delyankir; area: NA
+S00028,heldout,PANGAEA,Sample comment (Lithalsa description),description,"Small lithalsa, 3.0-3.5 m (site Se 14-2)"
+S02753,heldout,PANGAEA,Description (Field Description),description,"greyish, well sorted muddy sand"
+S01488,heldout,PANGAEA,Description,description,"Silt ( aleurite) black freshwater with rare coarse pebbles, gravel, sand"
+S02699,heldout,PANGAEA,Comment (Field Notes),description,ca. 30 m from last pt
+S01700,heldout,PANGAEA,Sample comment,description,from Schirrmeister L.; trashed
+S02918,heldout,PANGAEA,Comment,description,Tephra date
+S01621,heldout,PANGAEA,Description,description,Green moss cover on weakly decomposed peat pad and brownish-gray loam with lots of roots
+S00113,heldout,PANGAEA,Stratigraphy,description,Fibrous dark brown peat
+S02087,heldout,PANGAEA,Comment,description,AMS only
+S00145,heldout,PANGAEA,Soil comp (Peat and soil composition),description,Ice with minor peaty silt
+S02130,heldout,PANGAEA,Sample comment,description,Lysak V. A.; 1998; juv.
+S02307,heldout,PANGAEA,Sample comment,description,"#21, 80-90"
+S02213,heldout,PANGAEA,Sample comment,description,Polyansky A. S.; 2000
+S02575,heldout,PANGAEA,Comment (Sample),description,"POC, Filter 1/2 25 mm 0.45 μm glass fibre filter"
+S02446,heldout,PANGAEA,Comment,description,Waldemar's field; 0A bottom
+S02732,heldout,PANGAEA,Comment (Field Notes),description,ca. 20 m from last pt
+S02116,heldout,PANGAEA,Comment,description,Used for incubation PSI-11 to PSI-20
+S02190,heldout,PANGAEA,Sample comment,description,Semivelichenko V. A.; 2002; juv.
+S01108,heldout,PANGAEA,Comment,description,"silty sand, grey-brown layered, no visible ice"
+S00150,heldout,PANGAEA,Soil comp (Peat and soil composition),description,Gray and greenish silt
+S00128,heldout,PANGAEA,Sample comment (Palsa comment),description,Palsa 2 (pit and borehole on the summit)
+S02145,heldout,PANGAEA,Sample comment,description,Gukov A. Yu.; 1998; rounded
+S02738,heldout,PANGAEA,Description (Field Description),description,"grey mud, clay rich, living polychaeta, tubes"
+S00408,heldout,PANGAEA,Lithology,description,light grey-brown middle- to fine-sand with (schr_gschichtung)
+S02256,heldout,PANGAEA,Dated material,ice_type,sediment/soil
+S01941,heldout,PANGAEA,Dated material,ice_type,Mollusc shell
+S01890,heldout,PANGAEA,Dated material,ice_type,plant detritus
+S01982,heldout,PANGAEA,Dated material,ice_type,moss stems and leaves
+S02693,heldout,PANGAEA,Dated material,ice_type,Drapanocladus sp.
+S00503,heldout,PANGAEA,Dated material,ice_type,Soil
+S01961,heldout,PANGAEA,Dated material,ice_type,"seed, moss stem"
+S02036,heldout,PANGAEA,Dated material,ice_type,wood (shrub)
+S02692,heldout,PANGAEA,Dated material,ice_type,undefined wood fragments
+S01946,heldout,PANGAEA,Dated material,ice_type,seeds
+S01952,heldout,PANGAEA,Dated material,ice_type,bulk peat
+S00795,heldout,PANGAEA,Dated material,ice_type,Black and brown peat
+S00586,heldout,PANGAEA,Dated material (Organic material),ice_type,Grass roots
+S02058,heldout,PANGAEA,Dated material,ice_type,non identified plant remians
+S02033,heldout,PANGAEA,Dated material,ice_type,graminoid stems
+S00792,heldout,PANGAEA,Dated material,ice_type,Twigs
+S02043,heldout,PANGAEA,Dated material,ice_type,volcanic ash interlayer
+S01968,heldout,PANGAEA,Dated material,ice_type,moss stems

@@ -1,0 +1,3517 @@
+{
+ "_note": "Corrections to the model's table mappings, applied by extract_tables_load.py before validation: 'doc_id|table_id' -> fields that replace the model's (columns as 'C1', 'C2', ...); 'doc_id|*' applies to every table of the document (a table's own entry wins). Keys starting with _ are comments. Fields read by the load step itself (2026-10-16): verify {col or 'depth': {verdict, why}} replaces the verifier's verdicts; scope '<lake|marine|water|other>: reason' tags every sample [scope:out:...]; rows {'4-10': {scope, material}}; row_sites [{rows, name, lat_cell 'R7C1', lon_cell 'R8C1'}] places row ranges at the coordinates printed in those cells (read by code); depth_offset {add, unit, quote, page} adds a stated zero point to the depths (the quote must be in the document).",
+ "lit:LIT-c719af30ec|p52t1": {
+  "_why": "Frank-Fahle 2013 Table 2 p52 (fixing agent D, 2026-10-16): the model read 'Water content (%)' and 'N (%)' as latitude and longitude (11 of 12 sites in the Greenland Sea). Column 1 prints each polygon's name over two lines and its GPS coordinates (N dd mm ss / W ddd mm ss) on the rows below; 'C (%)' beside a separate 'TOC' column is total carbon.",
+  "lat_col": null,
+  "lon_col": null,
+  "id_col": null,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "columns": [
+   {
+    "col": 3,
+    "header": "Water content (%)",
+    "variable": "water_content_gravimetric_dry",
+    "unit": "%"
+   },
+   {
+    "col": 4,
+    "header": "N (%)",
+    "variable": "total_nitrogen",
+    "unit": "%"
+   },
+   {
+    "col": 5,
+    "header": "C (%)",
+    "variable": "total_carbon",
+    "unit": "%"
+   },
+   {
+    "col": 6,
+    "header": "S (%)",
+    "variable": "total_sulfur",
+    "unit": "%"
+   },
+   {
+    "col": 7,
+    "header": "TOC",
+    "variable": "total_organic_carbon",
+    "unit": "%"
+   },
+   {
+    "col": 8,
+    "header": "pH",
+    "variable": "ph_sediment",
+    "unit": "pH"
+   },
+   {
+    "col": 9,
+    "header": "Conductivity TRef. (µS.cm-1 25°C )",
+    "variable": "electrical_conductivity_water",
+    "unit": "µS.cm-1"
+   }
+  ],
+  "verify": {
+   "4": {
+    "verdict": "yes",
+    "why": "person (agent D): N (%) of soil = total nitrogen"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (agent D): C (%) beside a TOC column = total carbon"
+   }
+  },
+  "_round2": "2026-10-20 (R2-78): the TOC heading prints no unit, p51 states TOC in percent; 'Conductivity' is the EC of a 1:2.5 soil slurry (p48), not of meltwater or pore water, and the vocabulary has no soil-extract EC: not loaded (kept in the occurrence)",
+  "unit_cols": {
+   "7": {
+    "unit": "%",
+    "page": 51,
+    "quote": "Total organic carbon content (TOC) was high at all sites, ranging from 20 to 40%"
+   }
+  },
+  "column_vars": [
+   {
+    "col": 9,
+    "variable": null,
+    "why": "EC of a 1:2.5 soil slurry (p48 'slurry technique'), not water EC; no vocabulary variable for a soil-extract EC"
+   }
+  ],
+  "row_sites": [
+   {
+    "rows": "4-10",
+    "name": "Drained Lake Polygon (DP)",
+    "lat_cell": "R7C1",
+    "lon_cell": "R8C1"
+   },
+   {
+    "rows": "11-16",
+    "name": "King Point Polygon (KP)",
+    "lat_cell": "R14C1",
+    "lon_cell": "R15C1"
+   },
+   {
+    "rows": "17-21",
+    "name": "Lake Herschel Polygon (LP)",
+    "lat_cell": "R20C1",
+    "lon_cell": "R21C1"
+   },
+   {
+    "rows": "22-29",
+    "name": "Mainland Polygon (MP)",
+    "lat_cell": "R25C1",
+    "lon_cell": "R26C1"
+   }
+  ]
+ },
+ "_basis": "Mass basis of water content stated in the methods, with the sentence that states it (PI rule: a basis needs a quote found in the text).",
+ "lit:LIT-15dab63c89|p65t2": {
+  "_why": "Tam 2009, eq. 12-15 p49: theta_m = Ws / Wm x 100, Wm = the initial (field) sample mass: wet basis",
+  "basis_cols": {
+   "2": {
+    "basis": "wet",
+    "basis_page": 49,
+    "basis_quote": "To determine the soil moisture mass, Wm, the mass of the plastic container and bag were subtracted from the initial total mass (Equations 12 & 12a)."
+   }
+  }
+ },
+ "lit:LIT-15dab63c89|p67t1": {
+  "_why": "as p65t2",
+  "basis_cols": {
+   "2": {
+    "basis": "wet",
+    "basis_page": 49,
+    "basis_quote": "To determine the soil moisture mass, Wm, the mass of the plastic container and bag were subtracted from the initial total mass (Equations 12 & 12a)."
+   }
+  }
+ },
+ "lit:LIT-15dab63c89|p68t1": {
+  "_why": "as p65t2",
+  "basis_cols": {
+   "2": {
+    "basis": "wet",
+    "basis_page": 49,
+    "basis_quote": "To determine the soil moisture mass, Wm, the mass of the plastic container and bag were subtracted from the initial total mass (Equations 12 & 12a)."
+   }
+  }
+ },
+ "lit:LIT-6c8c371a83|p5t1": {
+  "_why": "Heslop 2017 p3: water mass over the oven-dried soil mass: dry basis",
+  "basis_cols": {
+   "5": {
+    "basis": "dry",
+    "basis_page": 3,
+    "basis_quote": "Gravimetric water content was determined as the difference in mass between the soil at field moisture and the oven-dried (105°C for 48 hours) soil over the mass of the oven-dried soil."
+   }
+  }
+ },
+ "_scope": "Tables (or rows) of material that is not permafrost: the samples are loaded and tagged [scope:out:<kind>: reason] in sample.note for the central scope step; nothing is deleted.",
+ "lit:LIT-9bbfc0e310|*": {
+  "_why": "Stotler 2008 thesis: Canadian Shield mine groundwaters and gases (Lupin mine boreholes, Appendix B; other mines, Table D-1)",
+  "scope": "water: deep Canadian Shield mine groundwater (Stotler 2008)"
+ },
+ "lit:LIT-0c90b66257|p84t1": {
+  "_why": "Malone 2013 Table B1",
+  "scope": "water: unaffected stream water (Malone 2013 Table B1)"
+ },
+ "lit:LIT-0c90b66257|p85t1": {
+  "_why": "Malone 2013 Table B2",
+  "scope": "water: stream water downstream of slumps (Malone 2013 Table B2)"
+ },
+ "lit:LIT-0c90b66257|p86t1": {
+  "_why": "Malone 2013 Table B3",
+  "scope": "water: slump runoff water (Malone 2013 Table B3)"
+ },
+ "lit:LIT-0c90b66257|p87t1": {
+  "_why": "Malone 2013 Table C1",
+  "scope": "other: suspended sediment of slump runoff (Malone 2013 Table C1)"
+ },
+ "lit:LIT-0c90b66257|p87t2": {
+  "_why": "Malone 2013 Table C2",
+  "scope": "other: suspended sediment of slump runoff (Malone 2013 Table C2)"
+ },
+ "lit:LIT-51e51a70d4|p5t1": {
+  "_why": "Dean 2017 Table 1: 14C of DOC and CO2 of streams, lakes and soil waters",
+  "scope": "water: stream, lake and soil water (Dean 2017 Table 1)"
+ },
+ "lit:LIT-bbc482c035|p147t1": {
+  "_why": "Landry 2025 Table D-1",
+  "scope": "water: ponded surface water on drilling-waste sumps (Landry 2025 Table D-1)"
+ },
+ "lit:LIT-6ab0b9a53a|p147t1": {
+  "_why": "Landry 2025 Table D-1 (repository copy)",
+  "scope": "water: ponded surface water on drilling-waste sumps (Landry 2025 Table D-1)"
+ },
+ "lit:LIT-9acefa92b3|p114t1": {
+  "_why": "Grewer 2017 Table 3.1: channel sediments of the Cape Bounty watersheds",
+  "scope": "other: fluvial channel sediment (Grewer 2017)"
+ },
+ "lit:LIT-9acefa92b3|p159t1": {
+  "_why": "Grewer 2017 Table 4.1",
+  "scope": "other: fluvial channel sediment (Grewer 2017)"
+ },
+ "lit:LIT-9acefa92b3|p185t1": {
+  "_why": "Grewer 2017 Table 4.3 (two samples per row: split by the load step)",
+  "scope": "other: fluvial channel sediment (Grewer 2017)"
+ },
+ "lit:LIT-0aa1cc410e|p54t1": {
+  "_why": "Morgenstern 2012 Table 3-1: LC-1..3 are alas-lake cores",
+  "label_scope": {
+   "^LC-": "lake: alas-lake core (Morgenstern 2012 LC-1..3)"
+  }
+ },
+ "lit:LIT-c0c8e5823d|p3t1": {
+  "_why": "pond cores",
+  "scope": "lake: thermokarst pond sediment core"
+ },
+ "lit:LIT-c0c8e5823d|p5t1": {
+  "_why": "pond cores",
+  "scope": "lake: thermokarst pond sediment core"
+ },
+ "gsc:of7659|*": {
+  "_why": "GSC OF7659: thermistor ground temperatures, one row per sensor depth",
+  "scope": "other: thermistor ground-temperature reading, not a sample"
+ },
+ "bzpm:0554|p60t1": {
+  "_why": "Popp 2007 Table 5.1: Lake Satagay core",
+  "scope": "lake: Lake Satagay sediment core (Popp 2007)"
+ },
+ "lit:LIT-f76b4b5634|p12t1": {
+  "_why": "Vonk 2017 Table 6: Laptev Sea shelf surface sediments",
+  "scope": "marine: Laptev Sea shelf surface sediment (Vonk 2017 Table 6)"
+ },
+ "lit:LIT-86cb712e93|p12t1": {
+  "_why": "Vonk 2017 Table 6 (final paper)",
+  "scope": "marine: Laptev Sea shelf surface sediment (Vonk 2017 Table 6)"
+ },
+ "_vonk": "Vonk 2017 Table 5 p9: the n-alkanoic acids are C16-C28 (even), the n-alkanes C25-C31 (odd); the extracted spanning heading put C28 under 'n-alkanes'.",
+ "lit:LIT-f76b4b5634|p9t1": {
+  "verify": {
+   "8": {
+    "verdict": "no",
+    "why": "person (agent D): C28 is the last n-alkanoic acid (not an n-alkane), p9 Table 5"
+   }
+  }
+ },
+ "lit:LIT-86cb712e93|p9t1": {
+  "verify": {
+   "8": {
+    "verdict": "no",
+    "why": "person (agent D): C28 is the last n-alkanoic acid (not an n-alkane), p9 Table 5"
+   }
+  }
+ },
+ "_gsc": "GSC Paper 85-11 Table 2.5 (Herschel Island): precipitation and sea ice rows are reference water; the zero point of section HER 3A (p49) applies to its continuation on p50.",
+ "gsc:p85-11|p49t1": {
+  "rows": {
+   "2-5": {
+    "scope": "water: precipitation and sea ice (reference water, GSC 85-11 Table 2.5)",
+    "material": "MAT_WATER_REF"
+   }
+  }
+ },
+ "gsc:p85-11|p50t1": {
+  "depth_offset": {
+   "add": 111,
+   "unit": "cm",
+   "page": 49,
+   "quote": "at 111 cm depth which is the top of banded ice-clay silt material"
+  }
+ },
+ "_round2": "Audit round 2 (literature loader, 2026-10-20). Fields read by the load step: duplicate_of (the document is a byte-identical copy: not built); depth_axis (axis of every depth of the document); label_depth {rules [{rx with groups top+bottom (interval) or run_bottom (inferred bottom)}], unit, axis, quote, page} (depths printed in the sample labels); column_vars [{col or head (regex on the printed heading), variable (null = not loaded), why}]; unit_cols {col: {unit, quote, page}} (a unit the text states for a heading without one); depth_unit {unit, quote, page, why} (depth columns whose headings print no unit); positions [{value_head | top_head + bottom_head (regex) or *_col, unit, axis, quote, page, why}].",
+ "lit:LIT-9b8585af68|*": {
+  "_why": "Pumple 2016 thesis, repository copy without DOI: byte-identical to LIT-a3c17d4fba (md5 4979a5279bee9b3e70e779ac996914ea), which carries the DOI 10.7939/r30z71716 (R2-65)",
+  "duplicate_of": "lit:LIT-a3c17d4fba"
+ },
+ "lit:LIT-a3c17d4fba|*": {
+  "_why": "Pumple 2016 thesis (R2-06/31/35/36/79). p32 and p37: samples are 'labeled according to the borehole and range of depth covered by the sample': 'BH11-100 (65-70)' and 'BH12-74-65-70' print the sample's interval in cm below the ground surface (Depth (cm) column = the bracket); 'BH12-193', 'BH12E-259 (bot)', 'BH12E-286-8-Top' print only the bottom of the core run the sample was cut from (stored as an inferred bottom). Appendix E (p220-221): '% C' of unacidified samples is total carbon (acid treatment only for the 14C samples, p40; carbonate effect on d13C discussed p95, p100, p104); its d13C is of bulk C incl. carbonate and C:N is TC/TN: neither has a vocabulary variable, not loaded (kept in the occurrence).",
+  "depth_axis": "depth_below_surface",
+  "label_depth": {
+   "unit": "cm",
+   "axis": "depth_below_surface",
+   "page": 32,
+   "quote": "labeled according to the borehole and range of depth covered by the sample",
+   "rules": [
+    {
+     "rx": "^BH\\d+[A-Z]?-\\s*(?P<run_bottom>\\d+)\\s*\\((?P<top>\\d+(?:\\.\\d+)?)\\s*-\\s*(?P<bottom>\\d+(?:\\.\\d+)?)\\)"
+    },
+    {
+     "rx": "^BH\\d+[A-Z]?-\\s*(?P<run_bottom>\\d+)-(?P<top>\\d+)-(?P<bottom>\\d+)\\s*$"
+    },
+    {
+     "rx": "^BH\\d+[A-Z]?-\\s*(?P<run_bottom>\\d+)(?!\\d)"
+    }
+   ]
+  },
+  "column_vars": [
+   {
+    "head": "^%\\s*C$",
+    "variable": "total_carbon",
+    "why": "'% C' of Appendix E: unacidified samples (no carbonate removal, p40), total carbon"
+   },
+   {
+    "head": "δ\\s*13\\s*C",
+    "variable": null,
+    "why": "d13C of bulk unacidified C (carbonate included, p95): not d13c_toc; no vocabulary variable for bulk d13C"
+   },
+   {
+    "head": "^C\\s*:\\s*N$",
+    "variable": null,
+    "why": "C:N of Appendix E is total C / N (mass), not TOC/TN; no vocabulary variable for TC/TN"
+   }
+  ],
+  "_r6": "R6 2026-10-29 (literature_588): the bracket of 'BH20-359 (345.5-359)' is the sample's own interval (p32); the first label rule now reads a decimal top or bottom, before it fell to the run-bottom rule (bottom 359 only)"
+ },
+ "lit:LIT-2ea7a200c9|*": {
+  "_why": "Duguay 2013 Appendix K borehole logs (Tables K3-K6): columns TOP / BOTTOM without a unit; the logs are in metres (TOP 0 to BOTTOM 11.5 per borehole; the descriptions of K3 cite depths in m inside the TOP-BOTTOM intervals, e.g. 'at 5.5 m' in 2.5-11.5) (R2-96)",
+  "depth_unit": {
+   "unit": "m",
+   "page": 346,
+   "quote": "Light brown-grey to medium grey at 5.5 m",
+   "why": "Appendix K borehole logs: TOP / BOTTOM in metres"
+  }
+ },
+ "lit:LIT-27e92217ff|p10t1": {
+  "_why": "Murton 2021 Table 5: the heading 'Depth (m below ground surface)' was extracted as 'Depth surface)' (R2-35)",
+  "positions": [
+   {
+    "value_head": "(?i)^depth\\b",
+    "unit": "m",
+    "axis": "depth_below_surface",
+    "page": 10,
+    "quote": "m below ground surface",
+    "why": "Table 5 heading 'Depth (m below ground surface)'"
+   }
+  ]
+ },
+ "lit:LIT-3d7a19fd79|*": {
+  "_why": "2026-10-22: byte-identical PDF to LIT-0b2edd846f (md5 48bff41b...), which holds the mappings and is out of the counts as a duplicate of PANGAEA 892307 (2026-10-15); this copy (bg-2018-151) loaded nothing",
+  "duplicate_of": "lit:LIT-0b2edd846f"
+ },
+ "lit:LIT-bd7ef1bfe6|*": {
+  "_why": "2026-10-22: byte-identical PDF to LIT-0b2edd846f (md5 48bff41b...); this copy (bg-15-6033-2018) loaded nothing",
+  "duplicate_of": "lit:LIT-0b2edd846f"
+ },
+ "lit:LIT-ee70eb85c8|*": {
+  "_why": "2026-10-22: byte-identical PDF to LIT-dcf823c412 (md5 21923e2f...), which holds the mappings (2 samples); this copy (cp-2017-1) loaded nothing. The file under LIT-dcf823c412 is the Climate of the Past paper",
+  "duplicate_of": "lit:LIT-dcf823c412"
+ },
+ "lit:LIT-f28dc2e2f7|*": {
+  "_why": "2026-10-22: byte-identical PDF to LIT-dcf823c412 (md5 21923e2f...); this copy (cp-13-587-2017) loaded nothing",
+  "duplicate_of": "lit:LIT-dcf823c412"
+ },
+ "lit:LIT-dcf823c412|*": {
+  "_why": "2026-10-23 PI (option a): the two 'samples' were read from a figure of Opel et al. 2017 (Clim. Past 13, 587-611; the PDF stored under this title): label '-36 -34 -32' is a row of axis ticks and the d18O -22 another tick; no table of this document is sample data (audit R3)",
+  "table_type": "other"
+ },
+ "_round4": "Audit round 4 (2026-10-24, outgoing/audit/agentic/fixes_r4/literature.md). New field read by DocBuilderR4 (hpc/extract_tables.py): cell_marks [{mark, meaning below_lod | below_reliability | contradicts_legend, quote (the legend as printed, must be in the document), page, why, cells [[row label, grid column or '*'], ...]}]: cells the document marks by type style, which the extraction does not keep (the cells were read from the PDF's fill colour and font names, 2026-10-24).",
+ "lit:LIT-1f630f073c|p77t1": {
+  "_why": "Grinter 2017 Table 4 (audit R4 literature_532). Eq. 8 p59 defines GWC as weight of water over the DRY weight of the sample x 100; the text layer of the equation is a letter substitution ('XK9PYN GL :MNKO (P)' = 'Weight of Water (g)', 'ZO[ XK9PYN GL SMJTHK (P)' = 'Dry Weight of Sample (g)'), and 'Wet-GWC' values up to 47076 % exist only on a dry basis. 'VWC (%)' is eq. 7, volume of water over the total volume of the sample x 100 ('GHIJK GL :MNKO' / 'QGNMH RGHIJK GL SMJTHK'): the water is the excess water poured off after centrifuging (p59), and p70 (printed p58) reads a VWC of 0 % as no excess ice: excess_ice_content (volumetric), PI decision 4b 2026-10-24. 'Dry-GWC (%)' (98-99.6 %) is not defined in the text: left unspecified.",
+  "column_vars": [
+   {
+    "col": 3,
+    "variable": "water_content_gravimetric_dry",
+    "basis": "dry",
+    "basis_page": 59,
+    "basis_quote": "the gravimetric water content (GWC) of the active layer, permafrost and ice wedge samples was determined and calculated using the following equation: WDA(%)= F XK9PYN GL :MNKO (P) ZO[ XK9PYN GL SMJTHK (P)U V 100",
+    "why": "eq. 8 p59: GWC(%) = Weight of Water (g) / Dry Weight of Sample (g) x 100 (the text layer prints the equation in a letter substitution: 'XK9PYN GL :MNKO' = 'Weight of Water', 'ZO[ XK9PYN GL SMJTHK' = 'Dry Weight of Sample'); the mapping's 'wet' basis came from the sentence on weighing the wet sample"
+   },
+   {
+    "col": 5,
+    "variable": "excess_ice_content",
+    "basis": "volume",
+    "basis_page": 59,
+    "basis_quote": "The Volumetric water content (VWC) of the active layer, permafrost and ice wedge samples were determined in the laboratory and calculated using the following equation",
+    "def_page": 59,
+    "def_quote": "Excess water was then removed from the samples (poured into a separate beaker or centrifuge tube), and the volume recorded.",
+    "def_page_2": 70,
+    "def_quote_2": "contained no excess ice (or excess water due to absorption by the peat) as represented by a volumetric water content (VWC) of 0%",
+    "why": "PI decision 4b (2026-10-24): 'VWC' of eq. 7 (p59, printed p47) is the volume of the excess water poured off after thawing and centrifuging over the total sample volume x 100 ('Excess water was then removed from the samples (poured into a separate beaker or centrifuge tube), and the volume recorded.'), and p70 (printed p58) reads it as excess ice ('no excess ice ... as represented by a volumetric water content (VWC) of 0%'): excess_ice_content (volume basis)"
+   }
+  ]
+ },
+ "lit:LIT-08509ac6a4|p4t1": {
+  "_why": "Liebner 2008 Table 2 (audit R4 literature_553): pH measured in pore water extracted with Rhizons (p2), not in a sediment-water suspension",
+  "column_vars": [
+   {
+    "col": 2,
+    "variable": "ph_water",
+    "why": "p2: 'The pH values were determined with the MultiLab 540 (WTW, Germany) in pore water, which was extracted by applying Rhizons into undisturbed active layer samples'"
+   }
+  ]
+ },
+ "lit:LIT-26bd431939|p91t1": {
+  "_why": "Frappier 2017 Table A2 (audit R4 literature_530/603). The legend on p92 says grey values are below the LOD; grey cells read from the PDF's fill colour (0.502 grey, p91). Grey NO3 values (0.01-0.03) are below LOD. The grey SO4 values (205-1792 mg/L) are the highest of the column, which contradicts the legend (over the calibration range?): flagged, not censored, for the PI. The p92 rows (RS2-16-MI-46 to -64) were not extracted (no grid on p92).",
+  "cell_marks": [
+   {
+    "mark": "grey",
+    "meaning": "below_lod",
+    "quote": "Grayed values are below LOD",
+    "page": 92,
+    "cells": [
+     [
+      "RS2-16-MI-9",
+      5
+     ],
+     [
+      "RS2-16-MI-15",
+      5
+     ],
+     [
+      "RS2-16-MI-17",
+      5
+     ],
+     [
+      "RS2-16-MI-18",
+      5
+     ],
+     [
+      "RS2-16-MI-26",
+      5
+     ],
+     [
+      "RS2-16-MI-31",
+      5
+     ],
+     [
+      "RS2-16-MI-44",
+      5
+     ]
+    ]
+   },
+   {
+    "mark": "grey",
+    "meaning": "contradicts_legend",
+    "quote": "Grayed values are below LOD",
+    "page": 92,
+    "why": "the grey SO4 values are the highest of the column, not low ones: the meaning of the grey type is unclear here (PI)",
+    "cells": [
+     [
+      "RS1-16-16+17+18+19",
+      4
+     ],
+     [
+      "RS2-16-MI-31",
+      4
+     ],
+     [
+      "RS2-16-MI-32",
+      4
+     ],
+     [
+      "RS2-16-MI-33",
+      4
+     ],
+     [
+      "RS2-16-MI-34",
+      4
+     ],
+     [
+      "RS2-16-MI-35",
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ "lit:LIT-bf553defe7|p20t1": {
+  "_why": "Schirrmeister 2026 Table 2 (audit R4 literature_644): rows printed in italics (read from the PDF font names, Calibri-Italic, p20) are ages below the reliability (caption)",
+  "cell_marks": [
+   {
+    "mark": "italic",
+    "meaning": "below_reliability",
+    "quote": "ages below the reliability, because of the late Pleistocene glaciation",
+    "page": 20,
+    "cells": [
+     [
+      "AWI 2883.1.1",
+      "*"
+     ],
+     [
+      "IGANAMS*5183",
+      "*"
+     ],
+     [
+      "IGANAMS*5184",
+      "*"
+     ],
+     [
+      "AWI 2635.1.1",
+      "*"
+     ],
+     [
+      "AWI 2636.1.1",
+      "*"
+     ]
+    ]
+   }
+  ]
+ },
+ "bzpm:0725|p245t1": {
+  "_why": "BzPM 0725 Appendix A.3 core logs p245-276 (R5 batches 7/15/19/20/21/26, literature_536/562/575/611/624/632/646): 'Depth [cm] from to' are the core-run depths, 'Sample [cm] No from to' the sub-sample number and its own depths; the label is the run plus the sub-sample number; a run row without sub-sample takes the run depths. Depths count from the ice surface of the lagoon or lake (depth_reference). Rows whose cells stack several printed rows (the run id repeated in one cell) are not loaded and are listed for a re-extraction.",
+  "header_rows": [
+   1,
+   2
+  ],
+  "id_col": 1,
+  "feature_col": 1,
+  "fill_down_cols": [],
+  "depth": {},
+  "positions": [
+   {
+    "top_col": 6,
+    "bottom_col": 7,
+    "unit": "cm",
+    "axis": "depth_below_surface",
+    "quote": "The lake bottom, where the sediment core started, was at 510 cm depth.",
+    "page": 139,
+    "why": "sample from/to depth in cm below the ice surface (Sample [cm] from to; the run depths for a run without sub-samples)"
+   }
+  ],
+  "subsample_cols": {
+   "no": 5,
+   "from": 6,
+   "to": 7,
+   "run_from": 3,
+   "run_to": 4
+  },
+  "depth_reference": {
+   "text": "depth below the ice surface at the drill site (the lagoon or lake ice and the water column are included: PG2410 120 cm ice; PG2411 155 cm ice + 175 cm water; PG2412 160 cm ice + 350 cm water, sediment from 510 cm; core sheets p244, text p139)",
+   "quote": "The lake bottom, where the sediment core started, was at 510 cm depth.",
+   "page": 139
+  }
+ },
+ "bzpm:0725|p247t1": {
+  "_why": "BzPM 0725 Appendix A.3 core logs p245-276 (R5 batches 7/15/19/20/21/26, literature_536/562/575/611/624/632/646): 'Depth [cm] from to' are the core-run depths, 'Sample [cm] No from to' the sub-sample number and its own depths; the label is the run plus the sub-sample number; a run row without sub-sample takes the run depths. Depths count from the ice surface of the lagoon or lake (depth_reference). Rows whose cells stack several printed rows (the run id repeated in one cell) are not loaded and are listed for a re-extraction.",
+  "header_rows": [
+   1,
+   2
+  ],
+  "id_col": 1,
+  "feature_col": 1,
+  "fill_down_cols": [],
+  "depth": {},
+  "positions": [
+   {
+    "top_col": 6,
+    "bottom_col": 7,
+    "unit": "cm",
+    "axis": "depth_below_surface",
+    "quote": "The lake bottom, where the sediment core started, was at 510 cm depth.",
+    "page": 139,
+    "why": "sample from/to depth in cm below the ice surface (Sample [cm] from to; the run depths for a run without sub-samples)"
+   }
+  ],
+  "subsample_cols": {
+   "no": 5,
+   "from": 6,
+   "to": 7,
+   "run_from": 3,
+   "run_to": 4
+  },
+  "depth_reference": {
+   "text": "depth below the ice surface at the drill site (the lagoon or lake ice and the water column are included: PG2410 120 cm ice; PG2411 155 cm ice + 175 cm water; PG2412 160 cm ice + 350 cm water, sediment from 510 cm; core sheets p244, text p139)",
+   "quote": "The lake bottom, where the sediment core started, was at 510 cm depth.",
+   "page": 139
+  }
+ },
+ "bzpm:0725|p276t1": {
+  "_why": "BzPM 0725 Appendix A.3 core logs p245-276 (R5 batches 7/15/19/20/21/26, literature_536/562/575/611/624/632/646): 'Depth [cm] from to' are the core-run depths, 'Sample [cm] No from to' the sub-sample number and its own depths; the label is the run plus the sub-sample number; a run row without sub-sample takes the run depths. Depths count from the ice surface of the lagoon or lake (depth_reference). Rows whose cells stack several printed rows (the run id repeated in one cell) are not loaded and are listed for a re-extraction.",
+  "header_rows": [
+   1,
+   2
+  ],
+  "id_col": 1,
+  "feature_col": 1,
+  "fill_down_cols": [],
+  "depth": {},
+  "positions": [
+   {
+    "top_col": 6,
+    "bottom_col": 7,
+    "unit": "cm",
+    "axis": "depth_below_surface",
+    "quote": "The lake bottom, where the sediment core started, was at 510 cm depth.",
+    "page": 139,
+    "why": "sample from/to depth in cm below the ice surface (Sample [cm] from to; the run depths for a run without sub-samples)"
+   }
+  ],
+  "subsample_cols": {
+   "no": 5,
+   "from": 6,
+   "to": 7,
+   "run_from": 3,
+   "run_to": 4
+  },
+  "depth_reference": {
+   "text": "depth below the ice surface at the drill site (the lagoon or lake ice and the water column are included: PG2410 120 cm ice; PG2411 155 cm ice + 175 cm water; PG2412 160 cm ice + 350 cm water, sediment from 510 cm; core sheets p244, text p139)",
+   "quote": "The lake bottom, where the sediment core started, was at 510 cm depth.",
+   "page": 139
+  }
+ },
+ "bzpm:0725|p211t1": {
+  "_why": "BzPM 0725 Table A.2-8 p211-212 express analyses of lake water (Fish Lake, Northeast Lake, Molo, Seregino, Reindeer ...; R5 literature_506/535): surface and bottom lake water, not permafrost.",
+  "scope": "water: lake water of Table A.2-8 (express analyses of lake water samples)"
+ },
+ "bzpm:0489|p183t1": {
+  "_why": "BzPM 0489 Appendix 4-5 p183-190 (R5 batches 3/8/13/14/21/23/24/26): 'ice abs.' and 'ice grav.' are in weight % (unit '%'; legend p199: 'ice abs. - absolute ice content [weight %]', 'ice grav. - gravimetric ice content [weight %]'; the text layer garbles the first line). The basis comes from the columns' own arithmetic (DocBuilderR5): abs. = 100 grav./(100 + grav.) on 79 of 82 rows; p119 'The gravimetric ice content is calculated in relation to the dry weight of samples.'",
+  "unit_cols": {
+   "7": {
+    "unit": "%",
+    "quote": "gravimetric ice content [weight %]",
+    "page": 199
+   },
+   "8": {
+    "unit": "%",
+    "quote": "gravimetric ice content [weight %]",
+    "page": 199
+   }
+  }
+ },
+ "bzpm:0550|p162t1": {
+  "_why": "BzPM 0550 Appendix 4-2 p162-169 (R5 literature_544/549/582/...): 'ice abs.' / 'ice grav.' print no unit; the text gives the gravimetric ice content in weight % (p124) and the basis comes from the columns' own arithmetic (abs. = 100 grav./(100 + grav.); p111 'Gravimetric ice contents were then calculated using a relation to the dry weight of the samples'), which makes abs. a weight % too.",
+  "unit_cols": {
+   "9": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   },
+   "10": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   },
+   "11": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   }
+  }
+ },
+ "bzpm:0550|p164t1": {
+  "_why": "BzPM 0550 Appendix 4-2 p162-169 (R5 literature_544/549/582/...): 'ice abs.' / 'ice grav.' print no unit; the text gives the gravimetric ice content in weight % (p124) and the basis comes from the columns' own arithmetic (abs. = 100 grav./(100 + grav.); p111 'Gravimetric ice contents were then calculated using a relation to the dry weight of the samples'), which makes abs. a weight % too.",
+  "unit_cols": {
+   "9": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   },
+   "10": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   }
+  }
+ },
+ "bzpm:0550|p168t1": {
+  "_why": "BzPM 0550 Appendix 4-2 p162-169 (R5 literature_544/549/582/...): 'ice abs.' / 'ice grav.' print no unit; the text gives the gravimetric ice content in weight % (p124) and the basis comes from the columns' own arithmetic (abs. = 100 grav./(100 + grav.); p111 'Gravimetric ice contents were then calculated using a relation to the dry weight of the samples'), which makes abs. a weight % too.",
+  "unit_cols": {
+   "9": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   },
+   "10": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   },
+   "11": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   }
+  }
+ },
+ "bzpm:0550|p169t1": {
+  "_why": "BzPM 0550 Appendix 4-2 p169: the continuation of profile Kha-2 (p168) without its section heading; the model's mapping and verdicts were for other columns (no sample was loaded). Same columns as p168.",
+  "table_type": "sample_data",
+  "header_rows": [
+   1
+  ],
+  "id_col": 2,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "depth": {},
+  "lat_col": null,
+  "lon_col": null,
+  "material": "MAT_SED",
+  "site": null,
+  "columns": [
+   {
+    "col": 8,
+    "header": "cryo- structure",
+    "variable": "cryostructure",
+    "unit": null
+   },
+   {
+    "col": 9,
+    "header": "ice abs.",
+    "variable": "ice_content_unspecified",
+    "unit": null
+   },
+   {
+    "col": 10,
+    "header": "ice grav.",
+    "variable": "ice_content_gravimetric",
+    "unit": null
+   }
+  ],
+  "unit_cols": {
+   "9": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   },
+   "10": {
+    "unit": "%",
+    "quote": "The gravimetric ice content is relatively low and amounts 24 to 32 weight %",
+    "page": 124
+   }
+  },
+  "verify": {
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5): same column as p168"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5): same column as p168"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5): same column as p168"
+   }
+  }
+ },
+ "bzpm:0550|p172t1": {
+  "_why": "BzPM 0550 Appendix 4-4 p172 ice samples (R5 literature_544): the headings are row 1 only (row 2 is the first sample, read as a heading, so 'high [m]' and the depths were lost); the label is 'sample no.'; 'high [m]' is the height above the water level of the exposures (p124 'heights above water level').",
+  "header_rows": [
+   1
+  ],
+  "id_col": 8,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "depth": {},
+  "lat_col": null,
+  "lon_col": null,
+  "positions": [
+   {
+    "value_head": "^high \\[m\\]$",
+    "unit": "m",
+    "axis": "height_above_base",
+    "quote": "Two samples were collected for luminescence dating at 2.5 m and 7 m heights above water level",
+    "page": 124,
+    "why": "'high [m]' of the exposure samples: height above the water level (p124)"
+   }
+  ]
+ },
+ "lit:LIT-26bd431939|p89t1": {
+  "_why": "Frappier 2017 Table A1 p89, major cations of the ice samples (R5 fixcheck_105, never loaded): the headings are row 3 under the spanning 'Concentration (ppm)' (row 1); the model's units were refused (not printed in the heading cells), Fe has no vocabulary code and its site sentence was not in the text. Same layout as Table A2 (Sample ID = label, Unit = feature).",
+  "header_rows": [
+   3
+  ],
+  "id_col": 1,
+  "feature_col": 2,
+  "fill_down_cols": [],
+  "depth": {},
+  "site": null,
+  "material": "MAT_ICE",
+  "columns": [
+   {
+    "col": 3,
+    "header": "Ca2+",
+    "variable": "ca",
+    "unit": null
+   },
+   {
+    "col": 5,
+    "header": "K+",
+    "variable": "k",
+    "unit": null
+   },
+   {
+    "col": 6,
+    "header": "Mg2+",
+    "variable": "mg",
+    "unit": null
+   },
+   {
+    "col": 7,
+    "header": "Na+",
+    "variable": "na",
+    "unit": null
+   }
+  ],
+  "verify": {
+   "3": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): calcium"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): potassium"
+   },
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): magnesium"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): sodium"
+   }
+  }
+ },
+ "lit:LIT-818e1a9525|p75t1": {
+  "_why": "Jongejans 2017 Appendix tables p75-78 (R5 batches 3/9/13/14/24, literature_507/519/523/543/561/607/613): 'Magn. suscep.' of the exposure samples is mass-specific (p23: divided by bulk density, unit 10-8 m3 kg-1 'referred to as SI'); of the lake core (BAL16-UPL1-L1) a volume susceptibility (split-core logger, p23). 'Absolute ice content' = (wet - dry)/wet x 100 (eq. 1, p27): wet-mass basis. 'Bulk density' is a dry bulk density, of the exposures computed from the ice content as porosity (eq. 2a, saturation and 2.65 assumed), of the lake core measured (eq. 2b). 'Vol. Corg content' = BD x TOC/100 (eq. 3): derived. Clay/Silt/Sand print fractions of 1 under [vol%] (laser grain size): grain-size class fractions by volume, x100. TN '< 0.1' is a censored bound (central).",
+  "header_rows": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "id_col": 1,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "columns": [
+   {
+    "col": 5,
+    "header": "Magn. suscep. SI-system",
+    "variable": "magnetic_susceptibility_mass",
+    "unit": null
+   },
+   {
+    "col": 6,
+    "header": "Absolute ice content [wt%]",
+    "variable": "ice_content_gravimetric_wet",
+    "unit": "wt%"
+   },
+   {
+    "col": 7,
+    "header": "Bulk density [103 kg m-3]",
+    "variable": "dry_bulk_density",
+    "unit": "103 kg m-3"
+   },
+   {
+    "col": 8,
+    "header": "TN [wt%]",
+    "variable": "total_nitrogen",
+    "unit": "wt%"
+   },
+   {
+    "col": 9,
+    "header": "TC [wt%]",
+    "variable": "total_carbon",
+    "unit": "wt%"
+   },
+   {
+    "col": 10,
+    "header": "TOC [wt%]",
+    "variable": "total_organic_carbon",
+    "unit": "wt%"
+   },
+   {
+    "col": 11,
+    "header": "TOC/TN",
+    "variable": "toc_tn_ratio_mass",
+    "unit": null
+   },
+   {
+    "col": 12,
+    "header": "δ13C [‰]",
+    "variable": "d13c_toc",
+    "unit": "‰"
+   },
+   {
+    "col": 13,
+    "header": "Vol. Corg content [kg m-3]",
+    "variable": "soc_density",
+    "unit": "kg m-3"
+   },
+   {
+    "col": 14,
+    "header": "Clay [vol%]",
+    "variable": "clay_fraction",
+    "unit": "vol%"
+   },
+   {
+    "col": 15,
+    "header": "Silt [vol%]",
+    "variable": "silt_fraction",
+    "unit": "vol%"
+   },
+   {
+    "col": 16,
+    "header": "Sand [vol%]",
+    "variable": "sand_fraction",
+    "unit": "vol%"
+   },
+   {
+    "col": 17,
+    "header": "Mean grain size [μm]",
+    "variable": "grain_size_mean",
+    "unit": "μm"
+   }
+  ],
+  "verify": {
+   "5": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): mass-specific magnetic susceptibility of the exposure samples (p23)"
+   },
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): absolute ice content per wet mass (eq. 1)"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): dry bulk density (eq. 2a computed for the exposures, eq. 2b measured for the lake core)"
+   },
+   "14": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "15": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "16": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "17": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "11": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "12": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "13": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   }
+  },
+  "unit_cols": {
+   "5": {
+    "unit": "10-8 m3 kg-1",
+    "quote": "The unit is [10-8 m3 kg-1] but is referred to as",
+    "page": 23
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 7,
+    "label_rx": "^BAL16-B\\d",
+    "why": "BD = (1 - porosity) x 2.65 g/cm3, the porosity being the ice content of the saturated sample (Equation 2a)",
+    "quote": "the bulk density (BD) [103 kg m-3] of the exposure samples was calculated using Equation 2a",
+    "page": 27
+   },
+   {
+    "col": 13,
+    "why": "TOCvol = BD x TOC/100 (Equation 3)",
+    "quote": "The TOC values were converted to volumetric values [kg m-3] using Equation 3.",
+    "page": 27
+   }
+  ],
+  "fraction_cols": [
+   {
+    "col": 14,
+    "why": "the column prints fractions of 1 under '[vol%]' (clay + silt + sand = 1 on every row)"
+   },
+   {
+    "col": 15,
+    "why": "the column prints fractions of 1 under '[vol%]' (clay + silt + sand = 1 on every row)"
+   },
+   {
+    "col": 16,
+    "why": "the column prints fractions of 1 under '[vol%]' (clay + silt + sand = 1 on every row)"
+   }
+  ],
+  "row_vars": [
+   {
+    "col": 5,
+    "label_rx": "UPL1",
+    "variable": "magnetic_susceptibility_volume",
+    "unit": "SI",
+    "why": "the lake core was measured with a split-core logger: volume susceptibility (p23 'The magnetic susceptibility of the lake core (BAL16-UPL1-L1) was measured at the GFZ using a split-core logger')"
+   }
+  ],
+  "column_vars": [
+   {
+    "col": 6,
+    "variable": "ice_content_gravimetric_wet",
+    "basis": "wet",
+    "basis_quote": "The absolute ice content was calculated using Equation 1 and is expressed in weight percentage. ... Absolute ice content [wt%] = wet weight – dry weight wet weight",
+    "basis_page": 27,
+    "why": "absolute ice content = (wet - dry)/wet x 100 (eq. 1): per wet mass"
+   },
+   {
+    "col": 7,
+    "variable": "dry_bulk_density",
+    "basis": "dry",
+    "basis_quote": "BD [103 kg m-3] = dry weight volume",
+    "basis_page": 27,
+    "why": "dry bulk density: solids per volume (eq. 2a computed, eq. 2b measured)"
+   }
+  ],
+  "_r6": "R6 2026-10-29 (literature_590/657, FIXES_R6 L1/L11): 'Absolute ice content' is named ice_content_gravimetric_wet (eq. 1, wet mass) now that a person's variable is final; Clay/Silt/Sand are clay_fraction / silt_fraction / sand_fraction (by volume, x100 by fraction_cols), not unbounded class fractions; the model's 'no' on the merged-cell copies of these columns hid the person's 'yes' (p77: never loaded)"
+ },
+ "lit:LIT-818e1a9525|p77t1": {
+  "_why": "Jongejans 2017 Appendix tables p75-78 (R5 batches 3/9/13/14/24, literature_507/519/523/543/561/607/613): 'Magn. suscep.' of the exposure samples is mass-specific (p23: divided by bulk density, unit 10-8 m3 kg-1 'referred to as SI'); of the lake core (BAL16-UPL1-L1) a volume susceptibility (split-core logger, p23). 'Absolute ice content' = (wet - dry)/wet x 100 (eq. 1, p27): wet-mass basis. 'Bulk density' is a dry bulk density, of the exposures computed from the ice content as porosity (eq. 2a, saturation and 2.65 assumed), of the lake core measured (eq. 2b). 'Vol. Corg content' = BD x TOC/100 (eq. 3): derived. Clay/Silt/Sand print fractions of 1 under [vol%] (laser grain size): grain-size class fractions by volume, x100. TN '< 0.1' is a censored bound (central).",
+  "header_rows": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "id_col": 1,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "columns": [
+   {
+    "col": 6,
+    "header": "Magn. suscep. SI-system",
+    "variable": "magnetic_susceptibility_mass",
+    "unit": null
+   },
+   {
+    "col": 8,
+    "header": "Absolute ice content [wt%]",
+    "variable": "ice_content_gravimetric_wet",
+    "unit": "wt%"
+   },
+   {
+    "col": 9,
+    "header": "Bulk density [103 kg m-3]",
+    "variable": "dry_bulk_density",
+    "unit": "103 kg m-3"
+   },
+   {
+    "col": 10,
+    "header": "TN [wt%]",
+    "variable": "total_nitrogen",
+    "unit": "wt%"
+   },
+   {
+    "col": 11,
+    "header": "TC [wt%]",
+    "variable": "total_carbon",
+    "unit": "wt%"
+   },
+   {
+    "col": 12,
+    "header": "TOC [wt%]",
+    "variable": "total_organic_carbon",
+    "unit": "wt%"
+   },
+   {
+    "col": 13,
+    "header": "TOC/TN",
+    "variable": "toc_tn_ratio_mass",
+    "unit": null
+   },
+   {
+    "col": 14,
+    "header": "δ13C [‰]",
+    "variable": "d13c_toc",
+    "unit": "‰"
+   },
+   {
+    "col": 16,
+    "header": "Vol. Corg content [kg m-3]",
+    "variable": "soc_density",
+    "unit": "kg m-3"
+   },
+   {
+    "col": 19,
+    "header": "Clay [vol%]",
+    "variable": "clay_fraction",
+    "unit": "vol%"
+   },
+   {
+    "col": 22,
+    "header": "Silt [vol%]",
+    "variable": "silt_fraction",
+    "unit": "vol%"
+   },
+   {
+    "col": 25,
+    "header": "Sand [vol%]",
+    "variable": "sand_fraction",
+    "unit": "vol%"
+   },
+   {
+    "col": 28,
+    "header": "Mean grain size [μm]",
+    "variable": "grain_size_mean",
+    "unit": "μm"
+   }
+  ],
+  "verify": {
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): mass-specific magnetic susceptibility of the exposure samples (p23)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): absolute ice content per wet mass (eq. 1)"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): dry bulk density (eq. 2a computed for the exposures, eq. 2b measured for the lake core)"
+   },
+   "19": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "22": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "25": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "28": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): mean grain size"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "11": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "12": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "13": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "14": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "15": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "18": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "20": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "21": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "23": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "24": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "26": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   }
+  },
+  "unit_cols": {
+   "6": {
+    "unit": "10-8 m3 kg-1",
+    "quote": "The unit is [10-8 m3 kg-1] but is referred to as",
+    "page": 23
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 9,
+    "label_rx": "^BAL16-B\\d",
+    "why": "BD = (1 - porosity) x 2.65 g/cm3, the porosity being the ice content of the saturated sample (Equation 2a)",
+    "quote": "the bulk density (BD) [103 kg m-3] of the exposure samples was calculated using Equation 2a",
+    "page": 27
+   },
+   {
+    "col": 16,
+    "why": "TOCvol = BD x TOC/100 (Equation 3)",
+    "quote": "The TOC values were converted to volumetric values [kg m-3] using Equation 3.",
+    "page": 27
+   }
+  ],
+  "fraction_cols": [
+   {
+    "col": 19,
+    "why": "the column prints fractions of 1 under '[vol%]' (clay + silt + sand = 1 on every row)"
+   },
+   {
+    "col": 22,
+    "why": "the column prints fractions of 1 under '[vol%]' (clay + silt + sand = 1 on every row)"
+   },
+   {
+    "col": 25,
+    "why": "the column prints fractions of 1 under '[vol%]' (clay + silt + sand = 1 on every row)"
+   }
+  ],
+  "row_vars": [
+   {
+    "col": 6,
+    "label_rx": "UPL1",
+    "variable": "magnetic_susceptibility_volume",
+    "unit": "SI",
+    "why": "the lake core was measured with a split-core logger: volume susceptibility (p23 'The magnetic susceptibility of the lake core (BAL16-UPL1-L1) was measured at the GFZ using a split-core logger')"
+   }
+  ],
+  "column_vars": [
+   {
+    "col": 8,
+    "variable": "ice_content_gravimetric_wet",
+    "basis": "wet",
+    "basis_quote": "The absolute ice content was calculated using Equation 1 and is expressed in weight percentage. ... Absolute ice content [wt%] = wet weight – dry weight wet weight",
+    "basis_page": 27,
+    "why": "absolute ice content = (wet - dry)/wet x 100 (eq. 1): per wet mass"
+   },
+   {
+    "col": 9,
+    "variable": "dry_bulk_density",
+    "basis": "dry",
+    "basis_quote": "BD [103 kg m-3] = dry weight volume",
+    "basis_page": 27,
+    "why": "dry bulk density: solids per volume (eq. 2a computed, eq. 2b measured)"
+   }
+  ],
+  "_r6": "R6 2026-10-29 (literature_590/657, FIXES_R6 L1/L11): 'Absolute ice content' is named ice_content_gravimetric_wet (eq. 1, wet mass) now that a person's variable is final; Clay/Silt/Sand are clay_fraction / silt_fraction / sand_fraction (by volume, x100 by fraction_cols), not unbounded class fractions; the model's 'no' on the merged-cell copies of these columns hid the person's 'yes' (p77: never loaded)"
+ },
+ "lit:LIT-818e1a9525|p78t1": {
+  "_why": "Jongejans 2017 Appendix tables p75-78 (R5 batches 3/9/13/14/24, literature_507/519/523/543/561/607/613): 'Magn. suscep.' of the exposure samples is mass-specific (p23: divided by bulk density, unit 10-8 m3 kg-1 'referred to as SI'); of the lake core (BAL16-UPL1-L1) a volume susceptibility (split-core logger, p23). 'Absolute ice content' = (wet - dry)/wet x 100 (eq. 1, p27): wet-mass basis. 'Bulk density' is a dry bulk density, of the exposures computed from the ice content as porosity (eq. 2a, saturation and 2.65 assumed), of the lake core measured (eq. 2b). 'Vol. Corg content' = BD x TOC/100 (eq. 3): derived. Clay/Silt/Sand print fractions of 1 under [vol%] (laser grain size): grain-size class fractions by volume, x100. TN '< 0.1' is a censored bound (central).",
+  "header_rows": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "id_col": 1,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "columns": [
+   {
+    "col": 6,
+    "header": "Magn. suscep. SI-system",
+    "variable": "magnetic_susceptibility_mass",
+    "unit": null
+   },
+   {
+    "col": 8,
+    "header": "Absolute ice content [wt%]",
+    "variable": "ice_content_gravimetric_wet",
+    "unit": "wt%"
+   },
+   {
+    "col": 9,
+    "header": "Bulk density [103 kg m-3]",
+    "variable": "dry_bulk_density",
+    "unit": "103 kg m-3"
+   },
+   {
+    "col": 10,
+    "header": "TN [wt%]",
+    "variable": "total_nitrogen",
+    "unit": "wt%"
+   },
+   {
+    "col": 11,
+    "header": "TC [wt%]",
+    "variable": "total_carbon",
+    "unit": "wt%"
+   },
+   {
+    "col": 12,
+    "header": "TOC [wt%]",
+    "variable": "total_organic_carbon",
+    "unit": "wt%"
+   },
+   {
+    "col": 13,
+    "header": "TOC/TN",
+    "variable": "toc_tn_ratio_mass",
+    "unit": null
+   },
+   {
+    "col": 14,
+    "header": "δ13C [‰]",
+    "variable": "d13c_toc",
+    "unit": "‰"
+   },
+   {
+    "col": 16,
+    "header": "Vol. Corg content [kg m-3]",
+    "variable": "soc_density",
+    "unit": "kg m-3"
+   },
+   {
+    "col": 18,
+    "header": "Clay [vol%]",
+    "variable": "clay_fraction",
+    "unit": "vol%"
+   },
+   {
+    "col": 20,
+    "header": "Silt [vol%]",
+    "variable": "silt_fraction",
+    "unit": "vol%"
+   },
+   {
+    "col": 23,
+    "header": "Sand [vol%]",
+    "variable": "sand_fraction",
+    "unit": "vol%"
+   },
+   {
+    "col": 26,
+    "header": "Mean grain size [μm]",
+    "variable": "grain_size_mean",
+    "unit": "μm"
+   }
+  ],
+  "verify": {
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): mass-specific magnetic susceptibility of the exposure samples (p23)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): absolute ice content per wet mass (eq. 1)"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): dry bulk density (eq. 2a computed for the exposures, eq. 2b measured for the lake core)"
+   },
+   "18": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "20": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "23": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "26": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): mean grain size"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "11": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "12": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "13": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "14": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "15": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed"
+   },
+   "17": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "19": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "21": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "22": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   },
+   "24": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay, silt and sand fractions by volume (laser grain size, p24), printed as fractions of 1 under [vol%] (x100); the model's 'no' was about vol% vs mass %"
+   }
+  },
+  "unit_cols": {
+   "6": {
+    "unit": "10-8 m3 kg-1",
+    "quote": "The unit is [10-8 m3 kg-1] but is referred to as",
+    "page": 23
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 9,
+    "label_rx": "^BAL16-B\\d",
+    "why": "BD = (1 - porosity) x 2.65 g/cm3, the porosity being the ice content of the saturated sample (Equation 2a)",
+    "quote": "the bulk density (BD) [103 kg m-3] of the exposure samples was calculated using Equation 2a",
+    "page": 27
+   },
+   {
+    "col": 16,
+    "why": "TOCvol = BD x TOC/100 (Equation 3)",
+    "quote": "The TOC values were converted to volumetric values [kg m-3] using Equation 3.",
+    "page": 27
+   }
+  ],
+  "fraction_cols": [
+   {
+    "col": 18,
+    "why": "the column prints fractions of 1 under '[vol%]' (clay + silt + sand = 1 on every row)"
+   },
+   {
+    "col": 20,
+    "why": "the column prints fractions of 1 under '[vol%]' (clay + silt + sand = 1 on every row)"
+   },
+   {
+    "col": 23,
+    "why": "the column prints fractions of 1 under '[vol%]' (clay + silt + sand = 1 on every row)"
+   }
+  ],
+  "row_vars": [
+   {
+    "col": 6,
+    "label_rx": "UPL1",
+    "variable": "magnetic_susceptibility_volume",
+    "unit": "SI",
+    "why": "the lake core was measured with a split-core logger: volume susceptibility (p23 'The magnetic susceptibility of the lake core (BAL16-UPL1-L1) was measured at the GFZ using a split-core logger')"
+   }
+  ],
+  "column_vars": [
+   {
+    "col": 8,
+    "variable": "ice_content_gravimetric_wet",
+    "basis": "wet",
+    "basis_quote": "The absolute ice content was calculated using Equation 1 and is expressed in weight percentage. ... Absolute ice content [wt%] = wet weight – dry weight wet weight",
+    "basis_page": 27,
+    "why": "absolute ice content = (wet - dry)/wet x 100 (eq. 1): per wet mass"
+   },
+   {
+    "col": 9,
+    "variable": "dry_bulk_density",
+    "basis": "dry",
+    "basis_quote": "BD [103 kg m-3] = dry weight volume",
+    "basis_page": 27,
+    "why": "dry bulk density: solids per volume (eq. 2a computed, eq. 2b measured)"
+   }
+  ],
+  "_r6": "R6 2026-10-29 (literature_590/657, FIXES_R6 L1/L11): 'Absolute ice content' is named ice_content_gravimetric_wet (eq. 1, wet mass) now that a person's variable is final; Clay/Silt/Sand are clay_fraction / silt_fraction / sand_fraction (by volume, x100 by fraction_cols), not unbounded class fractions; the model's 'no' on the merged-cell copies of these columns hid the person's 'yes' (p77: never loaded)"
+ },
+ "lit:LIT-818e1a9525|p79t1": {
+  "_why": "Jongejans 2017 p79 (R5 literature_571): two tables on one page (Table A.2 n-alkanes and Table A.3 brGDGTs) were extracted as one grid without headings; the model mapped brGDGT columns onto n-alkane cells (3.6 is nC20 of B4-2) and the rows duplicate the samples of Table A.1 without depth. Not loaded until the page is re-extracted per table.",
+  "table_type": "other"
+ },
+ "_round5": "Audit round 5 (2026-10-27, literature agent). New fields read by DocBuilderR5 (hpc/extract_tables.py): derived_cols [{head|col, variable, why, quote, page, dated_in}] (values computed by the source: is_derived + derivation; a row printed in a dated_in table keeps its variable); fraction_cols [{head|col, why}] (fractions of 1 under a % heading: value_norm x100); depth_reference {text, quote, page}; subsample_cols {no, from, to, run_from, run_to}; hemisphere {lon: 'W' | lat: 'S', quote, page}. A table the model did not map is built when its override gives table_type and columns.",
+ "lit:LIT-fa54852e73|p47t1": {
+  "_why": "Mahony 2015 Table 3-1 p47 (R5 batch 28, literature_525/628): the localities and their DMS points; the model read the merged-cell copies (name col 1, lat 7, lon 10), which are empty on half the rows, and the longitudes print no W. The thesis states the area is at 139° W (p15).",
+  "header_rows": [
+   1
+  ],
+  "id_col": 2,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "lat_col": 8,
+  "lon_col": 11,
+  "depth": {},
+  "hemisphere": {
+   "lon": "W",
+   "quote": "located in close proximity to Dawson City, Yukon (64° 3’ 35.8” N, 139° 24’ 39.02” W).",
+   "page": 15
+  }
+ },
+ "lit:LIT-fa54852e73|p144t1": {
+  "_why": "Mahony 2015 Table 4-1a: the 85 dates of Appendix A (p193-195), which also prints the 1-sigma calibrated range; loaded from Appendix A only. The merged heading of this page made the model store the '±' (140) as calibrated_age and lose the calibrated ages (R5 batches 17/19/26/27, literature_568/576/585/594/648).",
+  "table_type": "other"
+ },
+ "lit:LIT-fa54852e73|p145t1": {
+  "_why": "Mahony 2015 Table 4-1b: the 85 dates of Appendix A (p193-195), which also prints the 1-sigma calibrated range; loaded from Appendix A only. The merged heading of this page made the model store the '±' (140) as calibrated_age and lose the calibrated ages (R5 batches 17/19/26/27, literature_568/576/585/594/648).",
+  "table_type": "other"
+ },
+ "lit:LIT-fa54852e73|p193t1": {
+  "_why": "Mahony 2015 Appendix A (p193-195, R5 literature_557/594/648): label = Sample (not Site), the locality is the feature; '14C date' in 14C yrs BP as Table 4-1a heads it (p144); '±' is the 1-sigma of the 14C date; the 1-sigma calibrated range (max/min) and its mean are calibrated ages; 'Material' is the dated material. 'Low mass samples (mgC)' has no vocabulary variable.",
+  "table_type": "sample_data",
+  "header_rows": [
+   1,
+   2
+  ],
+  "id_col": 2,
+  "feature_col": 1,
+  "feature_kind": "exposure",
+  "fill_down_cols": [
+   1
+  ],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": null,
+  "columns": [
+   {
+    "col": 3,
+    "header": "Cal yr BP (mean)",
+    "variable": "calibrated_age",
+    "unit": "Cal yr BP"
+   },
+   {
+    "col": 4,
+    "header": "Cal yr BP max (1σ)",
+    "variable": "calibrated_age",
+    "unit": "Cal yr BP"
+   },
+   {
+    "col": 5,
+    "header": "Cal yr BP min (1σ)",
+    "variable": "calibrated_age",
+    "unit": "Cal yr BP"
+   },
+   {
+    "col": 6,
+    "header": "14C date",
+    "variable": "radiocarbon_age",
+    "unit": null
+   },
+   {
+    "col": 7,
+    "header": "±",
+    "variable": "radiocarbon_age_error",
+    "unit": null
+   },
+   {
+    "col": 8,
+    "header": "Lab ID",
+    "variable": "lab_code",
+    "unit": null
+   },
+   {
+    "col": 10,
+    "header": "Material",
+    "variable": "dated_material",
+    "unit": null
+   }
+  ],
+  "unit_cols": {
+   "6": {
+    "unit": "14C yrs BP",
+    "quote": "Site Sample Cal yrs BP 14C yrs BP",
+    "page": 144
+   }
+  },
+  "verify": {
+   "3": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): mean calibrated age"
+   },
+   "4": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): upper bound of the 1-sigma calibrated range"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): lower bound of the 1-sigma calibrated range"
+   },
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): conventional 14C age"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): 1-sigma of the 14C age"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): AMS laboratory code"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): dated material"
+   }
+  }
+ },
+ "lit:LIT-fa54852e73|p195t1": {
+  "_why": "Mahony 2015 Appendix A (p193-195, R5 literature_557/594/648): label = Sample (not Site), the locality is the feature; '14C date' in 14C yrs BP as Table 4-1a heads it (p144); '±' is the 1-sigma of the 14C date; the 1-sigma calibrated range (max/min) and its mean are calibrated ages; 'Material' is the dated material. 'Low mass samples (mgC)' has no vocabulary variable.",
+  "table_type": "sample_data",
+  "header_rows": [
+   1,
+   2
+  ],
+  "id_col": 2,
+  "feature_col": 1,
+  "feature_kind": "exposure",
+  "fill_down_cols": [
+   1
+  ],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": null,
+  "columns": [
+   {
+    "col": 3,
+    "header": "Cal yr BP (mean)",
+    "variable": "calibrated_age",
+    "unit": "Cal yr BP"
+   },
+   {
+    "col": 4,
+    "header": "Cal yr BP max (1σ)",
+    "variable": "calibrated_age",
+    "unit": "Cal yr BP"
+   },
+   {
+    "col": 5,
+    "header": "Cal yr BP min (1σ)",
+    "variable": "calibrated_age",
+    "unit": "Cal yr BP"
+   },
+   {
+    "col": 6,
+    "header": "14C date",
+    "variable": "radiocarbon_age",
+    "unit": null
+   },
+   {
+    "col": 7,
+    "header": "±",
+    "variable": "radiocarbon_age_error",
+    "unit": null
+   },
+   {
+    "col": 8,
+    "header": "Lab ID",
+    "variable": "lab_code",
+    "unit": null
+   },
+   {
+    "col": 10,
+    "header": "Material",
+    "variable": "dated_material",
+    "unit": null
+   }
+  ],
+  "unit_cols": {
+   "6": {
+    "unit": "14C yrs BP",
+    "quote": "Site Sample Cal yrs BP 14C yrs BP",
+    "page": 144
+   }
+  },
+  "verify": {
+   "3": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): mean calibrated age"
+   },
+   "4": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): upper bound of the 1-sigma calibrated range"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): lower bound of the 1-sigma calibrated range"
+   },
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): conventional 14C age"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): 1-sigma of the 14C age"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): AMS laboratory code"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): dated material"
+   }
+  }
+ },
+ "lit:LIT-fa54852e73|p197t1": {
+  "_why": "Mahony 2015 Appendix C (p197-198, R5 literature_533/547/615): label = Sample (not Site); '%C' is total carbon (p32: Shimadzu TOC-V/TN on unacidified soils; 'Total carbon ranges ...' throughout chapter 3), '%N' total nitrogen; the heading 'C:N' states neither mass nor atomic and the carbon is TC (left to the central C/N step). 'Age (cal yr BP)' is interpolated between dated macrofossils (p141) except for the dated samples of Appendix A. The model's lat/lon/depth claims on columns 3-6 hid %C and %N.",
+  "header_rows": [
+   1
+  ],
+  "id_col": 3,
+  "feature_col": 2,
+  "feature_kind": "exposure",
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": null,
+  "columns": [
+   {
+    "col": 4,
+    "header": "Age (cal yr BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yr BP"
+   },
+   {
+    "col": 5,
+    "header": "%C",
+    "variable": "total_carbon",
+    "unit": "%"
+   },
+   {
+    "col": 6,
+    "header": "%N",
+    "variable": "total_nitrogen",
+    "unit": "%"
+   },
+   {
+    "col": 7,
+    "header": "C:N",
+    "variable": "toc_tn_ratio_mass",
+    "unit": null
+   }
+  ],
+  "verify": {
+   "4": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): age in cal yr BP"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): '%C' of unacidified soil = total carbon (p32 'Total carbon and nitrogen analyses of Klondike soils')"
+   },
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): '%N' = total nitrogen (p32)"
+   },
+   "7": {
+    "verdict": "close",
+    "why": "person (agent literature_r5): 'C:N' computed with total carbon (%C), basis not stated; the C/N code is decided centrally"
+   }
+  },
+  "unit_cols": {
+   "5": {
+    "unit": "%",
+    "quote": "Total carbon ranges from 1.6 to 3.0% and total nitrogen ranges from 0.1 to 0.3%",
+    "page": 51
+   },
+   "6": {
+    "unit": "%",
+    "quote": "Total carbon ranges from 1.6 to 3.0% and total nitrogen ranges from 0.1 to 0.3%",
+    "page": 51
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 4,
+    "variable": "age_unspecified",
+    "why": "age interpolated between dated macrofossils by the depositional model (age-depth model), not a date of this sample",
+    "quote": "Ages for the organic materials were interpolated between dated macrofossils.",
+    "page": 141,
+    "dated_in": [
+     "p193t1",
+     "p194t1",
+     "p195t1"
+    ]
+   }
+  ]
+ },
+ "lit:LIT-fa54852e73|p199t1": {
+  "_why": "Mahony 2015 Appendix D (p199-207, R5 literature_514/524/531/557/637/638/643): label = Sample (not Site); 'Age of organics' is interpolated between dated macrofossils (p141) except the dated samples of Appendix A; 'Age of waters' = Age organics - palaeo-active-layer depth x aggradation rate (p141): both derived; 'Material' names the sample (hand/core sample, ice wedge, segregated ice, plant macros, nests); 'Height in section (m)' is the position. 'Aggradation rate' has no vocabulary variable. The model left p199 grid 2 and p206 grid 2 unmapped (Lower/Upper Hunker, part of Lucky Lady II never loaded).",
+  "table_type": "sample_data",
+  "header_rows": [
+   1
+  ],
+  "id_col": 3,
+  "feature_col": 1,
+  "feature_kind": "exposure",
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": null,
+  "columns": [
+   {
+    "col": 6,
+    "header": "Age of organics (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 7,
+    "header": "Age of waters (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 8,
+    "header": "δ2H (‰)",
+    "variable": "d2h_water",
+    "unit": "‰"
+   },
+   {
+    "col": 9,
+    "header": "δ18O (‰)",
+    "variable": "d18o_water",
+    "unit": "‰"
+   },
+   {
+    "col": 10,
+    "header": "D-excess (‰)",
+    "variable": "d_excess",
+    "unit": "‰"
+   }
+  ],
+  "verify": {
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): age of the organics in cal yrs BP (derived unless dated)"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): modelled age of the pore water in cal yrs BP (derived)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d2H of pore ice / ice wedge"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d18O of pore ice / ice wedge"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): deuterium excess"
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 6,
+    "variable": "age_unspecified",
+    "why": "age interpolated between dated macrofossils by the depositional model (age-depth model), not a date of this sample",
+    "quote": "Ages for the organic materials were interpolated between dated macrofossils.",
+    "page": 141,
+    "dated_in": [
+     "p193t1",
+     "p194t1",
+     "p195t1"
+    ]
+   },
+   {
+    "col": 7,
+    "variable": "age_unspecified",
+    "why": "age of the pore water computed from the organic age, the aggradation rate and an assumed palaeo-active-layer depth (Agewaters = Ageorganics - palaeo-active-layer depth x aggradation rate)",
+    "quote": "Estimation of the age of pore waters is calculated based on aggradation rates and active layer depths",
+    "page": 141
+   }
+  ]
+ },
+ "lit:LIT-fa54852e73|p199t2": {
+  "_why": "Mahony 2015 Appendix D (p199-207, R5 literature_514/524/531/557/637/638/643): label = Sample (not Site); 'Age of organics' is interpolated between dated macrofossils (p141) except the dated samples of Appendix A; 'Age of waters' = Age organics - palaeo-active-layer depth x aggradation rate (p141): both derived; 'Material' names the sample (hand/core sample, ice wedge, segregated ice, plant macros, nests); 'Height in section (m)' is the position. 'Aggradation rate' has no vocabulary variable. The model left p199 grid 2 and p206 grid 2 unmapped (Lower/Upper Hunker, part of Lucky Lady II never loaded).",
+  "table_type": "sample_data",
+  "header_rows": [
+   1
+  ],
+  "id_col": 3,
+  "feature_col": 1,
+  "feature_kind": "exposure",
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": null,
+  "columns": [
+   {
+    "col": 6,
+    "header": "Age of organics (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 7,
+    "header": "Age of waters (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 8,
+    "header": "δ2H (‰)",
+    "variable": "d2h_water",
+    "unit": "‰"
+   },
+   {
+    "col": 9,
+    "header": "δ18O (‰)",
+    "variable": "d18o_water",
+    "unit": "‰"
+   },
+   {
+    "col": 10,
+    "header": "D-excess (‰)",
+    "variable": "d_excess",
+    "unit": "‰"
+   }
+  ],
+  "verify": {
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): age of the organics in cal yrs BP (derived unless dated)"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): modelled age of the pore water in cal yrs BP (derived)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d2H of pore ice / ice wedge"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d18O of pore ice / ice wedge"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): deuterium excess"
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 6,
+    "variable": "age_unspecified",
+    "why": "age interpolated between dated macrofossils by the depositional model (age-depth model), not a date of this sample",
+    "quote": "Ages for the organic materials were interpolated between dated macrofossils.",
+    "page": 141,
+    "dated_in": [
+     "p193t1",
+     "p194t1",
+     "p195t1"
+    ]
+   },
+   {
+    "col": 7,
+    "variable": "age_unspecified",
+    "why": "age of the pore water computed from the organic age, the aggradation rate and an assumed palaeo-active-layer depth (Agewaters = Ageorganics - palaeo-active-layer depth x aggradation rate)",
+    "quote": "Estimation of the age of pore waters is calculated based on aggradation rates and active layer depths",
+    "page": 141
+   }
+  ]
+ },
+ "lit:LIT-fa54852e73|p200t2": {
+  "_why": "Mahony 2015 Appendix D (p199-207, R5 literature_514/524/531/557/637/638/643): label = Sample (not Site); 'Age of organics' is interpolated between dated macrofossils (p141) except the dated samples of Appendix A; 'Age of waters' = Age organics - palaeo-active-layer depth x aggradation rate (p141): both derived; 'Material' names the sample (hand/core sample, ice wedge, segregated ice, plant macros, nests); 'Height in section (m)' is the position. 'Aggradation rate' has no vocabulary variable. The model left p199 grid 2 and p206 grid 2 unmapped (Lower/Upper Hunker, part of Lucky Lady II never loaded).",
+  "table_type": "sample_data",
+  "header_rows": [
+   1
+  ],
+  "id_col": 3,
+  "feature_col": 1,
+  "feature_kind": "exposure",
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": null,
+  "columns": [
+   {
+    "col": 6,
+    "header": "Age of organics (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 7,
+    "header": "Age of waters (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 8,
+    "header": "δ2H (‰)",
+    "variable": "d2h_water",
+    "unit": "‰"
+   },
+   {
+    "col": 9,
+    "header": "δ18O (‰)",
+    "variable": "d18o_water",
+    "unit": "‰"
+   },
+   {
+    "col": 10,
+    "header": "D-excess (‰)",
+    "variable": "d_excess",
+    "unit": "‰"
+   }
+  ],
+  "verify": {
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): age of the organics in cal yrs BP (derived unless dated)"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): modelled age of the pore water in cal yrs BP (derived)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d2H of pore ice / ice wedge"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d18O of pore ice / ice wedge"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): deuterium excess"
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 6,
+    "variable": "age_unspecified",
+    "why": "age interpolated between dated macrofossils by the depositional model (age-depth model), not a date of this sample",
+    "quote": "Ages for the organic materials were interpolated between dated macrofossils.",
+    "page": 141,
+    "dated_in": [
+     "p193t1",
+     "p194t1",
+     "p195t1"
+    ]
+   },
+   {
+    "col": 7,
+    "variable": "age_unspecified",
+    "why": "age of the pore water computed from the organic age, the aggradation rate and an assumed palaeo-active-layer depth (Agewaters = Ageorganics - palaeo-active-layer depth x aggradation rate)",
+    "quote": "Estimation of the age of pore waters is calculated based on aggradation rates and active layer depths",
+    "page": 141
+   }
+  ]
+ },
+ "lit:LIT-fa54852e73|p203t2": {
+  "_why": "Mahony 2015 Appendix D (p199-207, R5 literature_514/524/531/557/637/638/643): label = Sample (not Site); 'Age of organics' is interpolated between dated macrofossils (p141) except the dated samples of Appendix A; 'Age of waters' = Age organics - palaeo-active-layer depth x aggradation rate (p141): both derived; 'Material' names the sample (hand/core sample, ice wedge, segregated ice, plant macros, nests); 'Height in section (m)' is the position. 'Aggradation rate' has no vocabulary variable. The model left p199 grid 2 and p206 grid 2 unmapped (Lower/Upper Hunker, part of Lucky Lady II never loaded).",
+  "table_type": "sample_data",
+  "header_rows": [
+   1
+  ],
+  "id_col": 3,
+  "feature_col": 1,
+  "feature_kind": "exposure",
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": null,
+  "columns": [
+   {
+    "col": 6,
+    "header": "Age of organics (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 7,
+    "header": "Age of waters (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 8,
+    "header": "δ2H (‰)",
+    "variable": "d2h_water",
+    "unit": "‰"
+   },
+   {
+    "col": 9,
+    "header": "δ18O (‰)",
+    "variable": "d18o_water",
+    "unit": "‰"
+   },
+   {
+    "col": 10,
+    "header": "D-excess (‰)",
+    "variable": "d_excess",
+    "unit": "‰"
+   }
+  ],
+  "verify": {
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): age of the organics in cal yrs BP (derived unless dated)"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): modelled age of the pore water in cal yrs BP (derived)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d2H of pore ice / ice wedge"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d18O of pore ice / ice wedge"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): deuterium excess"
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 6,
+    "variable": "age_unspecified",
+    "why": "age interpolated between dated macrofossils by the depositional model (age-depth model), not a date of this sample",
+    "quote": "Ages for the organic materials were interpolated between dated macrofossils.",
+    "page": 141,
+    "dated_in": [
+     "p193t1",
+     "p194t1",
+     "p195t1"
+    ]
+   },
+   {
+    "col": 7,
+    "variable": "age_unspecified",
+    "why": "age of the pore water computed from the organic age, the aggradation rate and an assumed palaeo-active-layer depth (Agewaters = Ageorganics - palaeo-active-layer depth x aggradation rate)",
+    "quote": "Estimation of the age of pore waters is calculated based on aggradation rates and active layer depths",
+    "page": 141
+   }
+  ]
+ },
+ "lit:LIT-fa54852e73|p206t1": {
+  "_why": "Mahony 2015 Appendix D (p199-207, R5 literature_514/524/531/557/637/638/643): label = Sample (not Site); 'Age of organics' is interpolated between dated macrofossils (p141) except the dated samples of Appendix A; 'Age of waters' = Age organics - palaeo-active-layer depth x aggradation rate (p141): both derived; 'Material' names the sample (hand/core sample, ice wedge, segregated ice, plant macros, nests); 'Height in section (m)' is the position. 'Aggradation rate' has no vocabulary variable. The model left p199 grid 2 and p206 grid 2 unmapped (Lower/Upper Hunker, part of Lucky Lady II never loaded).",
+  "table_type": "sample_data",
+  "header_rows": [
+   1
+  ],
+  "id_col": 3,
+  "feature_col": 1,
+  "feature_kind": "exposure",
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": null,
+  "columns": [
+   {
+    "col": 6,
+    "header": "Age of organics (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 7,
+    "header": "Age of waters (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 8,
+    "header": "δ2H (‰)",
+    "variable": "d2h_water",
+    "unit": "‰"
+   },
+   {
+    "col": 9,
+    "header": "δ18O (‰)",
+    "variable": "d18o_water",
+    "unit": "‰"
+   },
+   {
+    "col": 10,
+    "header": "D-excess (‰)",
+    "variable": "d_excess",
+    "unit": "‰"
+   }
+  ],
+  "verify": {
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): age of the organics in cal yrs BP (derived unless dated)"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): modelled age of the pore water in cal yrs BP (derived)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d2H of pore ice / ice wedge"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d18O of pore ice / ice wedge"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): deuterium excess"
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 6,
+    "variable": "age_unspecified",
+    "why": "age interpolated between dated macrofossils by the depositional model (age-depth model), not a date of this sample",
+    "quote": "Ages for the organic materials were interpolated between dated macrofossils.",
+    "page": 141,
+    "dated_in": [
+     "p193t1",
+     "p194t1",
+     "p195t1"
+    ]
+   },
+   {
+    "col": 7,
+    "variable": "age_unspecified",
+    "why": "age of the pore water computed from the organic age, the aggradation rate and an assumed palaeo-active-layer depth (Agewaters = Ageorganics - palaeo-active-layer depth x aggradation rate)",
+    "quote": "Estimation of the age of pore waters is calculated based on aggradation rates and active layer depths",
+    "page": 141
+   }
+  ]
+ },
+ "lit:LIT-fa54852e73|p206t2": {
+  "_why": "Mahony 2015 Appendix D (p199-207, R5 literature_514/524/531/557/637/638/643): label = Sample (not Site); 'Age of organics' is interpolated between dated macrofossils (p141) except the dated samples of Appendix A; 'Age of waters' = Age organics - palaeo-active-layer depth x aggradation rate (p141): both derived; 'Material' names the sample (hand/core sample, ice wedge, segregated ice, plant macros, nests); 'Height in section (m)' is the position. 'Aggradation rate' has no vocabulary variable. The model left p199 grid 2 and p206 grid 2 unmapped (Lower/Upper Hunker, part of Lucky Lady II never loaded).",
+  "table_type": "sample_data",
+  "header_rows": [
+   1
+  ],
+  "id_col": 3,
+  "feature_col": 1,
+  "feature_kind": "exposure",
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": null,
+  "columns": [
+   {
+    "col": 6,
+    "header": "Age of organics (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 7,
+    "header": "Age of waters (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   },
+   {
+    "col": 8,
+    "header": "δ2H (‰)",
+    "variable": "d2h_water",
+    "unit": "‰"
+   },
+   {
+    "col": 9,
+    "header": "δ18O (‰)",
+    "variable": "d18o_water",
+    "unit": "‰"
+   },
+   {
+    "col": 10,
+    "header": "D-excess (‰)",
+    "variable": "d_excess",
+    "unit": "‰"
+   }
+  ],
+  "verify": {
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): age of the organics in cal yrs BP (derived unless dated)"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): modelled age of the pore water in cal yrs BP (derived)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d2H of pore ice / ice wedge"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): d18O of pore ice / ice wedge"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): deuterium excess"
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 6,
+    "variable": "age_unspecified",
+    "why": "age interpolated between dated macrofossils by the depositional model (age-depth model), not a date of this sample",
+    "quote": "Ages for the organic materials were interpolated between dated macrofossils.",
+    "page": 141,
+    "dated_in": [
+     "p193t1",
+     "p194t1",
+     "p195t1"
+    ]
+   },
+   {
+    "col": 7,
+    "variable": "age_unspecified",
+    "why": "age of the pore water computed from the organic age, the aggradation rate and an assumed palaeo-active-layer depth (Agewaters = Ageorganics - palaeo-active-layer depth x aggradation rate)",
+    "quote": "Estimation of the age of pore waters is calculated based on aggradation rates and active layer depths",
+    "page": 141
+   }
+  ]
+ },
+ "lit:LIT-fa54852e73|p214t1": {
+  "_why": "Mahony 2015 Appendix G p214 'Volumetric ice contents of 18 pore ice samples' (R5 literature_525/581/628): label = Sample (not Unit, not a lab code); 'Ice Volume (%)' is a volumetric ice content of frozen core/hand samples; the ages are pore-water ages of the depositional models (derived). The table has no site column: the samples are placed by their localities in Appendices C/D (extract_site_corrections_rows.csv).",
+  "header_rows": [
+   1
+  ],
+  "id_col": 4,
+  "feature_col": null,
+  "feature_kind": "exposure",
+  "fill_down_cols": [],
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "material": "MAT_CORE",
+  "columns": [
+   {
+    "col": 2,
+    "header": "Ice Volume (%)",
+    "variable": "ice_content_volumetric",
+    "unit": "%"
+   },
+   {
+    "col": 3,
+    "header": "Age (cal yrs BP)",
+    "variable": "calibrated_age",
+    "unit": "cal yrs BP"
+   }
+  ],
+  "basis_cols": {
+   "2": {
+    "basis": "volume",
+    "basis_quote": "Appendix G: Volumetric ice contents of 18 pore ice samples",
+    "basis_page": 214
+   }
+  },
+  "verify": {
+   "2": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): volumetric ice content of a pore-ice sample"
+   },
+   "3": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): age in cal yrs BP (derived: pore-water age)"
+   }
+  },
+  "derived_cols": [
+   {
+    "col": 3,
+    "variable": "age_unspecified",
+    "why": "pore-ice (water) age from the depositional model: computed from organic ages, aggradation rates and active-layer depths",
+    "quote": "Estimation of the age of pore waters is calculated based on aggradation rates and active layer depths",
+    "page": 141
+   }
+  ]
+ },
+ "lit:LIT-0c90b66257|p83t1": {
+  "_why": "Malone 2013 Appendix A p83, meltwater chemistry of the ice and frozen sediment samples (R5 literature_501/502/617, all rounds): only Cl was loaded. The SO4 and NO3 headings are 'SO4 (mg/L)' and 'NO3 (mg/L)' interleaved by the text layer ('( m S g O /4L )'; read by DocBuilderR5); the major ions are added (alkalinity, which the verifier refused, is left out: it is no ion of the water/ice rule). Trace elements (Al, As, Ba, Fe, Mn, S, Si, Zn, Sr) and the saturation indices have no dissolved-element variable in the mapping vocabulary (element_concentration_dissolved is provisional): kept in the occurrence.",
+  "columns": [
+   {
+    "col": 4,
+    "header": "Cl (mg/L)",
+    "variable": "cl",
+    "unit": "mg/L"
+   },
+   {
+    "col": 5,
+    "header": "(m S g O /4L )",
+    "variable": "so4",
+    "unit": null
+   },
+   {
+    "col": 6,
+    "header": "(m N g O /3L )",
+    "variable": "no3",
+    "unit": null
+   },
+   {
+    "col": 10,
+    "header": "Ca (mg/L)",
+    "variable": "ca",
+    "unit": "mg/L"
+   },
+   {
+    "col": 12,
+    "header": "K (mg/L)",
+    "variable": "k",
+    "unit": "mg/L"
+   },
+   {
+    "col": 13,
+    "header": "Mg (mg/L)",
+    "variable": "mg",
+    "unit": "mg/L"
+   },
+   {
+    "col": 15,
+    "header": "Na (mg/L)",
+    "variable": "na",
+    "unit": "mg/L"
+   }
+  ],
+  "verify": {
+   "4": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): chloride"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): sulphate, heading 'SO4 (mg/L)' garbled by the text layer"
+   },
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): nitrate, heading 'NO3 (mg/L)' garbled by the text layer"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): calcium"
+   },
+   "12": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): potassium"
+   },
+   "13": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): magnesium"
+   },
+   "15": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): sodium"
+   }
+  }
+ },
+ "ru:jr_icesnow_876|*": {
+  "_why": "The same article as lit:LIT-ec0d5034c8 (DOI 10.31857/s2076673421010077, Vasil'chuk et al. 2021, Central Yamal ice wedges), a second copy from the Russian journal harvest; both loaded under one source with different feature labels. Found by the round-5 corpus diff (2026-10-27), when the decimal-comma rows of both copies began to load.",
+  "duplicate_of": "lit:LIT-ec0d5034c8"
+ },
+ "ru:jr_resar_395|p8t1": {
+  "_why": "River water chemistry ('Р. Чульман – пос. Чульман' = Chulman River at Chulman village, sampled 1965 and 2007); its rows load since the round-5 decimal-comma repair (2026-10-27).",
+  "scope": "water: river water of the Chulman River (p8)"
+ },
+ "lit:LIT-a3c17d4fba|p127t1": {
+  "_why": "Pumple 2016 Table 4.1 p127 repeats the radiocarbon dates of Table 3.2 p67 (same UCIAMS numbers, samples and 14C ages; R5 literature_636: every date was loaded twice, the repeat without units). Loaded from Table 3.2 only; the 1-sigma calibrated ranges of 4.1 stay in its page.",
+  "table_type": "other"
+ },
+ "lit:LIT-7a5eb3ce1f|p74t1": {
+  "_why": "Strauss 2015 thesis Table 4-1 (R5 batches 10/20/25, literature_629/630/642): headings span rows 1-3 ('Calibrated' over 'ages 2σ (a BP)'); the first '±' is the 1-sigma of 'Age (a BP)', the second the 2-sigma of the calibrated age, which was lost (and its '±' stored as a second 14C error). The sample is 'Sample name'; 'Lab. no.' is the laboratory code.",
+  "header_rows": [
+   1,
+   2,
+   3
+  ],
+  "id_col": 2,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "columns": [
+   {
+    "col": 1,
+    "header": "Lab. no.",
+    "variable": "lab_code",
+    "unit": null
+   },
+   {
+    "col": 5,
+    "header": "Age (a BP)",
+    "variable": "radiocarbon_age",
+    "unit": "a BP"
+   },
+   {
+    "col": 6,
+    "header": "±",
+    "variable": "radiocarbon_age_error",
+    "unit": null
+   },
+   {
+    "col": 7,
+    "header": "Calibrated ages 2σ (a BP)",
+    "variable": "calibrated_age",
+    "unit": "a BP"
+   },
+   {
+    "col": 8,
+    "header": "±",
+    "variable": "radiocarbon_age_error",
+    "unit": null
+   }
+  ],
+  "verify": {
+   "1": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): AMS laboratory number"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): conventional 14C age"
+   },
+   "6": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): 1-sigma of the 14C age"
+   },
+   "7": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): calibrated age (2-sigma, Calib 6.0, IntCal09)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): 2-sigma of the calibrated age (paired by the load step)"
+   }
+  }
+ },
+ "lit:LIT-d672c5a673|p119t1": {
+  "_why": "Strauss 2010 Appendix p119, hydrochemistry of ground-ice meltwater (R5 batches 14/20/21, literature_520/563/641): 'NICB %' is the normalised inorganic charge balance of the ion analysis (list of abbreviations p10), a quality figure, not an ice content: not loaded. 'altitude m a.r.l.' is the height above the river level (p43 'located 2.0 to 5.5 m a.r.l.'). The major ions, pH and conductivity are loaded instead of the model's codes outside the vocabulary; trace elements (Al, Ba, Fe, Mn, Sr, P, Si, F) stay in the occurrence.",
+  "header_rows": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "id_col": 1,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "depth": {},
+  "columns": [
+   {
+    "col": 4,
+    "header": "pH",
+    "variable": "ph_water",
+    "unit": null
+   },
+   {
+    "col": 5,
+    "header": "cond. µS · cm-1",
+    "variable": "electrical_conductivity_water",
+    "unit": "µS · cm-1"
+   },
+   {
+    "col": 8,
+    "header": "Ca mg · l-1",
+    "variable": "ca",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 10,
+    "header": "K mg · l-1",
+    "variable": "k",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 11,
+    "header": "Mg mg · l-1",
+    "variable": "mg",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 13,
+    "header": "Na mg · l-1",
+    "variable": "na",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 18,
+    "header": "Cl mg · l-1",
+    "variable": "cl",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 19,
+    "header": "Sulphate mg · l-1",
+    "variable": "so4",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 20,
+    "header": "Br mg · l-1",
+    "variable": "br",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 21,
+    "header": "Nitrate mg · l-1",
+    "variable": "no3",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 22,
+    "header": "Phosphate mg · l-1",
+    "variable": "po4",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 23,
+    "header": "- HCO3 mg · l-1",
+    "variable": "hco3",
+    "unit": "mg · l-1"
+   },
+   {
+    "col": 15,
+    "header": "Si mg · l-1",
+    "variable": "si_dissolved",
+    "unit": "mg · l-1"
+   }
+  ],
+  "verify": {
+   "4": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "11": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "13": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "18": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "19": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "20": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "21": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "22": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "23": {
+    "verdict": "yes",
+    "why": "person (agent literature_r5, 2026-10-27): as headed (meltwater of the ground-ice sample)"
+   },
+   "15": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): Si (mg/l) of the ground-ice meltwater: dissolved silicon"
+   }
+  },
+  "positions": [
+   {
+    "value_head": "^altitude",
+    "unit": "m",
+    "axis": "height_above_base",
+    "quote": "The profile DY-02 was located 2.0 to 5.5 m a.r.l. below the composite profile DY-01",
+    "page": 43,
+    "why": "altitude in m above the river level (a.r.l.)"
+   }
+  ],
+  "_r6": "R6 2026-10-29 (literature_663): Si (mg/l) loaded as si_dissolved (the vocabulary has it); Al, Ba, Fe, Mn, Sr, P, F stay in the occurrence"
+ },
+ "lit:LIT-81cda22232|p179t1": {
+  "_why": "Subedi 2017 Appendix F1/F2/F3 p179-181 (R5 batch 20, literature_534/649): per-core summary statistics of the top 0.5, 1, 2 m ... (N, PS (%), mean, median, max, min, SD), not samples; the headings are page text above the grid ('N is the number of samples, PS (%) is the percentage of total sampling').",
+  "table_type": "summary_statistics"
+ },
+ "lit:LIT-81cda22232|p180t1": {
+  "_why": "Subedi 2017 Appendix F1/F2/F3 p179-181 (R5 batch 20, literature_534/649): per-core summary statistics of the top 0.5, 1, 2 m ... (N, PS (%), mean, median, max, min, SD), not samples; the headings are page text above the grid ('N is the number of samples, PS (%) is the percentage of total sampling').",
+  "table_type": "summary_statistics"
+ },
+ "lit:LIT-81cda22232|p181t1": {
+  "_why": "Subedi 2017 Appendix F1/F2/F3 p179-181 (R5 batch 20, literature_534/649): per-core summary statistics of the top 0.5, 1, 2 m ... (N, PS (%), mean, median, max, min, SD), not samples; the headings are page text above the grid ('N is the number of samples, PS (%) is the percentage of total sampling').",
+  "table_type": "summary_statistics"
+ },
+ "bzpm:0550|p62t2": {
+  "_why": "BzPM 0550 Table 3-3 p62-65 'Field parameters of a low-centred polygon' (SC 2026-10-27, literature_003): active-layer depth, water level, water content and soil temperature at the rim, transition and centre of one polygon on nine dates: field monitoring readings, not sample measurements (as the Duguay 2013 monitoring temperatures). Its headings are printed above the grid and were assigned from text lines with shifted columns (water contents stored as 100 degC, temperatures of 9 dates stacked on one sample): not loaded.",
+  "table_type": "other"
+ },
+ "bzpm:0550|p63t1": {
+  "_why": "BzPM 0550 Table 3-3 p62-65 'Field parameters of a low-centred polygon' (SC 2026-10-27, literature_003): active-layer depth, water level, water content and soil temperature at the rim, transition and centre of one polygon on nine dates: field monitoring readings, not sample measurements (as the Duguay 2013 monitoring temperatures). Its headings are printed above the grid and were assigned from text lines with shifted columns (water contents stored as 100 degC, temperatures of 9 dates stacked on one sample): not loaded.",
+  "table_type": "other"
+ },
+ "bzpm:0550|p64t1": {
+  "_why": "BzPM 0550 Table 3-3 p62-65 'Field parameters of a low-centred polygon' (SC 2026-10-27, literature_003): active-layer depth, water level, water content and soil temperature at the rim, transition and centre of one polygon on nine dates: field monitoring readings, not sample measurements (as the Duguay 2013 monitoring temperatures). Its headings are printed above the grid and were assigned from text lines with shifted columns (water contents stored as 100 degC, temperatures of 9 dates stacked on one sample): not loaded.",
+  "table_type": "other"
+ },
+ "bzpm:0550|p65t1": {
+  "_why": "BzPM 0550 Table 3-3 p62-65 'Field parameters of a low-centred polygon' (SC 2026-10-27, literature_003): active-layer depth, water level, water content and soil temperature at the rim, transition and centre of one polygon on nine dates: field monitoring readings, not sample measurements (as the Duguay 2013 monitoring temperatures). Its headings are printed above the grid and were assigned from text lines with shifted columns (water contents stored as 100 degC, temperatures of 9 dates stacked on one sample): not loaded.",
+  "table_type": "other"
+ },
+ "gsc:p85-11|p51t1": {
+  "_why": "GSC 85-11 Table 2.5 (R6 2026-10-29, FIXES_R6 L2; literature_502/510/552/587/604/615/665): the grid holds two sections with other columns: HER 4 (sample letters A-Q, depth in col 4) and, below a repeated heading, HER 5A (depth in col 3, no sample letters; 'Zero point is at base of unfrozen ground (50 cm thick)'). The fused cells 'HER 40-50' / 'stoney' were taken for features, the repeated heading for a sample ('DEPTH', d18O 6180), the HER 5A depths for labels only; rows 'N' (taken for 'n') and 'F Centre' ('-22.s') were lost.",
+  "header_rows": [
+   1,
+   2
+  ],
+  "id_col": 3,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "depth": {
+   "top_col": null,
+   "bottom_col": null,
+   "value_col": 4,
+   "unit": "cm",
+   "axis": "depth_below_surface"
+  },
+  "r6_feature": "HER 4",
+  "r6_parts": [
+   {
+    "id": "p51t1b",
+    "rows": "23-41",
+    "why": "section HER 5A below the repeated heading"
+   }
+  ]
+ },
+ "gsc:p85-11|p51t1b": {
+  "_why": "GSC 85-11 Table 2.5 (R6 2026-10-29, FIXES_R6 L2; literature_502/510/552/587/604/615/665): the grid holds two sections with other columns: HER 4 (sample letters A-Q, depth in col 4) and, below a repeated heading, HER 5A (depth in col 3, no sample letters; 'Zero point is at base of unfrozen ground (50 cm thick)'). The fused cells 'HER 40-50' / 'stoney' were taken for features, the repeated heading for a sample ('DEPTH', d18O 6180), the HER 5A depths for labels only; rows 'N' (taken for 'n') and 'F Centre' ('-22.s') were lost. This part: section HER 5A, its depths below the zero point (rows 25-26 state it: +50 cm).",
+  "table_type": "sample_data",
+  "header_rows": [
+   23,
+   24
+  ],
+  "id_col": null,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "feature_kind": "exposure",
+  "material": null,
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {
+   "top_col": null,
+   "bottom_col": null,
+   "value_col": 3,
+   "unit": "cm",
+   "axis": "depth_below_surface"
+  },
+  "columns": [
+   {
+    "col": 7,
+    "header": "6 180 ( 0 /oo SMOW)",
+    "variable": "d18o_water",
+    "unit": "( 0 /oo SMOW)"
+   }
+  ],
+  "verify": {
+   "7": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): d18O (per mil SMOW) of the ground ice of section HER 5A"
+   },
+   "depth": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): DEPTH (CM) below the zero point"
+   }
+  },
+  "r6_feature": "HER 5A"
+ },
+ "gsc:p85-11|p52t1": {
+  "_why": "GSC 85-11 Table 2.5 (R6 2026-10-29, FIXES_R6 L2; literature_502/510/552/587/604/615/665): the grid holds two sections with other columns: HER 4 (sample letters A-Q, depth in col 4) and, below a repeated heading, HER 5A (depth in col 3, no sample letters; 'Zero point is at base of unfrozen ground (50 cm thick)'). The fused cells 'HER 40-50' / 'stoney' were taken for features, the repeated heading for a sample ('DEPTH', d18O 6180), the HER 5A depths for labels only; rows 'N' (taken for 'n') and 'F Centre' ('-22.s') were lost. p52: rows 3-27 continue HER 5A (zero point +50 cm, stated on p51), rows 28-42 are section HER 5B (repeated heading; its own zero point, 65 cm, rows 30-31). The d18O values stand in grid column 8.",
+  "table_type": "sample_data",
+  "header_rows": [
+   1,
+   2
+  ],
+  "id_col": null,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "feature_kind": "exposure",
+  "material": null,
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {
+   "top_col": null,
+   "bottom_col": null,
+   "value_col": 3,
+   "unit": "cm",
+   "axis": "depth_below_surface"
+  },
+  "columns": [
+   {
+    "col": 8,
+    "header": "180 0 /oo SMOW)",
+    "variable": "d18o_water",
+    "unit": "0 /oo SMOW)"
+   }
+  ],
+  "verify": {
+   "8": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): d18O (per mil SMOW) of the ground ice of section HER 5A"
+   },
+   "depth": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): DEPTH (CM) below the zero point"
+   }
+  },
+  "depth_offset": {
+   "add": 50,
+   "unit": "cm",
+   "page": 51,
+   "quote": "Zero point is at base of unfrozen ground"
+  },
+  "r6_feature": "HER 5A",
+  "r6_parts": [
+   {
+    "id": "p52t1b",
+    "rows": "28-42",
+    "why": "section HER 5B below the repeated heading"
+   }
+  ]
+ },
+ "gsc:p85-11|p52t1b": {
+  "_why": "GSC 85-11 Table 2.5 (R6 2026-10-29, FIXES_R6 L2; literature_502/510/552/587/604/615/665): the grid holds two sections with other columns: HER 4 (sample letters A-Q, depth in col 4) and, below a repeated heading, HER 5A (depth in col 3, no sample letters; 'Zero point is at base of unfrozen ground (50 cm thick)'). The fused cells 'HER 40-50' / 'stoney' were taken for features, the repeated heading for a sample ('DEPTH', d18O 6180), the HER 5A depths for labels only; rows 'N' (taken for 'n') and 'F Centre' ('-22.s') were lost. This part: section HER 5B (p52 rows 28-42), its depths below the zero point of rows 30-31 (+65 cm).",
+  "table_type": "sample_data",
+  "header_rows": [
+   28,
+   29
+  ],
+  "id_col": null,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "feature_kind": "exposure",
+  "material": null,
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {
+   "top_col": null,
+   "bottom_col": null,
+   "value_col": 3,
+   "unit": "cm",
+   "axis": "depth_below_surface"
+  },
+  "columns": [
+   {
+    "col": 8,
+    "header": "6 180 0 /oo SMOW)",
+    "variable": "d18o_water",
+    "unit": "0 /oo SMOW)"
+   }
+  ],
+  "verify": {
+   "8": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): d18O (per mil SMOW) of the ground ice of section HER 5B"
+   },
+   "depth": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): DEPTH (CM) below the zero point"
+   }
+  },
+  "r6_feature": "HER 5B"
+ },
+ "gsc:p85-11|p77t1": {
+  "_why": "GSC 85-11 Table 3.2 p77-78 (R6 2026-10-29, literature_638): 'TYPE OF MATERIAL' names the sample: 'organic silt', 'clay silt', 'sandy silt' (and the ditto marks under them) are sediment samples (MAT_SED), 'ice & ... silt' stays a frozen core sample, 'ice' is ice (row rule).",
+  "rows": {
+   "3-5": {
+    "material": "MAT_SED"
+   },
+   "7-7": {
+    "material": "MAT_SED"
+   },
+   "11-14": {
+    "material": "MAT_SED"
+   },
+   "38-40": {
+    "material": "MAT_SED"
+   }
+  }
+ },
+ "gsc:p85-11|p78t1": {
+  "_why": "GSC 85-11 Table 3.2 p77-78 (R6 2026-10-29, literature_638): 'TYPE OF MATERIAL' names the sample: 'organic silt', 'clay silt', 'sandy silt' (and the ditto marks under them) are sediment samples (MAT_SED), 'ice & ... silt' stays a frozen core sample, 'ice' is ice (row rule). p78 'MATERIAL' words were taken for the feature ('silt', 'sandy silt': 20 rows unplaced); the borehole is ER 83-2 (the name before the first depth, carried from p77). Rows 3-4 and 18-21 'i ce & (sandy) silt' (the OCR split 'ice') are frozen core samples as on p77.",
+  "feature_col": null,
+  "fill_down_cols": [],
+  "rows": {
+   "3-4": {
+    "material": "MAT_CORE"
+   },
+   "18-21": {
+    "material": "MAT_CORE"
+   },
+   "22-22": {
+    "material": "MAT_SED"
+   }
+  },
+  "r6_feature": "ER 83-2 (Table 3.2)"
+ },
+ "bzpm:0550|p238t1": {
+  "_why": "BzPM 0550 Appendix 5-3 p238 'List of water samples' (R6 2026-10-29, FIXES_R6 L4; literature_542/626): one heading row (the first sample LD05-99/01 was read into the heading); the label is 'Sample' (not the running 'Nr'); the place is the 'location' column (every row was on the review entry of row 24, a Samoylov rain water); 'pH' is the pH of the (melt)water; the samples are meltwater of ice samples (MI massive ice, IW / RIW ice wedge, TI texture ice, RI, SP; sampled by axe or chain saw) -> MAT_ICE, RW / SW rain and surface water (scope rule of literature_load_rules.csv). Row 17 repeats row 16 (LD05-MI-4) in the grid: skipped. No conductivity unit is printed for this list. The 'location' cells are one place per row (r6_no_wrap: not a name printed over several lines).",
+  "table_type": "sample_data",
+  "header_rows": [
+   1
+  ],
+  "id_col": 3,
+  "feature_col": 6,
+  "fill_down_cols": [],
+  "feature_kind": "exposure",
+  "material": null,
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "skip_rows": [
+   17
+  ],
+  "columns": [
+   {
+    "col": 7,
+    "header": "pH",
+    "variable": "ph_water",
+    "unit": "pH"
+   },
+   {
+    "col": 8,
+    "header": "Conductivity",
+    "variable": "electrical_conductivity_water",
+    "unit": null
+   }
+  ],
+  "verify": {
+   "7": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): pH of the water or meltwater sample"
+   },
+   "8": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): electrical conductivity of the water or meltwater sample"
+   }
+  },
+  "rows": {
+   "3-11": {
+    "material": "MAT_ICE"
+   },
+   "13-18": {
+    "material": "MAT_ICE"
+   },
+   "22-22": {
+    "material": "MAT_ICE"
+   },
+   "32-36": {
+    "material": "MAT_ICE"
+   }
+  },
+  "r6_no_wrap": true
+ },
+ "bzpm:0489|p182t1": {
+  "_why": "BzPM 0489 Appendix 4-4 p182 (R6 2026-10-29, literature_682/689): 'Mak 100' = 'Mak 1-12' ...: the list that links the methane series (Table 4.6.4-1 p144) to the cryolithological samples of Appendix 4-5; read by literature_load_rules.csv r6_alias, not loaded as samples.",
+  "table_type": "other"
+ },
+ "lit:LIT-a3c17d4fba|p213t1": {
+  "_why": "Pumple 2016 isotope appendix (R6 2026-10-29, literature_564/628/632; FIXES_R6 L6): row 2 is the first sample (header_rows [1]); the 'Depth (cm)' column prints each subsample's depth (Top/Mid/Bot). The 'Site' cells print 'BH12' / 'BBH 12' for the BH12B samples (p213-214): the borehole comes from the label (literature_load_rules.csv sc_place BH12B).",
+  "header_rows": [
+   1
+  ],
+  "verify": {
+   "13": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "14": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "16": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "17": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "19": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "20": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   }
+  }
+ },
+ "lit:LIT-a3c17d4fba|p214t2": {
+  "_why": "Pumple 2016 isotope appendix (R6 2026-10-29, literature_564/628/632; FIXES_R6 L6): row 2 is the first sample (header_rows [1]); the 'Depth (cm)' column prints each subsample's depth (Top/Mid/Bot). The 'Site' cells print 'BH12' / 'BBH 12' for the BH12B samples (p213-214): the borehole comes from the label (literature_load_rules.csv sc_place BH12B). p214 grid 2: the narrow depth cells print '54', '55', '57', '58' for BH12B-545-16-3bot and the three samples of run 17 (545-583 cm), and the text layer holds '54', '555', '587', '518': no printed depth is used, the labels give the run bottom.",
+  "header_rows": [
+   1
+  ],
+  "verify": {
+   "13": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "14": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "16": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "17": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "19": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "20": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   }
+  },
+  "r6_skip_position_cols": [
+   10,
+   11,
+   12
+  ]
+ },
+ "lit:LIT-a3c17d4fba|p214t3": {
+  "_why": "Pumple 2016 isotope appendix (R6 2026-10-29, literature_564/628/632; FIXES_R6 L6): row 2 is the first sample (header_rows [1]); the 'Depth (cm)' column prints each subsample's depth (Top/Mid/Bot). The 'Site' cells print 'BH12' / 'BBH 12' for the BH12B samples (p213-214): the borehole comes from the label (literature_load_rules.csv sc_place BH12B).",
+  "header_rows": [
+   1
+  ],
+  "verify": {
+   "13": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "14": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "16": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "17": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "19": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "20": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   }
+  }
+ },
+ "lit:LIT-a3c17d4fba|p216t1": {
+  "_why": "Pumple 2016 isotope appendix (R6 2026-10-29, literature_564/628/632; FIXES_R6 L6): row 2 is the first sample (header_rows [1]); the 'Depth (cm)' column prints each subsample's depth (Top/Mid/Bot). The 'Site' cells print 'BH12' / 'BBH 12' for the BH12B samples (p213-214): the borehole comes from the label (literature_load_rules.csv sc_place BH12B).",
+  "header_rows": [
+   1
+  ],
+  "verify": {
+   "13": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "14": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "16": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "17": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "19": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   },
+   "20": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): water isotopes of the ice subsample (dD, d18O, d-excess in per mil)"
+   }
+  }
+ },
+ "lit:LIT-2b847405ac|p6t1": {
+  "_why": "Liebmann 2024 Table 1 (R6 2026-10-29, FIXES_R6 L11; literature_589/636): Clay, Silt, Sand, OC and TN are printed in mg/g (Clay + Silt + Sand = 1000 mg/g): fractions and contents in % = mg/g / 10. 'Cations' (plant-available, Mehlich 3, cmolc/kg) and 'BS' (base saturation, %) have no vocabulary variable: not loaded, they stay in the occurrence. BD is dry (literature_load_rules.csv column_vars).",
+  "columns": [
+   {
+    "col": 4,
+    "header": "BD [g cm−3]",
+    "variable": "dry_bulk_density",
+    "unit": "g cm−3"
+   },
+   {
+    "col": 5,
+    "header": "Water content [vol.%]",
+    "variable": "water_content_volumetric",
+    "unit": "%"
+   },
+   {
+    "col": 6,
+    "header": "Soil tem- perature (°C)",
+    "variable": "sample_temperature",
+    "unit": "°C"
+   },
+   {
+    "col": 7,
+    "header": "pH [H2O]",
+    "variable": "ph_sediment",
+    "unit": "pH"
+   },
+   {
+    "col": 8,
+    "header": "Clay [mg g−1]",
+    "variable": "clay_fraction",
+    "unit": "mg g−1"
+   },
+   {
+    "col": 9,
+    "header": "Silt [mg g−1]",
+    "variable": "silt_fraction",
+    "unit": "mg g−1"
+   },
+   {
+    "col": 10,
+    "header": "Sand [mg g−1]",
+    "variable": "sand_fraction",
+    "unit": "mg g−1"
+   },
+   {
+    "col": 11,
+    "header": "OC [mg g−1]",
+    "variable": "total_organic_carbon",
+    "unit": "mg g−1"
+   },
+   {
+    "col": 12,
+    "header": "TN [mg g−1]",
+    "variable": "total_nitrogen",
+    "unit": "mg g−1"
+   }
+  ],
+  "verify": {
+   "8": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): clay fraction in mg/g"
+   },
+   "9": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): silt fraction in mg/g"
+   },
+   "10": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): sand fraction in mg/g"
+   },
+   "11": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): organic carbon content in mg/g (Liebmann methods: OC by dry combustion)"
+   },
+   "12": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): total nitrogen in mg/g"
+   }
+  }
+ },
+ "lit:LIT-375a20b10d|p7t2": {
+  "_why": "Semenov 2020 Table 2 p7 'Basic characteristics of the ground ice samples' (R6 2026-10-29, literature_516/642): the sampling depth of every sample (m), the bulk free gas of the ice (cm3/kg) and the pH of the meltwater; 'Soil, g/kg' (the sediment held in the ice) has no vocabulary variable. Rows 18-21 are statistics and the footnote.",
+  "table_type": "sample_data",
+  "header_rows": [
+   1
+  ],
+  "id_col": 1,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "feature_kind": "ice_body",
+  "material": "MAT_ICE",
+  "lat_col": null,
+  "lon_col": null,
+  "skip_rows": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "depth": {
+   "top_col": null,
+   "bottom_col": null,
+   "value_col": 2,
+   "unit": "m",
+   "axis": "depth_below_surface"
+  },
+  "columns": [
+   {
+    "col": 3,
+    "header": "Bulk Free Gas, cm3/kg",
+    "variable": "trapped_gas_content",
+    "unit": "cm3/kg"
+   },
+   {
+    "col": 5,
+    "header": "pH",
+    "variable": "ph_water",
+    "unit": "pH"
+   }
+  ],
+  "verify": {
+   "3": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): bulk free gas released from the ice, cm3 per kg"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): pH of the ground-ice meltwater"
+   },
+   "depth": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): 'Sampling Depth, m'"
+   }
+  },
+  "site": {
+   "name": "Vaskiny Dachi Research station",
+   "lat": "70°17′ N",
+   "lon": "68°54′ E",
+   "coord_quote": "The key site (Vaskiny Dachi Research station, 70◦17′ N, 68◦54′ E) is located at the watershed of Se-Yakha and Mordy-Yakha rivers, in the central part of the Yamal Peninsula (Figure 1).",
+   "coord_page": 3
+  }
+ },
+ "lit:LIT-375a20b10d|p8t1": {
+  "_why": "Semenov 2020 Table 3 p8 (R6 2026-10-29, literature_516): 'δ 13C1' is the d13C of methane (C1 = methane among the C1-C5 hydrocarbon gases of the caption), its unit the per-mil sign the text layer garbled ('%(cid:24)').",
+  "verify": {
+   "3": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): d13C of methane (C1), per mil VPDB"
+   },
+   "4": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): dD of methane (C1), per mil VSMOW"
+   }
+  }
+ },
+ "lit:LIT-26bd431939|p93t1": {
+  "_why": "Frappier 2017 Table A3 p93 (R6 2026-10-29, literature_575): the heading is two rows ('DOC' over '(ppm)'): with row 2 only the DOC column was headed '(ppm)' and never loaded.",
+  "header_rows": [
+   1,
+   2
+  ],
+  "columns": [
+   {
+    "col": 4,
+    "header": "DOC (ppm)",
+    "variable": "doc_concentration",
+    "unit": "ppm"
+   },
+   {
+    "col": 5,
+    "header": "δ13CDOC (‰)",
+    "variable": "d13c_doc",
+    "unit": "‰"
+   }
+  ],
+  "verify": {
+   "4": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): dissolved organic carbon of the meltwater, ppm (mg/L)"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): d13C of the DOC, per mil"
+   }
+  },
+  "feature_col": null,
+  "fill_down_cols": []
+ },
+ "lit:LIT-af8fa4ab2b|p9t1": {
+  "_why": "Vasil'chuk 2018 Akkani massive ice, table p9 (R6 2026-10-29, literature_525/558/577): 'Характеристика отбора проб' holds the along-ice distance from the left edge of the ice body (m) for the horizontal block (rows 3-26, sampled at 0.4 m below the top of the ice body) and the sampling depth (m) for the vertical block (rows 28-36, 0.7-4.2 m, at 50.4 m from the left edge). This part: the horizontal block.",
+  "header_rows": [
+   1
+  ],
+  "skip_rows": [
+   2
+  ],
+  "id_col": 1,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "depth": {},
+  "positions": [
+   {
+    "value_col": 2,
+    "unit": "m",
+    "axis": "distance_along_transect",
+    "page": 9,
+    "quote": "на расстоянии от левого края пласта",
+    "why": "distance from the left edge of the ice body"
+   }
+  ],
+  "r6_feature": "16-M horizontal sampling",
+  "r6_fixed_position": [
+   {
+    "rx": "",
+    "axis": "depth_below_surface",
+    "value": 0.4,
+    "unit": "m",
+    "page": 9,
+    "quote": "на глубине 0,4 м от кровли пласта",
+    "reference": "the top of the massive ice body (кровля пласта), not the ground surface",
+    "why": "the horizontal block was sampled 0.4 m below the top of the ice body"
+   }
+  ],
+  "r6_parts": [
+   {
+    "id": "p9t1b",
+    "rows": "27-36",
+    "why": "the vertical block below its own heading row"
+   }
+  ]
+ },
+ "lit:LIT-af8fa4ab2b|p9t1b": {
+  "_why": "Vasil'chuk 2018 Akkani massive ice, table p9 (R6 2026-10-29, literature_525/558/577): 'Характеристика отбора проб' holds the along-ice distance from the left edge of the ice body (m) for the horizontal block (rows 3-26, sampled at 0.4 m below the top of the ice body) and the sampling depth (m) for the vertical block (rows 28-36, 0.7-4.2 m, at 50.4 m from the left edge). This part: the vertical block.",
+  "table_type": "sample_data",
+  "header_rows": [
+   1,
+   27
+  ],
+  "id_col": 1,
+  "feature_col": null,
+  "fill_down_cols": [],
+  "feature_kind": "ice_body",
+  "material": "MAT_ICE",
+  "lat_col": null,
+  "lon_col": null,
+  "depth": {},
+  "positions": [
+   {
+    "value_col": 2,
+    "unit": "m",
+    "axis": "depth_below_surface",
+    "page": 9,
+    "quote": "отобранные по вертикали",
+    "why": "sampling depth of the vertical block (m)"
+   }
+  ],
+  "depth_reference": {
+   "text": "depth in the vertical profile of the ice body (0.7-4.2 m); its zero (the top of the ice body or the ground surface) is not stated",
+   "page": 9,
+   "quote": "отобранные по вертикали"
+  },
+  "columns": [
+   {
+    "col": 3,
+    "header": "δ18О, ‰ Отбор по вертикали (0,7–4,2 м) на расстоянии 50,4 м от левого края пласта",
+    "variable": "d18o_water",
+    "unit": "‰"
+   },
+   {
+    "col": 4,
+    "header": "δ2H, ‰ Отбор по вертикали (0,7–4,2 м) на расстоянии 50,4 м от левого края пласта",
+    "variable": "d2h_water",
+    "unit": "‰"
+   },
+   {
+    "col": 5,
+    "header": "dexc, ‰ Отбор по вертикали (0,7–4,2 м) на расстоянии 50,4 м от левого края пласта",
+    "variable": "d_excess",
+    "unit": "‰"
+   }
+  ],
+  "verify": {
+   "3": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): d18O of the massive ice"
+   },
+   "4": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): d2H of the massive ice"
+   },
+   "5": {
+    "verdict": "yes",
+    "why": "person (fix agent L, R6 2026-10-29): deuterium excess"
+   }
+  },
+  "r6_feature": "16-M vertical sampling",
+  "r6_fixed_position": [
+   {
+    "rx": "",
+    "axis": "distance_along_transect",
+    "value": 50.4,
+    "unit": "m",
+    "why": "the vertical block was sampled at 50.4 m from the left edge of the ice body: the table's own heading row 27 (p9) prints it"
+   }
+  ]
+ },
+ "gsc:p85-11|*": {
+  "_why": "GSC Paper 85-11 is a typewritten report whose PDF text layer is an OCR (the tables are not flagged ocr_text): '-22.s', '-27.S', '-30.l' are -22.5, -27.5, -30.1 and '2S0-260', 'lS0-160', '9S-100' are 250-260, 150-160, 95-100 cm (R6 2026-10-29, FIXES_R6 L2: the row 'F Centre' was lost, '2S0-260' was read as 0-260 cm); the repairs go into the notes",
+  "r6_ocr_digits": true
+ },
+ "lit:LIT-a3c17d4fba|p221t1": {
+  "_why": "Pumple 2016 Appendix E p221 (R6 2026-10-29, literature_628/644/651): the PDF text layer adds a phantom leading digit to '% C' ('64. 3' = 4.3, '56. 0' = 6.0, '48. 4' = 8.4, '53.9' = 3.9, '12.8' = 2.8, '31.4' = 1.4: C:N x N gives the printed value): the page is listed for a re-extraction from the page image. Until then the model's material MAT_ORG (no evidence: most rows are mineral) is not used: the default applies, and a total carbon below 12 % still makes MAT_SED.",
+  "material": null
+ },
+ "lit:LIT-a3c17d4fba|p221t2": {
+  "_why": "Pumple 2016 Appendix E p221 (R6 2026-10-29, literature_628/644/651): the PDF text layer adds a phantom leading digit to '% C' ('64. 3' = 4.3, '56. 0' = 6.0, '48. 4' = 8.4, '53.9' = 3.9, '12.8' = 2.8, '31.4' = 1.4: C:N x N gives the printed value): the page is listed for a re-extraction from the page image. Until then the model's material MAT_ORG (no evidence: most rows are mineral) is not used: the default applies, and a total carbon below 12 % still makes MAT_SED.",
+  "material": null
+ },
+ "lit:LIT-134b7ab1c8|*": {
+  "duplicate_of": "lit:LIT-975f3849b4",
+  "note": "(R6 2026-10-29) byte-identical PDF of LIT-975f3849b4 (md5 b99dead6c7c86d69289e48235d379322), which has the DOI"
+ },
+ "lit:LIT-4e959c35dd|p129t1": {
+  "_why": "(R7 2026-10-29, Suzann round-4 check SU057; fix agent A) Utting 2012 thesis p129 Table 4-5 (noble gas results) and p130 Table 4-6 (noble gas modelling: measured temperature, chi2, recharge temperature, delta-Ne, A, F, 3H, 3He, 3H-3He age, each with its +-) of SPRING waters. The extraction split p130 into a heading fragment (p130t1) and a data block without headings (p130t2); the model invented hydrochemistry headings (pH, EC, TDS, Na, ..., NO3) for p130t2 and O2/Ar, N2/Ar for p129t1, so every value was stored under a wrong variable (Redd Spring 3H-3He age 0.7 yr as no3, F 0.76 as ca) on samples defaulted to MAT_SED. The springs are groundwater discharge, reference water like the p121 Table 4 samples of the same springs (MAT_WATER_REF, scope out: water); none of these columns has a vocabulary variable except temperature and tritium. Not loaded.",
+  "table_type": "other"
+ },
+ "lit:LIT-4e959c35dd|p130t2": {
+  "_why": "(R7 2026-10-29, Suzann round-4 check SU057; fix agent A) Utting 2012 thesis p129 Table 4-5 (noble gas results) and p130 Table 4-6 (noble gas modelling: measured temperature, chi2, recharge temperature, delta-Ne, A, F, 3H, 3He, 3H-3He age, each with its +-) of SPRING waters. The extraction split p130 into a heading fragment (p130t1) and a data block without headings (p130t2); the model invented hydrochemistry headings (pH, EC, TDS, Na, ..., NO3) for p130t2 and O2/Ar, N2/Ar for p129t1, so every value was stored under a wrong variable (Redd Spring 3H-3He age 0.7 yr as no3, F 0.76 as ca) on samples defaulted to MAT_SED. The springs are groundwater discharge, reference water like the p121 Table 4 samples of the same springs (MAT_WATER_REF, scope out: water); none of these columns has a vocabulary variable except temperature and tritium. Not loaded.",
+  "table_type": "other"
+ },
+ "lit:LIT-0beb613bef|p225t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p228t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p228t3": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p229t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p229t4": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p230t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p231t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p232t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p233t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p234t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p235t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p236t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p237t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p238t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p239t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p240t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p241t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p242t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p243t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p244t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p245t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p246t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p247t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p250t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p256t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p257t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p258t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p259t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p260t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p261t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p262t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p263t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p264t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p265t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p266t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p266t4": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p266t6": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p267t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p267t4": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p268t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p269t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p274t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p275t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p276t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p277t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p278t1": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p279t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p281t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p281t4": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p282t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p284t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p285t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p286t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p287t2": {"_why": "Henkemans 2016 Appendix B (R8 2026-10-29, adjudication 2026-10-29: p240 Table B-3 cont. 'Sr, Th, Tl, U, V, Zn, Fe, S, Si, Ce, Dy' was stored as cl, br, so4, hco3, no3, nh4, po4, d18o_water, d2h_water; p258 Table B-7 cont. trace elements stored as cl / so4 / hco3 / EC): the appendix prints its headings above each grid and the extraction kept them in separate three-row grids, so the model guessed the columns of the data grids. These are lake, spring and borehole waters and whole-rock chemistry of the Kangerlussuaq area (water, not permafrost; trace elements have no vocabulary variable but the generic element_concentration): not loaded. The water isotopes of Tables B-15 to B-18 (p288-291) are mapped by a person instead.", "table_type": "other"},
+ "lit:LIT-0beb613bef|p288t2": {"_why": "Henkemans 2016 Tables B-15 to B-18 (p288-291), water isotopes of ponds, dilute, saline and meltwater lakes (R8 2026-10-29, adjudication: p290 col 6 'δ2H Rpt' was stored as d18o_water). The headings stand in the grid above (p288t1-p291t1, as printed: 'δ18O | δ18O Rpt | δ2H | δ2H Rpt | 3H | ± 1σ | δ34S ...', ‰ VSMOW, TU); the data grid has the same columns: 3 δ18O, 4 δ18O Rpt (repeat analysis of the same water), 5 δ2H, 6 δ2H Rpt, 7 3H. Sulfate, chloride, bromide and Sr isotopes are not loaded. Lake water: reference water, out of scope (tag), nothing deleted. Units '‰ VSMOW' (δ18O, δ2H) and 'TU' (3H) are printed in the heading lines of the page.", "table_type": "sample_data", "header_rows": [], "id_col": 1, "feature_col": null, "fill_down_cols": [], "depth": {}, "lat_col": null, "lon_col": null, "material": "MAT_WATER_REF", "feature_kind": "grab", "scope": "water: lake water (Henkemans 2016 Appendix B, Kangerlussuaq lakes), not permafrost", "columns": [{"col": 3, "header": "δ18O (‰ VSMOW)", "variable": "d18o_water", "unit": "‰ VSMOW"}, {"col": 4, "header": "δ18O Rpt (‰ VSMOW)", "variable": "d18o_water", "unit": "‰ VSMOW"}, {"col": 5, "header": "δ2H (‰ VSMOW)", "variable": "d2h_water", "unit": "‰ VSMOW"}, {"col": 6, "header": "δ2H Rpt (‰ VSMOW)", "variable": "d2h_water", "unit": "‰ VSMOW"}, {"col": 7, "header": "3H (TU)", "variable": "tritium", "unit": "TU"}], "verify": {"3": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p288t1)"}, "4": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p288t1)"}, "5": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p288t1)"}, "6": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p288t1)"}, "7": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p288t1)"}}, "r6_heading_from": "p288t1", "unit_cols": {"3": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 288}, "4": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 288}, "5": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 288}, "6": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 288}, "7": {"unit": "TU", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 288}}},
+ "lit:LIT-0beb613bef|p289t2": {"_why": "Henkemans 2016 Table B-16 p289 (R8 2026-10-29): the heading prints δ18O, δ2H, 3H, ± 1σ without the 'Rpt' columns of Tables B-15, B-17 and B-18, but the data rows hold four isotope cells ('-11.0 | | -111 | -110'): which cell is which cannot be told from the page; lake water, out of scope anyway: not loaded", "table_type": "other"},
+ "lit:LIT-0beb613bef|p290t2": {"_why": "Henkemans 2016 Tables B-15 to B-18 (p288-291), water isotopes of ponds, dilute, saline and meltwater lakes (R8 2026-10-29, adjudication: p290 col 6 'δ2H Rpt' was stored as d18o_water). The headings stand in the grid above (p288t1-p291t1, as printed: 'δ18O | δ18O Rpt | δ2H | δ2H Rpt | 3H | ± 1σ | δ34S ...', ‰ VSMOW, TU); the data grid has the same columns: 3 δ18O, 4 δ18O Rpt (repeat analysis of the same water), 5 δ2H, 6 δ2H Rpt, 7 3H. Sulfate, chloride, bromide and Sr isotopes are not loaded. Lake water: reference water, out of scope (tag), nothing deleted. Units '‰ VSMOW' (δ18O, δ2H) and 'TU' (3H) are printed in the heading lines of the page.", "table_type": "sample_data", "header_rows": [], "id_col": 1, "feature_col": null, "fill_down_cols": [], "depth": {}, "lat_col": null, "lon_col": null, "material": "MAT_WATER_REF", "feature_kind": "grab", "scope": "water: lake water (Henkemans 2016 Appendix B, Kangerlussuaq lakes), not permafrost", "columns": [{"col": 3, "header": "δ18O (‰ VSMOW)", "variable": "d18o_water", "unit": "‰ VSMOW"}, {"col": 4, "header": "δ18O Rpt (‰ VSMOW)", "variable": "d18o_water", "unit": "‰ VSMOW"}, {"col": 5, "header": "δ2H (‰ VSMOW)", "variable": "d2h_water", "unit": "‰ VSMOW"}, {"col": 6, "header": "δ2H Rpt (‰ VSMOW)", "variable": "d2h_water", "unit": "‰ VSMOW"}, {"col": 7, "header": "3H (TU)", "variable": "tritium", "unit": "TU"}], "verify": {"3": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p290t1)"}, "4": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p290t1)"}, "5": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p290t1)"}, "6": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p290t1)"}, "7": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p290t1)"}}, "r6_heading_from": "p290t1", "unit_cols": {"3": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 290}, "4": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 290}, "5": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 290}, "6": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 290}, "7": {"unit": "TU", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 290}}},
+ "lit:LIT-0beb613bef|p291t2": {"_why": "Henkemans 2016 Tables B-15 to B-18 (p288-291), water isotopes of ponds, dilute, saline and meltwater lakes (R8 2026-10-29, adjudication: p290 col 6 'δ2H Rpt' was stored as d18o_water). The headings stand in the grid above (p288t1-p291t1, as printed: 'δ18O | δ18O Rpt | δ2H | δ2H Rpt | 3H | ± 1σ | δ34S ...', ‰ VSMOW, TU); the data grid has the same columns: 3 δ18O, 4 δ18O Rpt (repeat analysis of the same water), 5 δ2H, 6 δ2H Rpt, 7 3H. Sulfate, chloride, bromide and Sr isotopes are not loaded. Lake water: reference water, out of scope (tag), nothing deleted. Units '‰ VSMOW' (δ18O, δ2H) and 'TU' (3H) are printed in the heading lines of the page.", "table_type": "sample_data", "header_rows": [], "id_col": 1, "feature_col": null, "fill_down_cols": [], "depth": {}, "lat_col": null, "lon_col": null, "material": "MAT_WATER_REF", "feature_kind": "grab", "scope": "water: lake water (Henkemans 2016 Appendix B, Kangerlussuaq lakes), not permafrost", "columns": [{"col": 3, "header": "δ18O (‰ VSMOW)", "variable": "d18o_water", "unit": "‰ VSMOW"}, {"col": 4, "header": "δ18O Rpt (‰ VSMOW)", "variable": "d18o_water", "unit": "‰ VSMOW"}, {"col": 5, "header": "δ2H (‰ VSMOW)", "variable": "d2h_water", "unit": "‰ VSMOW"}, {"col": 6, "header": "δ2H Rpt (‰ VSMOW)", "variable": "d2h_water", "unit": "‰ VSMOW"}, {"col": 7, "header": "3H (TU)", "variable": "tritium", "unit": "TU"}], "verify": {"3": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p291t1)"}, "4": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p291t1)"}, "5": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p291t1)"}, "6": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p291t1)"}, "7": {"verdict": "yes", "why": "person (fix agent L, R8 2026-10-29): heading of the grid above (p291t1)"}}, "r6_heading_from": "p291t1", "unit_cols": {"3": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 291}, "4": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 291}, "5": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 291}, "6": {"unit": "‰ VSMOW", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 291}, "7": {"unit": "TU", "quote": "Date δ18O δ18O Rpt δ2H δ2H Rpt 3H", "page": 291}}},
+ "lit:LIT-0beb613bef|p223t1": {"_why": "Henkemans 2016 Table A-1 p223 (R8 2026-10-29): Lake L12 water, Labtium vs TVO results: lake water, reference water out of scope (tag)", "material": "MAT_WATER_REF", "scope": "water: lake water (Henkemans 2016 Table A-1, Lake L12), not permafrost"},
+ "lit:LIT-89a2a06723|p16t2": {"_why": "2026-11-05 (E. Makopoulou's list): Table S2 of the Anaktuvuk River Fire borehole logs (ADC A2251FM9P, June 2021, August 2022, August 2023) is the same data as the authors' CSV tables Anaktuvuk_River_Fire_June_2021.csv and Anaktuvuk_Fire_August_2022.csv (ADC A2H12V928, loaded by hpc/repos_adapter.py: boreholes AF-1 ... AF-29/22, ARF23-1/2, ARFU; ARF23-1 52-65 cm GMC 142.14 VMC 78.41 EIC 38.28 in both). Loaded from the CSVs only; only Table S1 (September 2010, boreholes AL1/AL2, gravimetric moisture) is new", "table_type": "other"},
+ "lit:LIT-89a2a06723|p17t1": {"_why": "continuation of p16t2 (Table S2): as p16t2", "table_type": "other"},
+ "lit:LIT-89a2a06723|p18t1": {"_why": "continuation of p16t2 (Table S2): as p16t2", "table_type": "other"},
+ "lit:LIT-89a2a06723|p19t1": {"_why": "continuation of p16t2 (Table S2): as p16t2", "table_type": "other"},
+ "lit:LIT-89a2a06723|p20t1": {"_why": "continuation of p16t2 (Table S2): as p16t2", "table_type": "other"},
+ "lit:LIT-89a2a06723|p21t1": {"_why": "continuation of p16t2 (Table S2): as p16t2", "table_type": "other"},
+ "lit:LIT-89a2a06723|p22t1": {"_why": "continuation of p16t2 (Table S2): as p16t2", "table_type": "other"}
+}

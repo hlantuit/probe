@@ -1,0 +1,6 @@
+slot,code,label,definition,source_ref,canonical_unit,family
+ice_timing,TIM_EPI,epigenetic,Formed after deposition of the host sediment (permafrost table/freezing front moves downward; ice wedges grow mainly in width).,"FS2010 (section 3; HAR1988 'ice, epigenetic' p. 45)",,ice_timing
+ice_timing,TIM_SYN,syngenetic,Formed more or less simultaneously with deposition; permafrost table rises with sedimentation; ice wedges grow upward and widen.,"FS2010 (section 3; HAR1988 'ice, syngenetic' p. 49)",,ice_timing
+ice_timing,TIM_ANTISYN,anti-syngenetic (ice wedges),Ice wedge growing downward as the surface is lowered by mass wasting/erosion.,AND2026 (section 2.3.3 (after Mackay 1990)),,ice_timing
+ice_timing,TIM_POLY,polygenetic,"Permafrost body partly syngenetic and partly epigenetic (e.g. syngenetic upper part, epigenetic lower part).",FS2010 (section 3),,ice_timing
+ice_timing,TIM_PARASYN,parasyngenetic,Freezing of a lake talik from the side associated with partial lake drainage (Katasonov 1962).,FS2010 (section 7 (Fig. 8B)),,ice_timing

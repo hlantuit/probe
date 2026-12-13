@@ -1,0 +1,108 @@
+source_id,variable_as_given,n_records,stored,code,carbon,basis,evidence,changes
+src:adc:A2PR7MW35,C:N Ratio (molar),345,cn_ratio_atomic:345,cn_ratio_atomic,TC,atomic,carbon from the records (324/345); basis from the records (324/345),0
+src:bolin:palmtag-2022-pedon-1,C/N weight ratio,2508,toc_tn_ratio_mass:2508,toc_tn_ratio_mass,TOC,mass,carbon from the records (2193/2508); basis from the records (2193/2508),0
+src:doc:lit__LIT-0e25d47944,TOC / TN ratio,10,cn_ratio_atomic:10,cn_ratio_atomic,TOC,atomic,carbon from the records (4/10); basis from the records (5/10),0
+src:doc:lit__LIT-73859f8aad,C/N,12,toc_tn_ratio_mass:12,toc_tn_ratio_mass,TOC,mass,carbon from the records (12/12); basis from the records (12/12),0
+src:doc:lit__LIT-818e1a9525,TOC/TN,87,toc_tn_ratio_mass:87,toc_tn_ratio_mass,TOC,mass,carbon from the records (18/87); basis from the records (39/87),0
+src:doi:10.1017/qua.2024.58,C/N ratio,4,toc_tn_ratio_mass:4,tc_tn_ratio_mass,TC,mass,the source measured TC and no TOC; basis never stated: by mass by convention (PI 2026-10-27),4
+src:doi:10.5194/bg-13-6121-2016,C/N,83,cn_ratio_unspecified:53;toc_tn_ratio_mass:30,toc_tn_ratio_mass,TOC,mass,the source measured TOC and no TC; basis never stated: by mass by convention (PI 2026-10-27),53
+src:doi:10.5194/tc-11-1879-2017,C/N,16,toc_tn_ratio_mass:16,toc_tn_ratio_mass,TOC,mass,carbon from the records (16/16); basis from the records (16/16),0
+src:doi:10.7939/r34t6ff58,C:N,66,toc_tn_ratio_mass:66,cn_ratio_unspecified,,mass,carbon unknown; basis never stated: by mass by convention (PI 2026-10-27),66
+src:pangaea:53300,Carbon/Nitrogen ratio (C/N),41,cn_ratio_unspecified:41,cn_ratio_unspecified,,mass,carbon unknown; basis never stated: by mass by convention (PI 2026-10-27),0
+src:pangaea:757270,Carbon/Nitrogen ratio (C/N),42,cn_ratio_unspecified:42,toc_tn_ratio_mass,TOC,mass,carbon from the records (1/42); basis from the records (1/42),42
+src:pangaea:780388,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",68,toc_tn_ratio_mass:68,toc_tn_ratio_mass,TOC,mass,carbon from the records (65/68); basis from the records (68/68),0
+src:pangaea:780530,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",54,cn_ratio_atomic:54,cn_ratio_atomic,TOC,atomic,carbon from the records (37/54); basis from the records (38/54),0
+src:pangaea:787161,Carbon/Nitrogen ratio (C/N),12,toc_tn_ratio_mass:12,toc_tn_ratio_mass,TOC,mass,carbon from the records (7/12); basis from the records (7/12),0
+src:pangaea:818008,Carbon/Nitrogen ratio (C/N),10,toc_tn_ratio_mass:10,toc_tn_ratio_mass,TOC,mass,carbon from the records (10/10); basis from the records (10/10),0
+src:pangaea:832973,Carbon/Nitrogen ratio (C/N),225,tc_tn_ratio_mass:225,tc_tn_ratio_mass,TC,mass,carbon from the records (207/225); basis from the records (207/225),0
+src:pangaea:832974,Carbon/Nitrogen ratio (C/N),118,tc_tn_ratio_mass:118,tc_tn_ratio_mass,TC,mass,carbon from the records (110/118); basis from the records (110/118),0
+src:pangaea:845554,Carbon/Nitrogen ratio (C/N),57,toc_tn_ratio_mass:57,toc_tn_ratio_mass,TOC,mass,carbon from the records (54/57); basis from the records (57/57),0
+src:pangaea:847262,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",24,toc_tn_ratio_mass:24,toc_tn_ratio_mass,TOC,mass,carbon from the records (24/24); basis from the records (24/24),0
+src:pangaea:848902,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",107,cn_ratio_atomic:107,cn_ratio_atomic,TOC,atomic,carbon from the records (62/107); basis from the records (62/107),0
+src:pangaea:848904,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",54,toc_tn_ratio_mass:54,cn_ratio_atomic,TOC,atomic,carbon named in the heading or parameter; basis stated atomic/molar in the heading or parameter,54
+src:pangaea:856773,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",109,toc_tn_ratio_mass:109,toc_tn_ratio_mass,TOC,mass,carbon from the records (94/109); basis from the records (94/109),0
+src:pangaea:859571,Carbon/Nitrogen ratio (C/N),60,toc_tn_ratio_mass:60,toc_tn_ratio_mass,TOC,mass,carbon from the records (60/60); basis from the records (60/60),0
+src:pangaea:862959,Carbon/Nitrogen ratio (C/N) [Depth in soil: 0-100 cm],28,cn_ratio_unspecified:28,tc_tn_ratio_mass,TC,mass,carbon from the records (7/28); basis from the records (7/28),28
+src:pangaea:867979,Carbon/Nitrogen ratio (C/N),20,cn_ratio_unspecified:20,toc_tn_ratio_mass,TOC,mass,the source measured TOC and no TC; basis never stated: by mass by convention (PI 2026-10-27),20
+src:pangaea:877343,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN) [Calculated]",31,toc_tn_ratio_mass:31,toc_tn_ratio_mass,TOC,mass,carbon from the records (28/31); basis from the records (29/31),0
+src:pangaea:877880,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",24,toc_tn_ratio_mass:24,toc_tn_ratio_mass,TOC,mass,carbon from the records (22/24); basis from the records (24/24),0
+src:pangaea:877882,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",99,toc_tn_ratio_mass:99,toc_tn_ratio_mass,TOC,mass,carbon from the records (43/99); basis from the records (86/99),0
+src:pangaea:877883,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",7,toc_tn_ratio_mass:7,toc_tn_ratio_mass,TOC,mass,carbon from the records (5/7); basis from the records (7/7),0
+src:pangaea:877886,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",24,toc_tn_ratio_mass:24,toc_tn_ratio_mass,TOC,mass,carbon from the records (5/24); basis from the records (24/24),0
+src:pangaea:877957,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",6,toc_tn_ratio_mass:6,toc_tn_ratio_mass,TOC,mass,carbon from the records (4/6); basis from the records (6/6),0
+src:pangaea:877958,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",3,toc_tn_ratio_mass:3,toc_tn_ratio_mass,TOC,mass,carbon from the records (1/3); basis from the records (3/3),0
+src:pangaea:877959,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",18,toc_tn_ratio_mass:18,toc_tn_ratio_mass,TOC,mass,carbon from the records (7/18); basis from the records (17/18),0
+src:pangaea:877985,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",15,toc_tn_ratio_mass:15,toc_tn_ratio_mass,TOC,mass,carbon from the records (3/15); basis from the records (15/15),0
+src:pangaea:877986,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",5,toc_tn_ratio_mass:5,toc_tn_ratio_mass,TOC,mass,carbon from the records (3/5); basis from the records (5/5),0
+src:pangaea:880929,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",12,toc_tn_ratio_mass:12,toc_tn_ratio_mass,TOC,mass,carbon from the records (1/12); basis from the records (12/12),0
+src:pangaea:880930,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",11,toc_tn_ratio_mass:11,toc_tn_ratio_mass,TOC,mass,carbon from the records (5/11); basis from the records (11/11),0
+src:pangaea:880931,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",25,toc_tn_ratio_mass:25,toc_tn_ratio_mass,TOC,mass,carbon from the records (9/25); basis from the records (25/25),0
+src:pangaea:880932,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",10,toc_tn_ratio_mass:10,toc_tn_ratio_mass,TOC,mass,carbon from the records (3/10); basis from the records (10/10),0
+src:pangaea:880933,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",3,toc_tn_ratio_mass:3,toc_tn_ratio_mass,TOC,mass,carbon from the records (1/3); basis from the records (3/3),0
+src:pangaea:880934,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",3,toc_tn_ratio_mass:3,toc_tn_ratio_mass,TOC,mass,carbon from the records (2/3); basis from the records (3/3),0
+src:pangaea:880935,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",11,toc_tn_ratio_mass:11,toc_tn_ratio_mass,TOC,mass,carbon from the records (11/11); basis from the records (11/11),0
+src:pangaea:880936,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",6,toc_tn_ratio_mass:6,toc_tn_ratio_mass,TOC,mass,carbon from the records (4/6); basis from the records (6/6),0
+src:pangaea:880937,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",4,toc_tn_ratio_mass:4,toc_tn_ratio_mass,TOC,mass,carbon from the records (2/4); basis from the records (4/4),0
+src:pangaea:880938,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",14,toc_tn_ratio_mass:14,toc_tn_ratio_mass,TOC,mass,carbon from the records (4/14); basis from the records (14/14),0
+src:pangaea:880939,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",5,toc_tn_ratio_mass:5,toc_tn_ratio_mass,TOC,mass,carbon named in the heading or parameter; basis from the records (5/5),0
+src:pangaea:880940,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",9,toc_tn_ratio_mass:9,toc_tn_ratio_mass,TOC,mass,carbon from the records (6/9); basis from the records (9/9),0
+src:pangaea:880942,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",3,toc_tn_ratio_mass:3,toc_tn_ratio_mass,TOC,mass,carbon named in the heading or parameter; basis from the records (1/3),0
+src:pangaea:880943,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",10,toc_tn_ratio_mass:10,toc_tn_ratio_mass,TOC,mass,carbon from the records (4/10); basis from the records (10/10),0
+src:pangaea:880944,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",9,toc_tn_ratio_mass:9,toc_tn_ratio_mass,TOC,mass,carbon from the records (5/9); basis from the records (9/9),0
+src:pangaea:880945,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",6,toc_tn_ratio_mass:6,toc_tn_ratio_mass,TOC,mass,carbon from the records (5/6); basis from the records (5/6),0
+src:pangaea:880947,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",13,toc_tn_ratio_mass:13,toc_tn_ratio_mass,TOC,mass,carbon from the records (10/13); basis from the records (12/13),0
+src:pangaea:880948,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",7,toc_tn_ratio_mass:7,toc_tn_ratio_mass,TOC,mass,carbon from the records (6/7); basis from the records (7/7),0
+src:pangaea:880949,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",8,toc_tn_ratio_mass:8,toc_tn_ratio_mass,TOC,mass,carbon from the records (8/8); basis from the records (8/8),0
+src:pangaea:880950,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",27,toc_tn_ratio_mass:27,toc_tn_ratio_mass,TOC,mass,carbon from the records (13/27); basis from the records (27/27),0
+src:pangaea:880951,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",35,toc_tn_ratio_mass:35,toc_tn_ratio_mass,TOC,mass,carbon from the records (3/35); basis from the records (35/35),0
+src:pangaea:880955,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",2,toc_tn_ratio_mass:2,toc_tn_ratio_mass,TOC,mass,carbon named in the heading or parameter; basis from the records (2/2),0
+src:pangaea:880958,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",6,toc_tn_ratio_mass:6,toc_tn_ratio_mass,TOC,mass,carbon from the records (5/6); basis from the records (6/6),0
+src:pangaea:881035,Carbon/Nitrogen ratio (C/N),42,cn_ratio_unspecified:42,toc_tn_ratio_mass,TOC,mass,carbon from the records (18/42); basis from the records (18/42),42
+src:pangaea:883574,Carbon/Nitrogen ratio (C/N),8,cn_ratio_unspecified:8,toc_tn_ratio_mass,TOC,mass,carbon from the records (4/8); basis from the records (4/8),8
+src:pangaea:884063,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",27,toc_tn_ratio_mass:27,toc_tn_ratio_mass,TOC,mass,carbon from the records (18/27); basis from the records (26/27),0
+src:pangaea:884069,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",35,toc_tn_ratio_mass:35,toc_tn_ratio_mass,TOC,mass,carbon from the records (32/35); basis from the records (35/35),0
+src:pangaea:884071,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",15,toc_tn_ratio_mass:15,toc_tn_ratio_mass,TOC,mass,carbon from the records (14/15); basis from the records (15/15),0
+src:pangaea:884357,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",10,toc_tn_ratio_mass:10,toc_tn_ratio_mass,TOC,mass,carbon from the records (3/10); basis from the records (4/10),0
+src:pangaea:884358,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",4,toc_tn_ratio_mass:4,toc_tn_ratio_mass,TOC,mass,carbon from the records (1/4); basis from the records (1/4),0
+src:pangaea:884359,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",8,toc_tn_ratio_mass:8,toc_tn_ratio_mass,TOC,mass,carbon named in the heading or parameter; basis from the records (5/8),0
+src:pangaea:887781,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",40,toc_tn_ratio_mass:40,toc_tn_ratio_mass,TOC,mass,carbon from the records (36/40); basis from the records (40/40),0
+src:pangaea:887931,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",73,toc_tn_ratio_mass:73,toc_tn_ratio_mass,TOC,mass,carbon from the records (64/73); basis from the records (72/73),0
+src:pangaea:892306,Carbon/Nitrogen ratio (C/N),79,toc_tn_ratio_mass:79,toc_tn_ratio_mass,TOC,mass,carbon from the records (18/79); basis from the records (32/79),0
+src:pangaea:895163,Carbon/Nitrogen ratio (C/N),163,toc_tn_ratio_mass:163,toc_tn_ratio_mass,TOC,mass,carbon from the records (129/163); basis from the records (163/163),0
+src:pangaea:895541,Carbon/Nitrogen ratio (C/N),100,toc_tn_ratio_mass:100,toc_tn_ratio_mass,TOC,mass,carbon from the records (92/100); basis from the records (99/100),0
+src:pangaea:905905,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",36,toc_tn_ratio_mass:36,toc_tn_ratio_mass,TOC,mass,carbon from the records (18/36); basis from the records (18/36),0
+src:pangaea:907399,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",75,cn_ratio_atomic:75,cn_ratio_atomic,TOC,atomic,carbon from the records (3/75); basis from the records (72/75),0
+src:pangaea:907401,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",50,cn_ratio_atomic:50,cn_ratio_atomic,TOC,atomic,carbon from the records (12/50); basis from the records (50/50),0
+src:pangaea:913580,Carbon/Nitrogen ratio (C/N),37,cn_ratio_atomic:37,cn_ratio_atomic,TOC,atomic,carbon from the records (35/37); basis from the records (35/37),0
+src:pangaea:913720,Carbon/Nitrogen ratio (C/N),18,cn_ratio_atomic:18,cn_ratio_atomic,TOC,atomic,carbon from the records (12/18); basis from the records (12/18),0
+src:pangaea:918538,Carbon/Nitrogen ratio (C/N),6,cn_ratio_unspecified:6,cn_ratio_unspecified,,mass,carbon unknown; basis never stated: by mass by convention (PI 2026-10-27),0
+src:pangaea:919457,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",59,toc_tn_ratio_mass:59,toc_tn_ratio_mass,TOC,mass,carbon from the records (16/59); basis from the records (23/59),0
+src:pangaea:924078,Carbon/Nitrogen ratio (C/N),12,cn_ratio_unspecified:12,toc_tn_ratio_mass,TOC,mass,the source measured TOC and no TC; basis never stated: by mass by convention (PI 2026-10-27),12
+src:pangaea:924079,Carbon/Nitrogen ratio (C/N),12,cn_ratio_unspecified:12,toc_tn_ratio_mass,TOC,mass,the source measured TOC and no TC; basis never stated: by mass by convention (PI 2026-10-27),12
+src:pangaea:935671,Carbon/Nitrogen ratio (C/N),27,toc_tn_ratio_mass:27,toc_tn_ratio_mass,TOC,mass,carbon from the records (27/27); basis from the records (27/27),0
+src:pangaea:939379,Carbon/Nitrogen ratio (C/N),30,toc_tn_ratio_mass:30,toc_tn_ratio_mass,TOC,mass,carbon from the records (29/30); basis from the records (29/30),0
+src:pangaea:945355,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",29,toc_tn_ratio_mass:29,toc_tn_ratio_mass,TOC,mass,"carbon named in the heading or parameter; basis from the documentation (local model, quote verified)",0
+src:pangaea:945684,Carbon/Nitrogen ratio (C/N),10,toc_tn_ratio_mass:10,toc_tn_ratio_mass,TOC,mass,TOC = TC on every sample (no carbonate): TOC/TN and TC/TN are the same numbers; basis from the records (10/10),0
+src:pangaea:951119,Carbon/Nitrogen ratio (C/N),31,toc_tn_ratio_mass:31,toc_tn_ratio_mass,TOC,mass,carbon from the records (19/31); basis from the records (31/31),0
+src:pangaea:960023,Carbon/Nitrogen ratio (C/N) [Calculated],13,cn_ratio_atomic:13,cn_ratio_atomic,TOC,atomic,carbon from the records (12/13); basis from the records (12/13),0
+src:pangaea:960024,Carbon/Nitrogen ratio (C/N) [Calculated],13,cn_ratio_atomic:13,cn_ratio_atomic,TOC,atomic,carbon from the records (12/13); basis from the records (12/13),0
+src:pangaea:960025,Carbon/Nitrogen ratio (C/N) [Calculated],13,cn_ratio_atomic:13,cn_ratio_atomic,TOC,atomic,carbon from the records (9/13); basis from the records (9/13),0
+src:pangaea:963940,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN) [Calculated]",168,toc_tn_ratio_mass:168,toc_tn_ratio_mass,TOC,mass,carbon from the records (129/168); basis from the records (167/168),0
+src:pangaea:967485,Carbon/Nitrogen ratio (C/N),14,toc_tn_ratio_mass:14,toc_tn_ratio_mass,TOC,mass,carbon from the records (14/14); basis from the records (14/14),0
+src:pangaea:967494,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",263,toc_tn_ratio_mass:263,toc_tn_ratio_mass,TOC,mass,carbon from the records (250/263); basis from the records (250/263),0
+src:pangaea:968906,Carbon/Nitrogen ratio (C/N),1132,toc_tn_ratio_mass:1132,toc_tn_ratio_mass,TOC,mass,carbon from the records (978/1132); basis from the records (1056/1132),0
+src:pangaea:969002,Carbon/Nitrogen ratio (C/N) [Calculated],14,cn_ratio_atomic:14,cn_ratio_atomic,TC,atomic,carbon from the records (14/14); basis from the records (14/14),0
+src:pangaea:969006,Carbon/Nitrogen ratio (C/N) [Calculated],15,cn_ratio_unspecified:15,tc_tn_ratio_mass,TC,mass,the source measured TC and no TOC; basis never stated: by mass by convention (PI 2026-10-27),15
+src:pangaea:969147,"Carbon/Nitrogen ratio (C/N) [sediment, Calculated]",8,toc_tn_ratio_mass:8,toc_tn_ratio_mass,TOC,mass,"carbon from the documentation (local model, quote verified); basis from the records (8/8)",0
+src:pangaea:971270,Carbon/Nitrogen ratio (C/N),24,toc_tn_ratio_mass:24,toc_tn_ratio_mass,TOC,mass,carbon from the records (24/24); basis from the records (24/24),0
+src:pangaea:972634,Carbon/Nitrogen ratio (C/N) [Carbon and nitrogen and sulfu...],86,toc_tn_ratio_mass:86,toc_tn_ratio_mass,TOC,mass,carbon from the records (30/86); basis from the records (86/86),0
+src:pangaea:972636,Carbon/Nitrogen ratio (C/N),51,toc_tn_ratio_mass:51,toc_tn_ratio_mass,TOC,mass,carbon from the records (51/51); basis from the records (51/51),0
+src:pangaea:974109,Carbon/Nitrogen ratio (C/N),2,cn_ratio_unspecified:2,toc_tn_ratio_mass,TOC,mass,"carbon from the documentation (local model, quote verified); basis from the records (1/2)",2
+src:pangaea:981158,"Carbon/Nitrogen, molar ratio (C/N) [Combustion analyzer, LECO, 828]",33,cn_ratio_atomic:33,cn_ratio_atomic,,atomic,carbon unknown; basis stated atomic/molar in the heading or parameter,0
+src:pangaea:983965,Carbon/Nitrogen ratio (C/N),100,toc_tn_ratio_mass:100,toc_tn_ratio_mass,TOC,mass,carbon from the records (10/100); basis from the records (100/100),0
+src:pangaea:983966,Carbon/Nitrogen ratio (C/N),25,toc_tn_ratio_mass:25,toc_tn_ratio_mass,TOC,mass,carbon from the records (1/25); basis from the records (23/25),0
+src:pangaea:984749,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN)",26,toc_tn_ratio_mass:26,toc_tn_ratio_mass,TOC,mass,carbon named in the heading or parameter; basis never stated: by mass by convention (PI 2026-10-27),0
+src:pangaea:984854,Carbon/Nitrogen ratio (C/N),317,toc_tn_ratio_mass:317,toc_tn_ratio_mass,TOC,mass,carbon from the records (89/317); basis from the records (314/317),0
+src:pangaea:984991,Carbon/Nitrogen ratio (C/N),25,toc_tn_ratio_mass:25,toc_tn_ratio_mass,TOC,mass,carbon from the records (5/25); basis from the records (25/25),0
+src:pangaea:993390,"Carbon, organic, total/Nitrogen, total ratio (TOC/TN) [molar]",24,cn_ratio_atomic:24,cn_ratio_atomic,TOC,atomic,carbon from the records (22/24); basis from the records (22/24),0
+src:pangaea:994161,Carbon/Nitrogen ratio (C/N),113,cn_ratio_unspecified:113,cn_ratio_unspecified,,mass,carbon unknown; basis never stated: by mass by convention (PI 2026-10-27),0

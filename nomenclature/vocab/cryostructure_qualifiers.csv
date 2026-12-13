@@ -1,0 +1,62 @@
+attribute,value,label,rule,source
+cs_thickness_class,VN,very thin,<1 mm,AND2026 Table 5 (thickness codes for platy and all cryostructures)
+cs_thickness_class,TN,thin,1-<2 mm,AND2026 Table 5
+cs_thickness_class,M,medium,2-<5 mm,AND2026 Table 5
+cs_thickness_class,TK,thick,5-<10 mm,AND2026 Table 5
+cs_thickness_class,VK,very thick,>=10 mm,AND2026 Table 5
+cs_grade,0,non-segregated / structureless grade,"always 0 for ST, PS, OMX",AND2026 section 5.2
+cs_grade,1,weak,segregated ice poorly defined,AND2026 section 5.2 (Field Book grades)
+cs_grade,2,moderate,,AND2026 section 5.2
+cs_grade,3,strong,segregated ice well defined,AND2026 section 5.2
+cs_grade,NA,not graded,ice matrices (>50 % visible ice) receive no grade,AND2026 section 5.2
+visible_ice_pct,NUM,"visible ice, % by volume (field estimate)",ice matrix >50; visible segregated 1-50,AND2026 section 5.3
+cs_rank,PRIMARY,primary cryostructure,,AND2026 sections 5.1-5.2
+cs_rank,SECONDARY,secondary cryostructure,,AND2026 sections 5.1-5.2
+sj98_size,v,very fine,<0.5 mm,SJ1998 Table 1
+sj98_size,f,fine,0.5-<1 mm,SJ1998 Table 1
+sj98_size,m,medium,1-3 mm,SJ1998 Table 1
+sj98_size,c,coarse,3-5 mm,SJ1998 Table 1
+sj98_size,l,large,>5 mm,SJ1998 Table 1
+sj98_lenticular_orientation,h,horizontal,,SJ1998 Table 1
+sj98_lenticular_orientation,i,inclined,,SJ1998 Table 1
+sj98_lenticular_orientation,c,crossbedded,,SJ1998 Table 1
+sj98_lenticular_orientation,g,grouped,,SJ1998 Table 1
+sj98_layer_density,s,sparse,<5 % (density of layers),SJ1998 Table 1
+sj98_layer_density,m,medium,5-25 %,SJ1998 Table 1
+sj98_layer_density,d,dense,25-50 %,SJ1998 Table 1
+sj98_shape,p,planar,,SJ1998 Table 1
+sj98_shape,w,wavy,,SJ1998 Table 1
+sj98_shape,c,curved,,SJ1998 Table 1
+sj98_reticulate_type,t,trapezoidal (prismatic),,SJ1998 Table 1
+sj98_reticulate_type,l,"lattice (regular, blocky)",,SJ1998 Table 1
+sj98_reticulate_type,f,foliated (platy),,SJ1998 Table 1
+sj98_reticulate_width,fine,fine,<5 mm width of inclusions,SJ1998 Table 1
+sj98_reticulate_width,medium,medium,5-10 mm,SJ1998 Table 1
+sj98_reticulate_width,coarse,coarse,>10 mm,SJ1998 Table 1
+sj98_ataxitic_density,m,medium,50-75 % ice,SJ1998 Table 1
+sj98_ataxitic_density,d,dense,75-95 % ice,SJ1998 Table 1
+sj98_ataxitic_density,v,very dense,95-99 % ice,SJ1998 Table 1
+sj98_ataxitic_aggregate,r,round,,SJ1998 Table 1
+sj98_ataxitic_aggregate,a,angular,,SJ1998 Table 1
+sj98_ataxitic_aggregate,b,blocky,,SJ1998 Table 1
+sj98_crustal,c,entire,,SJ1998 Table 1
+sj98_crustal,p,partial,,SJ1998 Table 1
+sj98_pore_visibility,n,nonvisible,,"SJ1998 Table 1 (Pore, Organic-matrix)"
+sj98_pore_visibility,v,visible,,SJ1998 Table 1
+sj98_vein_orientation,v,vertical or inclined,,SJ1998 Table 1
+sj98_vein_orientation,i,irregularly oriented,,SJ1998 Table 1
+sj98_solid_ice,c,clear,>10 cm thick solid ice,SJ1998 Table 1
+sj98_solid_ice,o,opaque,,SJ1998 Table 1
+sj98_solid_ice,d,dirty,<1 % soil particles,SJ1998 Table 1
+sj98_solid_ice,p,porous,,SJ1998 Table 1
+sj98_solid_ice,r,columnar,,SJ1998 Table 1
+sj98_solid_ice,h,"sheet, horizontally stratified",,SJ1998 Table 1
+sj98_solid_ice,w,"wedge, vertically stratified",,SJ1998 Table 1
+ru_distribution,UNIFORM_LAYERED,равномерно-слоистые (uniformly layered),distribution of ice inclusions with depth,GOSTR58325 Table Г.1
+ru_distribution,NONUNIFORM_LAYERED,неравномерно-слоистые (non-uniformly layered),,GOSTR58325 Table Г.1
+ru_distribution,UNIFORM_NET,равномерно-сетчатые (uniformly reticulate),,GOSTR58325 Table Г.1
+ru_distribution,NONUNIFORM_NET,неравномерно-сетчатые (non-uniformly reticulate),,GOSTR58325 Table Г.1
+ru_distribution,ORIENTED_RANDOM,ориентированное беспорядочное (oriented random),,GOSTR58325 Table Г.1
+ru_orientation,HORIZONTAL,горизонтальное (horizontal),,GOSTR58325 Table Г.1
+ru_orientation,VERTICAL,вертикальное (vertical),,GOSTR58325 Table Г.1
+ru_schlieren_thickness_mm,NUM,"толщина шлиров (schlieren thickness), mm",with spacing and number of generations,GOSTR58325 7.1.4

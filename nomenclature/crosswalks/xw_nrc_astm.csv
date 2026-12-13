@@ -1,0 +1,27 @@
+scheme,source_term,source_label,target,relation,ref,notes
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,N,ice not visible (segregated ice not visible by eye),CS_NS,lossy,PJ1963 Table I A; AKDOT2007 Fig. 6-1,N excludes visible pore ice? No: 'none of the frozen water occupies space in excess of the original voids' as seen by eye; micro-cryostructures are often logged as N (STE2010 p. 481; SHUR2010 p. 17).
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,Nf,poorly bonded or friable,CS_PS,narrower,PJ1963 Table I A; AKDOT2007 Fig. 6-1; AND2026 Table 1 (PS ~ Nbn/Nf),
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,Nb,well bonded,CS_NS,lossy,PJ1963 Table I A,subdivided into Nbn / Nbe
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,Nbn,"well bonded, no excess ice",CS_PS,narrower,PJ1963 Table I A; AKDOT2007 Fig. 6-1 ('n'); AND2026 Table 1,
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,Nbe,"well bonded, excess ice",CS_ST|CS_OMX|CS_PRH|CS_LATMLEN,lossy,"PJ1963 Table I A; AKDOT2007 Fig. 6-1 ('e'); AND2026 Table 1 (ST = Nbe; OMX, PRH include Nbe)",Excess ice without visible ice: in Shur-school terms usually non-segregated (ST/OMX) or latent micro-cryostructure.
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,V,"visible ice, < 1 inch thick",CS_SEG,lossy,PJ1963 Table I B; AKDOT2007 Fig. 6-1,1 inch (2.54 cm) thickness limit vs AND2026 <50 % visible-ice limit
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,Vx,individual ice crystals or inclusions,CS_PRH|CS_BOD,lossy,PJ1963 Table I B; AND2026 Table 1 (PRH Vx/Nbe; BOD Vx; OMX Vx),
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,Vc,ice coatings on particles,CS_CR,exact,PJ1963 Table I B; AND2026 Table 1 (CR = Vc),
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,Vr,random or irregularly oriented ice formations,CS_RT|CS_VN|CS_DEN,broader,"PJ1963 Table I B; AND2026 Table 1 (reticulate, vein, dendromorphic = Vr)",
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,Vs,stratified or distinctly oriented ice formations,CS_LAY|CS_LEN|CS_MICRO|CS_BLT,broader,"PJ1963 Table I B; AND2026 Table 1 (layered, lenticular, micro = Vs; belts Vs/ice+soil)",
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,Vu,(uniformly distributed? - definition not read),CS_OMX,lossy,AND2026 Table 1 only ('Nbe/Vu/Vr/Vx' for organic matrix),UNVERIFIED: 'Vu' absent from PJ1963 and from AKDOT2007 Fig. 6-1; presumably added in a later ASTM D4083 revision.
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,ICE,"visible ice > 1 inch thick, without soil inclusions",CS_MA|CS_WI,lossy,"PJ1963 Table I C; AKDOT2007 Fig. 6-1; AND2026 Table 1 (MA, WI = Ice)",also FORM_TABULAR / FORM_WEDGE / FORM_MASSIVE_IRREG
+NRC (Pihlainen & Johnston 1963) / ASTM D4083,ICE + soil type,ice with soil inclusions (> 1 inch),CS_SUS,lossy,PJ1963 Table I C; AND2026 Table 1 (SUS = Ice + soil),also FORM_ICE_SOIL (exact)
+NRC/ASTM ice descriptor,hard,hard,ice_hardness.HARD,exact,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,soft,soft,ice_hardness.SOFT,exact,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,clear,clear,ice_clarity.CLEAR,exact,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,cloudy,cloudy,ice_clarity.OPAQUE,lossy,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,porous,porous,ice_structure_pj.POROUS,exact,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,candled,candled,ice_structure_pj.CANDLED,exact,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,granular,granular,ice_structure_pj.GRANULAR,exact,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,stratified,stratified,ice_structure_pj.STRATIFIED,exact,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,colourless,colourless,ice_clarity.CLEAR,lossy,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,gray,gray,ice_colour.GRAY,exact,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,blue,blue,,no-equivalent,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,contains few thin silt inclusions,contains few thin silt inclusions,ice_inclusion.MINERAL,lossy,PJ1963 Table I C; AKDOT2007 Fig. 6-1,
+NRC/ASTM ice descriptor,"ice saturation: medium / low (N group, not fully saturated soils)","ice saturation: medium / low (N group, not fully saturated soils)",,no-equivalent,PJ1963 Table I C; AKDOT2007 Fig. 6-1,

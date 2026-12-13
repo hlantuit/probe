@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROBE check – __NAME__</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2430; --muted:#5b6575; --line:#d9dee6; --ok:#1f7a3f; --bad:#b3261e; --warn:#8a5a00; --q:#475569; --accent:#1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line); padding:10px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:15px; }
+  .bar { flex:1; min-width:160px; height:10px; background:#e7ebf0; border-radius:6px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--accent); width:0; }
+  .count { color:var(--muted); font-size:14px; white-space:nowrap; }
+  main { max-width:1180px; margin:18px auto; padding:0 16px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-bottom:16px; }
+  h1 { font-size:26px; margin:0 0 6px; } h2 { font-size:20px; margin:18px 0 8px; } p { margin:8px 0; }
+  .big { font-size:18px; }
+  .muted { color:var(--muted); }
+  .grid { display:grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap:18px; align-items:start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .shot { width:100%; border:1px solid var(--line); border-radius:8px; cursor:zoom-in; background:#fff; }
+  .facts dt { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.04em; margin-top:10px; }
+  .facts dd { margin:2px 0 0; font-size:17px; }
+  .value { font-size:28px; font-weight:700; letter-spacing:.01em; }
+  .ask { background:#eef3ff; border:1px solid #c9d7ff; border-radius:10px; padding:12px 14px; margin:14px 0; font-size:17px; }
+  .btns { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px; margin-top:10px; }
+  @media (max-width: 600px) { .btns { grid-template-columns: 1fr; } }
+  button { font:inherit; border-radius:10px; border:1px solid var(--line); background:#fff; padding:12px 14px; cursor:pointer; text-align:left; }
+  button:hover { border-color:#9aa6b8; }
+  button.ans { font-size:16px; min-height:56px; }
+  button.ans .k { display:inline-block; min-width:22px; height:22px; border-radius:6px; background:#eef0f4; color:var(--muted); text-align:center; font-size:13px; line-height:22px; margin-right:8px; }
+  button.ok { border-color:#9fd3b1; } button.ok:hover { background:#f1fbf4; }
+  button.no { border-color:#efb5b0; } button.no:hover { background:#fdf2f1; }
+  button.q { border-color:#cbd5e1; }
+  button.sel { outline:3px solid var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; text-align:center; }
+  button.small { padding:7px 11px; font-size:14px; }
+  textarea { width:100%; font:inherit; font-size:15px; border:1px solid var(--line); border-radius:8px; padding:8px; min-height:44px; }
+  .nav { display:flex; justify-content:space-between; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .fb { border-radius:10px; padding:12px 14px; margin-top:12px; font-size:16px; }
+  .fb.good { background:#eaf7ee; border:1px solid #9fd3b1; } .fb.bad { background:#fdf0ef; border:1px solid #efb5b0; }
+  .steps li { margin:6px 0; } .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:20px; background:#eef0f4; color:var(--muted); margin-left:6px; vertical-align:middle; }
+  .zoom { position:fixed; inset:0; background:rgba(0,0,0,.82); display:none; align-items:center; justify-content:center; z-index:20; cursor:zoom-out; padding:16px; }
+  .zoom img { max-width:100%; max-height:100%; background:#fff; }
+  .ex { font-family: ui-monospace, Consolas, monospace; background:#f3f5f8; border-radius:6px; padding:2px 6px; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <b>PROBE check</b><span class="count" id="who"></span>
+  <div class="bar"><i id="barfill"></i></div>
+  <span class="count" id="count"></span>
+  <button class="small" id="dl">Download my answers</button>
+</header>
+<main id="app"></main>
+<div class="zoom" id="zoom"><img id="zoomimg" alt="enlarged page"></div>
+<script>
+const D = __DATA__;
+const KEY = "probe_check_" + D.helper;
+let S = { screen: "welcome", p: 0, i: 0, answers: {}, practice: {}, started: Date.now() };
+try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) S = Object.assign(S, saved); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const UNIT = { percent:"%", per_mil:"‰", g_per_cm3:"g/cm³", mg_per_l:"mg/L", ug_per_l:"µg/L", ng_per_g:"ng/g", mg_per_kg:"mg/kg", yr_BP:"years BP", cal_yr_BP:"cal years BP", m:"m", cm:"cm", degC:"°C", dimensionless:"(no unit)", fraction:"fraction (0–1)" };
+const unitTxt = u => UNIT[u] || u || "(no unit)";
+const A_OPTS = [["correct","ok","Same value, and it is the right kind of measurement"],["value_differs","no","The value is different"],["wrong_variable","no","The value is right, but it is a different kind of measurement or unit"],["cant_tell","q","I can't tell"]];
+const B_OPTS = [["correct","ok","Yes, that is what this column measures"],["wrong_variable","no","No, this column measures something else"],["wrong_unit","no","Right measurement, but the unit is wrong"],["cant_tell","q","I can't tell"]];
+const C_OPTS = [["permafrost","ok","Permafrost or active layer (ground)"],["lake","no","Lake or pond sediment / water"],["marine","no","Marine (sea, lagoon, shelf)"],["other","no","Other, not permafrost (river, rain, vegetation, outside the permafrost...)"],["cant_tell","q","I can't tell"]];
+const KIND_TAG = { A: "Kind 1: number from a paper", B: "Kind 2: column from a data file", C: "Kind 3: where do the samples of this source come from?" };
+const app = document.getElementById("app");
+document.getElementById("who").textContent = "for " + D.helper;
+document.getElementById("dl").onclick = download;
+document.getElementById("zoom").onclick = () => document.getElementById("zoom").style.display = "none";
+function zoom(src) { document.getElementById("zoomimg").src = src; document.getElementById("zoom").style.display = "flex"; }
+function progress() {
+  const done = Object.keys(S.answers).length, n = D.items.length;
+  document.getElementById("barfill").style.width = (100 * done / n) + "%";
+  document.getElementById("count").textContent = done + " of " + n + " answered";
+}
+function card(x, mode) {   // mode: "practice" or "main"
+  const opts = x.kind === "A" ? A_OPTS : x.kind === "C" ? C_OPTS : B_OPTS;
+  const given = (mode === "main" ? S.answers[x.id] : S.practice[x.id]) || {};
+  let h = '<div class="card">';
+  if (x.kind === "A") {
+    h += '<div class="grid"><div><img class="shot" src="data:image/jpeg;base64,' + x.img + '" alt="table from the source document" onclick="zoom(this.src)">'
+       + '<p class="muted">Click the picture to enlarge it. From: ' + esc(x.cite) + ' — page ' + esc(x.page) + ', ' + esc(x.table) + '</p></div><div>'
+       + '<dl class="facts"><dt>PROBE stored this value</dt><dd class="value">' + esc(x.value) + ' <span class="muted" style="font-size:18px">' + esc(x.unit) + '</span></dd>'
+       + '<dt>for the sample (row)</dt><dd>' + esc(x.row_label) + '</dd>'
+       + '<dt>from the column</dt><dd>' + esc(x.header) + '</dd>'
+       + '<dt>as this kind of measurement</dt><dd><b>' + esc(x.var_label) + '</b><br><span class="muted">' + esc(x.var_def) + '</span></dd></dl></div></div>'
+       + '<div class="ask">' + (x.boxed ? 'Look at the number in the <b style="color:#b3261e">red box</b>.' : 'There is no red box for this one: find the row <b>' + esc(x.row_label) + '</b> and the column <b>' + esc(x.header) + '</b> in the picture.')
+       + ' Is it the same number as the one PROBE stored, and is the column really <b>' + esc(x.var_label) + '</b>?</div>';
+  } else if (x.kind === "C") {
+    h += '<p class="muted">A source the scope rules could not decide' + (x.url ? ' — <a href="' + esc(x.url) + '" target="_blank" rel="noopener">open the dataset</a>' : '') + '</p>'
+       + '<dl class="facts"><dt>Source</dt><dd>' + esc(x.cite) + '</dd>'
+       + '<dt>Samples in PROBE from this source</dt><dd class="value" style="font-size:22px">' + esc(x.n_samples) + '</dd>'
+       + (x.abstract ? '<dt>Abstract</dt><dd class="muted">' + esc(x.abstract) + '</dd>' : '')
+       + '<dt>Why the rules could not decide</dt><dd class="muted">' + esc(x.evidence || "no decisive words in the title, events or comments") + '</dd></dl>'
+       + '<div class="ask">Where do the samples of this source come from?</div>';
+  } else {
+    h += '<p class="muted">A column from the dataset: ' + esc(x.cite) + (x.url ? ' — <a href="' + esc(x.url) + '" target="_blank" rel="noopener">open the dataset</a>' : '') + '</p>'
+       + '<div class="grid"><div><dl class="facts"><dt>Column name in the dataset</dt><dd class="value" style="font-size:22px">' + esc(x.header) + '</dd>'
+       + '<dt>Unit written in the dataset</dt><dd>' + esc(x.unit || "(none written)") + (x.unit_note ? ' <span class="muted">(' + esc(x.unit_note) + ')</span>' : '') + '</dd>'
+       + '<dt>Some values from this column</dt><dd>' + (x.examples || []).map(v => '<span class="ex">' + esc(v) + '</span>').join(" ") + '</dd>'
+       + (x.n_values ? '<dt>Values in PROBE from this column</dt><dd>' + esc(x.n_values) + '</dd>' : '')
+       + (x.src_def ? '<dt>What the source says about this column</dt><dd class="muted">' + esc(x.src_def) + '</dd>' : '')
+       + '</dl></div><div>'
+       + '<dl class="facts"><dt>PROBE says this column is</dt><dd class="value" style="font-size:22px">' + esc(x.var_label) + '</dd>'
+       + '<dd class="muted">' + esc(x.var_def) + '</dd><dt>measured in</dt><dd>' + esc(unitTxt(x.var_unit)) + '</dd></dl></div></div>'
+       + '<div class="ask">Does the column <b>' + esc(x.header) + '</b> really measure <b>' + esc(x.var_label) + '</b>, in a unit that matches <b>' + esc(unitTxt(x.var_unit)) + '</b> (or converts to it exactly)?</div>';
+  }
+  h += '<div class="btns">' + opts.map((o, k) => '<button class="ans ' + o[1] + (given.a === o[0] ? ' sel' : '') + '" data-a="' + o[0] + '"><span class="k">' + (k + 1) + '</span>' + esc(o[2]) + '</button>').join("") + '</div>'
+     + '<p class="muted" style="margin-top:12px">Optional note (anything odd, or why you chose "I can\'t tell"):</p><textarea id="note" placeholder="optional">' + esc(given.note || "") + '</textarea>';
+  return h + '</div>';
+}
+function bind(x, mode) {
+  app.querySelectorAll("button.ans").forEach(b => b.onclick = () => answer(x, mode, b.dataset.a));
+}
+function answer(x, mode, a) {
+  const note = (document.getElementById("note") || {}).value || "";
+  const rec = { a, note, t: Date.now() };
+  if (mode === "main") { S.answers[x.id] = rec; save(); S.i = Math.min(S.i + 1, D.items.length); if (S.i >= D.items.length) S.screen = "done"; save(); render(); return; }
+  S.practice[x.id] = rec; save();
+  const good = a === x.expected;
+  const why = x.expected === "correct" ? "This one was correct as stored." :
+              x.expected === "value_differs" ? "We changed the number on purpose here: the picture shows a different value." :
+              "We changed the measurement on purpose here: the column measures something else.";
+  app.querySelector(".card").insertAdjacentHTML("beforeend", '<div class="fb ' + (good ? 'good' : 'bad') + '">' + (good ? "Right! " : "Not quite. ") + why
+    + ' <button class="primary small" id="next" style="margin-left:8px">Next</button></div>');
+  app.querySelectorAll("button.ans").forEach(b => b.disabled = true);
+  document.getElementById("next").onclick = () => { S.p += 1; if (S.p >= D.practice.length) S.screen = "ready"; save(); render(); };
+}
+function render() {
+  progress();
+  window.scrollTo(0, 0);
+  if (S.screen === "welcome") {
+    app.innerHTML = '<div class="card"><h1>Hello ' + esc(D.helper) + ', and thank you!</h1>'
+      + '<p class="big">PROBE is a database of permafrost samples collected from thousands of papers and datasets. A computer copied the numbers. You check whether it copied them correctly.</p>'
+      + '<h2>How long?</h2><p class="big">About <b>__HOURS__ hours</b> for <b>__N__ questions</b> (most take 10–25 seconds). You can stop at any time: your answers are saved in this browser, and the page opens where you left off. Use the same computer and the same browser, and do not clear the browser history until you are done.</p>'
+      + '<h2>What you do</h2><ol class="steps big">'
+      + '<li>Each question shows <b>what the source says</b> and <b>what PROBE stored</b>.</li>'
+      + '<li>You compare the two and click one of four buttons (or press the keys <b>1</b>, <b>2</b>, <b>3</b>, <b>4</b>).</li>'
+      + '<li>When you are done, click <b>Download my answers</b> (top right) and email that file to Hugues.</li></ol>'
+      + '<h2>Two kinds of questions</h2>'
+      + '<p class="big"><b>Kind 1 — a number from a table in a paper.</b> You see a picture of the table with one number in a <b style="color:#b3261e">red box</b>, and next to it the number PROBE stored. Same number? Then check that the column is the kind of measurement PROBE says (for example "Total organic carbon").</p>'
+      + '<p class="big"><b>Kind 2 — a column from a data file.</b> You see the column name, its unit and some of its values, and next to it what PROBE thinks the column is. Do they match?</p>'
+      + '<h2>Good to know</h2><ul class="steps big">'
+      + '<li>Small differences in how a number is written are fine: <span class="ex">0.50</span> = <span class="ex">0.5</span>, <span class="ex">1,5</span> = <span class="ex">1.5</span>, <span class="ex">3620 ± 35</span> stored as <span class="ex">3620 ± 35</span> is correct.</li>'
+      + '<li>You do not need to know anything about permafrost. When you are unsure, choose <b>I can\'t tell</b> — that is a useful answer too.</li>'
+      + '<li>A few questions contain a mistake we made on purpose, to check the method. Just answer what you see.</li></ul>'
+      + (D.practice.length ? '<p class="big">First, a short <b>practice round of ' + D.practice.length + ' questions</b>. It tells you after each answer whether you got it right.</p>' : '')
+      + '<div class="nav"><span></span><button class="primary" id="go">' + (D.practice.length ? 'Start the practice' : 'Start the questions') + '</button></div></div>';
+    document.getElementById("go").onclick = () => { S.screen = D.practice.length ? "practice" : "main"; S.p = 0; save(); render(); };
+    return;
+  }
+  if (S.screen === "practice") {
+    const x = D.practice[S.p];
+    app.innerHTML = '<p class="muted big">Practice ' + (S.p + 1) + ' of ' + D.practice.length + '<span class="tag">' + KIND_TAG[x.kind] + '</span></p>' + card(x, "practice");
+    bind(x, "practice");
+    return;
+  }
+  if (S.screen === "ready") {
+    app.innerHTML = '<div class="card"><h1>Practice done — well done!</h1><p class="big">Now the real questions start. They look exactly the same, but there is no feedback. Take your time; there is no rush.</p>'
+      + '<p class="big">Reminder: you can stop any time and come back later. Click <b>Download my answers</b> at the end (or whenever you stop, to be safe).</p>'
+      + '<div class="nav"><button id="back">See the instructions again</button><button class="primary" id="go">Start the questions</button></div></div>';
+    document.getElementById("go").onclick = () => { S.screen = "main"; save(); render(); };
+    document.getElementById("back").onclick = () => { S.screen = "welcome"; save(); render(); };
+    return;
+  }
+  if (S.screen === "main") {
+    const x = D.items[S.i];
+    app.innerHTML = '<p class="muted big">Question ' + (S.i + 1) + ' of ' + D.items.length + '<span class="tag">' + KIND_TAG[x.kind] + '</span></p>' + card(x, "main")
+      + '<div class="nav"><button id="prev"' + (S.i === 0 ? ' disabled' : '') + '>← Previous question</button><button id="skip">Skip for now →</button></div>';
+    bind(x, "main");
+    document.getElementById("prev").onclick = () => { S.i = Math.max(0, S.i - 1); save(); render(); };
+    document.getElementById("skip").onclick = () => { S.i = Math.min(D.items.length - 1, S.i + 1); save(); render(); };
+    return;
+  }
+  if (S.screen === "done") {
+    const n = D.items.length, done = Object.keys(S.answers).length;
+    const firstOpen = D.items.findIndex(x => !S.answers[x.id]);
+    app.innerHTML = '<div class="card"><h1>' + (done === n ? 'All done — thank you so much!' : 'Nearly there') + '</h1>'
+      + '<p class="big">You answered <b>' + done + ' of ' + n + '</b> questions.' + (firstOpen >= 0 ? ' Some were skipped; you can go back to them.' : '') + '</p>'
+      + '<p class="big"><b>Last step:</b> click the button below. It saves a file called <span class="ex">PROBE_answers_' + esc(D.helper) + '.csv</span> (usually in your Downloads folder). Email that file to Hugues at <b>contact@example.org</b>.</p>'
+      + '<div class="nav">' + (firstOpen >= 0 ? '<button id="open">Go to the first skipped question</button>' : '<span></span>') + '<button class="primary" id="dl2">Download my answers</button></div></div>';
+    document.getElementById("dl2").onclick = download;
+    if (firstOpen >= 0) document.getElementById("open").onclick = () => { S.i = firstOpen; S.screen = "main"; save(); render(); };
+  }
+}
+function download() {
+  const rows = [["helper","item","kind","answer","note","answered_at"]];
+  D.items.forEach(x => { const r = S.answers[x.id]; rows.push([D.helper, x.id, x.kind, r ? r.a : "", r ? r.note : "", r ? new Date(r.t).toISOString() : ""]); });
+  Object.keys(S.practice).forEach(k => { const r = S.practice[k]; rows.push([D.helper, k, "practice", r.a, r.note, new Date(r.t).toISOString()]); });
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
+  a.download = "PROBE_answers_" + D.helper + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (!["practice", "main"].includes(S.screen)) return;
+  const k = parseInt(e.key, 10);
+  if (k >= 1 && k <= 4) { const b = app.querySelectorAll("button.ans")[k - 1]; if (b && !b.disabled) b.click(); }
+});
+if (S.screen === "main" && S.i >= D.items.length) S.screen = "done";
+render();
+</script>
+</body>
+</html>

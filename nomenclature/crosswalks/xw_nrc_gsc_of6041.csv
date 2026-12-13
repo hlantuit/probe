@@ -1,0 +1,18 @@
+code_as_found,n_records,frozen_state,components,of6041_definitions,targets,relation,note
+Vx,28,,Vx,Vx: Visible ice - individual ice crystals or inclusions,CS_PRH,lossy,
+Nbn,12,,Nbn,Nbn: Ice not visible - well bonded - no excess ice,CS_PS,narrower,
+Unfrozen,12,unfrozen,,Unfrozen: Material not frozen,,no-equivalent,
+Frozen-Vx,9,frozen,Vx,Vx: Visible ice - individual ice crystals or inclusions,CS_PRH,lossy,'Frozen-' prefix read as frozen state
+Vr,7,,Vr,Vr: Visible ice - random or irregular orientations,CS_RT,broader,
+Vr-Vs,5,,Vr|Vs,Vr: Visible ice - random or irregular orientations; Vs: Visible ice - stratified or oriented ice,CS_RT|CS_SEG,broader,combination not defined in OF6041; read as 'both present in the interval'
+Frozen-Nbn,4,frozen,Nbn,Nbn: Ice not visible - well bonded - no excess ice,CS_PS,narrower,'Frozen-' prefix read as frozen state
+Frozen,3,frozen,,Frozen: Material frozen - type unknown,,no-equivalent,
+Vs-Vr,2,,Vs|Vr,Vs: Visible ice - stratified or oriented ice; Vr: Visible ice - random or irregular orientations,CS_SEG|CS_RT,broader,combination not defined in OF6041; read as 'both present in the interval'
+"Frozen-Vx, Nbn",2,frozen,Vx|Nbn,Vx: Visible ice - individual ice crystals or inclusions; Nbn: Ice not visible - well bonded - no excess ice,CS_PRH|CS_PS,lossy,combination not defined in OF6041; read as 'both present in the interval'; 'Frozen-' prefix read as frozen state
+Nf,2,,Nf,Nf: Ice not visible - poorly bonded,CS_PS,narrower,
+"Vr, Nbn",1,,Vr|Nbn,Vr: Visible ice - random or irregular orientations; Nbn: Ice not visible - well bonded - no excess ice,CS_RT|CS_PS,lossy,combination not defined in OF6041; read as 'both present in the interval'
+"Frozen-Vx, Vr",1,frozen,Vx|Vr,Vx: Visible ice - individual ice crystals or inclusions; Vr: Visible ice - random or irregular orientations,CS_PRH|CS_RT,lossy,combination not defined in OF6041; read as 'both present in the interval'; 'Frozen-' prefix read as frozen state
+Frozen-Nf,1,frozen,Nf,Nf: Ice not visible - poorly bonded,CS_PS,narrower,'Frozen-' prefix read as frozen state
+"Nf, Nbn",1,,Nf|Nbn,Nf: Ice not visible - poorly bonded; Nbn: Ice not visible - well bonded - no excess ice,CS_PS,narrower,combination not defined in OF6041; read as 'both present in the interval'
+Frozen ,1,frozen,,Frozen: Material frozen - type unknown,,no-equivalent,trailing space in source value
+Unfrozen ,1,unfrozen,,Unfrozen: Material not frozen,,no-equivalent,trailing space in source value

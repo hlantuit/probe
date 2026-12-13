@@ -1,0 +1,50 @@
+key,variable_code,unit,comment,override,note
+total organic carbon,total_organic_carbon,,,,"abbreviation TOC; comments such as (wt%) are stripped before matching"
+toc,total_organic_carbon,,,,
+tn,total_nitrogen,,,,
+tc,total_carbon,,,,
+tic,total_inorganic_carbon,,,,
+ts,total_sulfur,,,,
+kappa,magnetic_susceptibility_volume,,,,"PANGAEA kappa [10**-6 SI] is volume susceptibility"
+chi,magnetic_susceptibility_mass,,,,
+wbd,wet_bulk_density,,,,"Multi-Sensor Core Logger WBD"
+dbd,dry_bulk_density,,,,
+density organic carbon,soc_density,,,,
+"density, organic carbon",soc_density,,,,
+"soil water content, volumetric",water_content_volumetric,,,,
+code (frozen/unfrozen),permafrost_state,,,,"categorical, kept verbatim"
+"age, dated standard error",radiocarbon_age_error,,,,
+"sorting in phi",grain_size_sorting,,,,
+sort p,grain_size_sorting,,,,
+lab no,lab_code,,,,
+caco3,calcium_carbonate,,,,
+carbonates,calcium_carbonate,,,,"'Carbonates [%] (Carb)' of the Bol'shoy Lyakhovsky sets (880932): carbonate content, kept under its own name in variable_as_given (audit 2026-10-16)"
+"density, bulk, permafrost",bulk_density_unspecified,,,1,"param184592 'BD perma': basis not stated (PI decision 1b, 2026-10-24). In all 7 datasets that use it values below 0.85 g/cm3 occur, which no frozen sample can have (919059: 0.093 at 89.6 wt% ice; per_source_158 had moved it to dry), and computed values exceed the dry density a saturated sample can have (922724; audit R4 pangaea_108/129/137), so neither frozen_bulk_density (the vocabulary's mapping) nor dry_bulk_density. Rows where it equals 2.65/(1 + ice/100) are computed: is_derived=1 (adapter rule bd_from_ice, R3 P3-09: 922724); 0.88/0.93 fills: derived + questionable (R4)"
+bd perma,bulk_density_unspecified,,,1,"as above"
+"carbon, organic, total",doc_concentration,(p|n|µ|μ|u|m)?(g|mol)/l,,1,"TOC of a water sample (805245 µmol/l, 926471 mg/l) is dissolved organic carbon, not the solid TOC %"
+"carbon, total",SKIP,(p|n|µ|μ|u|m)?(g|mol)/l,,1,"total carbon of a water sample (994161 µmol/l): no dissolved total-carbon variable"
+"nitrogen, total",SKIP,(p|n|µ|μ|u|m)?(g|mol)/l,,1,"total nitrogen of a water sample (926471 mg/l): no dissolved-nitrogen variable"
+"water content, wet mass",SKIP,(k|m|µ|μ|u)?g,,1,"'Water wm [g]' is the mass of water in grams, not a water content (895163, 926471)"
+"carbon, inorganic, total",dic,(p|n|µ|μ|u|m)?(g|mol)/l,,1,"TIC of a water sample (926471 mg/l) is dissolved inorganic carbon"
+ice content,SKIP,%,in layer|^massive and wedge ice$,1,"share of a terrain-unit layer occupied by massive and/or wedge ice (Couture 884689 MI/WI/MI+WI '... in layer', Jaspers 987813 'Massive and wedge ice'): a property of the terrain unit, not of the sample; wedge_ice_content is the Yedoma-deposit share from IRYP only (R3, P3-10)"
+ice content,ice_content_gravimetric_wet,%,absolut|wet[- ]based,1,"'Ice [%]' told apart only by its COMMENT (R2-42/57/70, 858646, 727662): AWI 'absolute' = ice over wet (total) mass (R3, P3-04: 922724, 884357-59, 611410-30, 611530-39, 858642/46/98/714, 859262, 892306 ...). Checked before the gravimetric rule ('Absolute ice content derived from ... dry samples')"
+"ice content, gravimetric",ice_content_gravimetric_wet,%,absolut,1,"'Ice content, gravimetric [%]' with COMMENT 'absolute' (963953, AWI convention: ice over wet mass; max 69.9 %) (R3, P3-04)"
+ice content,ice_content_gravimetric,%,gravimetric|dry[- ]based|weight of the dry|dry (sample|weight|mass),1,"COMMENT gravimetric / dry based / ice weight over dry weight (858646, 727662, 877880 van Everdingen 1998): dry-mass basis"
+ice content,ice_content_volumetric,%,^vol(\.|ume|umetric)? ?%?$,1,"COMMENT 'vol%' / 'vol %' alone (858646, 868912 Tanski): volumetric; 'Wedge ice volumetric in layer' and other qualified comments are not matched"
+"carbon, organic, soil",total_organic_carbon,(g/kg|mg/g|%),,1,"'Carbon, organic, soil [g/kg] (SOC)' is soil organic carbon per dry mass (971270, 936570); per area/volume (kg/m**2, kg/m**3) is a stock, not mapped (R3, P3-01)"
+"nitrogen, organic",organic_nitrogen,,,,"'Nitrogen, organic [mg/kg] (N org)' (818008): organic N, the partner of its C/N column (provisional variable, audit R4 pangaea_042/109, 2026-10-24)"
+carbonates,SKIP,,hcl|carbonic acid,1,"'Carb (Carbonic acid apparatus (HCL))' of the Schirrmeister MAK profiles (611410-611429, 80 values): a qualitative HCl reaction ('-', '+', '++'), not a CaCO3 content (audit R4 pangaea_091, 2026-10-24)"
+clay,clay_fraction,%,,1,"'Clay [%] (Clay)' (988280, 959782 DIN 4022, 941904, 952466, 969456, 971270, 936570): the clay fraction beside 'Sand' and 'Silt', which already map to their fractions (R5, batches 7/17)"
+organic matter,organic_matter_content,%,,1,"'OM [%] (Organic matter)' of the C-PEAT / Loisel peat cores (890490, 890186, 890345, 890478): organic matter content of the dry sample (R5, batch 4)"
+sulfur in sulfate,so4,(p|n|µ|μ|u|m)?g/l,,1,"'S in SO4*2- [mg/l]' (937334 Vasil'chuk ice): sulfate given as S; units.py converts to SO4 (x 96.06/32.06) from the column name (R5, batch 4)"
+water loss per dry weight,water_content_gravimetric_wet,%,divided by the wet,1,"'Water loss dry wgt [%]' whose COMMENT says '... divided by the wet weight' (967494): water content per wet mass despite the parameter name (R5, batch 19)"
+water loss per dry weight,water_content_unspecified,%,,1,"'Water loss dry wgt [%]' without a stated basis (959782, 967485): unspecified; the adapter's mass check (wet and dry masses of the same rows) sets the basis when the table proves it (R5)"
+water loss per dry weight,SKIP,(k|m|µ|μ|u)?g,,1,"'Water loss dry wgt [g]': the mass of water in grams, not a water content"
+carbon dioxide,SKIP,(p|n|µ|μ|u|m)?mol/l,,1,"'CO2 [µmol/l]' (846274 pore water / sediment): a concentration per litre, not the gas-phase mixing ratio co2_mixing_ratio; no dissolved-CO2 variable (R5, batches 14/19/25/27)"
+"phosphorus, total",element_concentration,g/kg,,1,"(SC 2026-10-27, 936570) 'TP [g/kg]' total phosphorus of the soil (98 values): element in variable_as_given; a dissolved TP in mg/l keeps its own rule"
+"potassium, total",element_concentration,g/kg,,1,"(SC 2026-10-27, 936570) 'TK [g/kg]' total potassium of the soil (52 values); values above 50 g/kg are flagged questionable by the adapter"
+ice wedge content,wedge_ice_content,%,^vol ?%$,1,"(SC 2026-10-27, 919059) 'Ice wedge [%] (vol%)': wedge-ice share of the site / unit (5 values; 4 rows carry nothing else)"
+"mercury, total",hg_total,(n|µ|μ|u)g/g|ppb|µg/kg|ug/kg,,1,"(R6 2026-10-29, FIXES_R6 P15) 'HgT [ng/g] (Mercury, total)' of the AWI Alaska cores 984854 / 983965 (and 976880 MA-80): total mercury of the dry sediment, ng/g = ug/kg (was unmapped)"
+magnetic susceptibility,magnetic_susceptibility_volume,10\*\*-6 si,,1,"(R6 2026-10-29, FIXES_R6 P15) 'MAGS [10**-6 SI]' (868982 and 4 others): volume susceptibility in SI x 10**-6 (dimensionless); 'MAGS [SI/g]' is not matched (mass-like unit, no conversion)"
+soil water content,water_content_unspecified,%,,1,"(R6 2026-10-29, FIXES_R6 P15) 'SWC [%] (Soil water content)' (984854 'absolute SWC', 983965, 941904 'wt%', 974109 ...): basis not stated; the adapter's mass check (wet and dry masses of the same rows) sets the basis when the table proves it (984854: wet mass). 'Soil water content, volumetric' keeps its own mapping"
+radium-226,SKIP,,,1,"(R6 2026-10-29, FIXES_R6 P15) '226Ra [Bq/kg] (Radium-226)' of the YC18 210Pb chronologies (937361 and the 937387 series): the supported-210Pb activity of a dating profile; no radionuclide-activity variable for it, and the cores are out of scope (PI D03). Skipped with this reason instead of left unmapped"

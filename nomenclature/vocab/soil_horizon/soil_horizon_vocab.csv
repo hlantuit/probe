@@ -1,0 +1,253 @@
+code,scheme,element_type,label,definition,permafrost_relevance,source,status,applies_to
+O,USDA,master_horizon,O horizon or layer,"Horizon dominated by organic soil materials (>=12% organic carbon, KST p.7): surface litter at any stage of decomposition or organic deposits formed under saturation; may be buried. Illuvial organic matter in mineral subsoil and limnic materials are not O.",high,KST2022 ch.18 p.377; FB2012 p.4-1,verified,
+L,USDA,layer,L (limnic) horizon or layer,"Organic or mineral limnic material deposited in water by precipitation or aquatic organisms, or derived from aquatic plants modified by aquatic animals (coprogenous earth, diatomaceous earth, marl). Takes only the suffixes co, di, ma.",medium,KST2022 ch.18 p.377; FB2012 p.4-3,verified,
+V,USDA,master_horizon,V (vesicular) horizon,"Mineral surface horizon (or below a pavement, crust or recent eolian deposit) dominated by vesicular pores, with platy, prismatic or columnar structure.",low,KST2022 ch.18 p.377,verified,
+A,USDA,master_horizon,A horizon,"Mineral horizon at the surface or below an O horizon, original rock structure largely obliterated, with humified organic matter mixed into the mineral fraction and/or properties from cultivation or similar disturbance.",medium,KST2022 ch.18 p.377-378,verified,
+E,USDA,master_horizon,E horizon,"Mineral horizon whose main feature is eluvial loss of silicate clay, iron and/or aluminium, leaving sand and silt concentrated.",low,KST2022 ch.18 p.378,verified,
+B,USDA,master_horizon,B horizon,"Mineral horizon formed below an A, V, E or O horizon, rock structure largely obliterated, showing pedogenesis: illuviation, removal/transformation of carbonates or gypsum, residual concentration, sesquioxide coatings, alteration with structure, brittleness, or strong gleying together with other pedogenic change.",medium,KST2022 ch.18 p.378,verified,
+C,USDA,master_horizon,C horizon or layer,"Mineral horizon or layer (excluding strongly coherent or harder bedrock) little affected by pedogenesis; includes sediment, saprolite and weathered bedrock of moderately coherent or less rupture resistance (Cr).",high,KST2022 ch.18 p.378,verified,
+R,USDA,layer,R layer,Strongly coherent to indurated bedrock; hand digging with a spade impractical.,medium,KST2022 ch.18 p.378-379,verified,
+M,USDA,layer,M layer,"Root-limiting subsurface layer of nearly continuous, horizontal, human-manufactured material (e.g. geotextile, asphalt, concrete).",low,KST2022 ch.18 p.379,verified,
+W,USDA,layer,W (water) layer,"Water layer within or beneath the soil surface; W if not permanently frozen. Not used for water, ice or snow above the soil surface.",high,KST2022 ch.18 p.379; FB2012 p.4-3,verified,
+Wf,USDA,layer,Wf (permanently frozen water layer),Water layer within or beneath the soil that is permanently frozen (an ice layer). No ice-content threshold is given.,high,KST2022 ch.18 p.379; FB2012 p.4-3,verified,
+AB,USDA,transitional,"Transitional horizon (pattern XY, e.g. AB, EB, BE, BC)",Two capital letters: horizon dominated by the properties of the first master horizon with subordinate properties of the second.,low,KST2022 ch.18 p.379,verified,
+OA,USDA,transitional,OA transitional horizon,Transitional between O and A (dominantly O). Attested in KST sample sequences of Gelisols (Glacic Histoturbel Oi-OA-Bjjg-Wf-Cgf).,high,"KST2022 ch.18 p.379, p.384",verified,
+B/C,USDA,transitional,"Combination horizon (pattern X/Y, e.g. E/B, B/E, B/C)","Two distinct, recognizable parts with properties of two master horizons; first letter = part with the greater volume.",medium,KST2022 ch.18 p.379,verified,
+2,USDA,convention,Numerical prefix (lithologic discontinuity),"Arabic-numeral prefix before A, V, E, B, C, R marking a change in parent material or age; material 1 is not numbered. Discontinuities between kinds of layers in organic soils are not identified.",low,KST2022 ch.18 p.382-383,verified,
+1,USDA,convention,Numerical suffix (vertical subdivision),"Arabic numerals after all letters subdivide a horizon (Bt1, Bt2); numbering restarts when any letter changes; sampling subdivisions add a second digit (Bt21, Bt22).",low,KST2022 ch.18 p.382,verified,
+′,USDA,convention,Prime symbol,"Added after the master letter of the lower of two horizons with identical designations separated by other horizons (E, E′).",low,KST2022 ch.18 p.383,verified,
+^,USDA,convention,Caret prefix (human-transported material),"Prefix to master designations for horizons formed in human-transported material (^A, ^C).",low,KST2022 ch.18 p.383-384,verified,
+a,USDA,suffix,Highly decomposed organic material,With O: rubbed fiber content <17% by volume (sapric-like).,high,KST2022 ch.18 p.379; FB2012 p.4-3,verified,O
+b,USDA,suffix,Buried genetic horizon,Identifiable buried horizon with genetic features formed before burial; not used to separate surface organic horizons from underlying mineral horizons; in organic soils only if buried by mineral material.,medium,KST2022 ch.18 p.379; FB2012 p.4-3,verified,
+c,USDA,suffix,Concretions or nodules,"Significant accumulation of pedogenically cemented concretions/nodules (Fe, Al, Mn, Ti; not silica, carbonates, gypsum or soluble salts).",low,KST2022 ch.18 p.379; FB2012 p.4-3,verified,
+co,USDA,suffix,Coprogenous earth,Limnic layer of coprogenous earth (sedimentary peat); L only.,medium,KST2022 ch.18 p.379; FB2012 p.4-4,verified,L
+d,USDA,suffix,Physical root restriction,"Noncoherent, root-restricting dense layer in natural or human-made material (dense till, plowpan).",low,KST2022 ch.18 p.379; FB2012 p.4-4,verified,
+di,USDA,suffix,Diatomaceous earth,Limnic layer of diatomaceous earth; L only.,medium,KST2022 ch.18 p.379; FB2012 p.4-4,verified,L
+e,USDA,suffix,Organic material of intermediate decomposition,With O: rubbed fiber content 17 to <40% by volume (hemic-like).,high,KST2022 ch.18 p.380; FB2012 p.4-4,verified,O
+f,USDA,suffix,Frozen soil or water,Horizon or layer contains permanent ice. Not used for seasonally frozen layers or for dry permafrost.,high,KST2022 ch.18 p.380; FB2012 p.4-4,verified,
+ff,USDA,suffix,Dry permafrost,Horizon continually colder than 0 °C without enough ice to be ice-cemented; not used if warmer than 0 °C at any time of year.,high,KST2022 ch.18 p.380; FB2012 p.4-4,verified,
+g,USDA,suffix,Strong gleying,"Iron reduced and removed, or preserved reduced by stagnant saturation; mostly chroma <=2. Bg implies other pedogenic change; gleying alone = Cg. Not for geogenic low chroma.",high,KST2022 ch.18 p.380; FB2012 p.4-4,verified,
+h,USDA,suffix,Illuvial accumulation of organic matter,"With B: illuvial dispersible humic material coating grains, moist value and chroma <=3 (Bhs if complexed with Fe/Al).",medium,KST2022 ch.18 p.380; FB2012 p.4-4,verified,B
+i,USDA,suffix,Slightly decomposed organic material,With O: rubbed fiber content >=40% by volume (fibric-like).,high,KST2022 ch.18 p.380; FB2012 p.4-4,verified,O
+j,USDA,suffix,Accumulation of jarosite,"Jarosite (K-Fe hydroxy sulfate), product of pyrite oxidation in acid sulfate soils.",low,KST2022 ch.18 p.380; FB2012 p.4-4,verified,
+jj,USDA,suffix,Evidence of cryoturbation,"Irregular and broken horizon boundaries, sorted rock fragments, organic bodies and broken layers within/between mineral layers, most commonly at the active-layer/permafrost contact.",high,KST2022 ch.18 p.380; FB2012 p.4-4,verified,
+k,USDA,suffix,Accumulation of secondary carbonates,"Visible pedogenic CaCO3, <50% by volume.",low,KST2022 ch.18 p.380; FB2012 p.4-4,verified,
+kk,USDA,suffix,Engulfment by secondary carbonates,Soil fabric plugged by pedogenic carbonate (>=50% by volume; stage III or higher).,low,KST2022 ch.18 p.380; FB2012 p.4-4,verified,
+m,USDA,suffix,Pedogenic cementation,">=90% continuous or nearly continuous pedogenic cementation, root-restrictive; agent may be added (kkm, qm, sm, yym, zm). Explicitly not used for permanently frozen layers impregnated by ice.",medium,KST2022 ch.18 p.380; FB2012 p.4-4,verified,
+ma,USDA,suffix,Marl,Limnic layer of marl; L only.,low,KST2022 ch.18 p.380,verified,L
+n,USDA,suffix,Accumulation of sodium,Accumulation of exchangeable sodium (no threshold given).,low,KST2022 ch.18 p.380,verified,
+o,USDA,suffix,Residual accumulation of sesquioxides,Residual accumulation of sesquioxides.,low,KST2022 ch.18 p.381,verified,
+p,USDA,suffix,Tillage or other disturbance,"Mechanical disturbance, pasturing or similar (Op, Ap; a disturbed mineral horizon is Ap).",low,KST2022 ch.18 p.381,verified,
+q,USDA,suffix,Accumulation of silica,Accumulation of secondary silica.,low,KST2022 ch.18 p.381,verified,
+r,USDA,suffix,Weathered or soft bedrock,"With C: bedrock of moderately coherent or less rupture resistance (Cr), e.g. weathered igneous rock, partly consolidated sandstone.",medium,KST2022 ch.18 p.381,verified,C
+s,USDA,suffix,Illuvial accumulation of metals complexed with organic matter,"With B: illuvial organo-metal (Fe, Al) complexes, moist value or chroma >3.",medium,KST2022 ch.18 p.381,verified,B
+se,USDA,suffix,Presence of sulfides,"Sulfides in mineral or organic horizons, typically dark and in permanently saturated coastal settings.",low,KST2022 ch.18 p.381,verified,
+ss,USDA,suffix,Presence of slickensides,Pedogenic slickensides from clay swelling and shear failure.,low,KST2022 ch.18 p.381,verified,
+t,USDA,suffix,Accumulation of silicate clay,"Silicate clay accumulated by illuviation (coatings, lamellae, bridges).",low,KST2022 ch.18 p.381,verified,
+u,USDA,suffix,Human-manufactured materials (artifacts),Presence of artifacts.,low,KST2022 ch.18 p.381,verified,
+v,USDA,suffix,Plinthite,"Iron-rich, humus-poor, firm reddish material that hardens irreversibly on exposure.",low,KST2022 ch.18 p.381,verified,
+w,USDA,suffix,Development of color or structure,With B only: color and/or structure development with little or no illuvial accumulation; not used for transitional horizons.,medium,KST2022 ch.18 p.381,verified,B
+x,USDA,suffix,Fragipan character,"Genetically developed firm, brittle layer, commonly with higher bulk density; partly root-restrictive.",low,KST2022 ch.18 p.381,verified,
+y,USDA,suffix,Accumulation of gypsum,Gypsum accumulation not dominating the horizon fabric.,low,KST2022 ch.18 p.381,verified,
+yy,USDA,suffix,Dominance of horizon by gypsum,Fabric dominated by gypsum (generally >=50% by volume).,low,KST2022 ch.18 p.382,verified,
+z,USDA,suffix,Accumulation of salts more soluble than gypsum,Accumulation of salts more soluble than gypsum.,low,KST2022 ch.18 p.382,verified,
+f-last,USDA,convention,Suffix order rule for f,"If f is used with other suffixes it is written last (e.g. Cdgf), except that b (buried) is always last.",high,KST2022 ch.18 p.382,verified,
+@,USDA,convention,@ (not a USDA symbol),Not defined in KST 2022 ch.18 nor in Field Book v3.0 (searched: no occurrence other than an e-mail address). Treat '@' in a USDA-labelled description as a foreign (FAO 2006 / WRB) symbol.,high,KST2022 ch.18 pp.377-384 (absence checked); FB2012 (absence checked),verified,
+Oi,USDA,designation,Oi,O horizon of slightly decomposed organic material (>=40% rubbed fiber).,high,"KST2022 ch.18 p.380, p.384",verified,
+Oe,USDA,designation,Oe,O horizon of intermediate decomposition (17 to <40% rubbed fiber).,high,"KST2022 ch.18 p.380, p.384",verified,
+Oa,USDA,designation,Oa,O horizon of highly decomposed organic material (<17% rubbed fiber).,high,"KST2022 ch.18 p.379, p.384",verified,
+Oef,USDA,designation,Oef,Hemic-like O horizon containing permanent ice (attested: Typic Hemistel Oi-Oe-Oef).,high,KST2022 ch.18 p.384,verified,
+Bjjg,USDA,designation,Bjjg,"Cryoturbated, strongly gleyed B horizon (attested: Glacic Histoturbel, Typic Aquiturbel).",high,KST2022 ch.18 p.384,verified,
+Cjjg,USDA,designation,Cjjg,"Cryoturbated, strongly gleyed C layer (attested: Typic Aquiturbel).",high,KST2022 ch.18 p.384,verified,
+Cjjgf,USDA,designation,Cjjgf,"Cryoturbated, gleyed C layer with permanent ice (attested: Typic Aquiturbel).",high,KST2022 ch.18 p.384,verified,
+Cgf,USDA,designation,Cgf,Gleyed C layer with permanent ice (attested: Glacic Histoturbel).,high,KST2022 ch.18 p.384,verified,
+Cf,USDA,designation,Cf,C layer containing permanent ice (composed by rules; f written last).,high,"KST2022 ch.18 p.380, p.382",verified,
+Cff,USDA,designation,Cff,C layer in dry permafrost (composed by rules).,high,KST2022 ch.18 p.380,verified,
+Bw,USDA,designation,Bw,B horizon with color/structure development only.,high,KST2022 ch.18 p.381,verified,
+Bg,USDA,designation,Bg,Strongly gleyed B horizon with other pedogenic change.,high,KST2022 ch.18 p.380,verified,
+Cg,USDA,designation,Cg,C layer whose only pedogenic change is strong gleying.,high,KST2022 ch.18 p.380,verified,
+organic soil materials,USDA,diagnostic,Organic soil materials,Soil material with >=12% organic carbon by weight (13th ed.; earlier editions used a 12-18% sliding scale for wet soils).,high,"KST2022 ch.2 p.7, p.9",verified,
+fibric soil materials,USDA,diagnostic,Fibric soil materials,"Organic soil materials with >=3/4 fibers after rubbing, or >=2/5 fibers plus a light sodium-pyrophosphate colour.",high,KST2022 ch.3 p.40,verified,
+hemic soil materials,USDA,diagnostic,Hemic soil materials,Organic soil materials intermediate in decomposition between fibric and sapric.,high,KST2022 ch.3 p.40,verified,
+sapric soil materials,USDA,diagnostic,Sapric soil materials,Most decomposed organic soil materials; rubbed fiber content <1/6 by volume (plus further criteria).,high,KST2022 ch.3 p.40,verified,
+histic epipedon,USDA,diagnostic,Histic epipedon,"Organic soil material at/near the surface saturated >=30 days cumulative and reduced in normal years (or drained), generally 20-60 cm (Sphagnum or very low bulk density) or 20-40 cm thick; or a mixed Ap with >=8% OC.",high,KST2022 ch.3 p.14,verified,
+cryoturbation,USDA,diagnostic,Cryoturbation,"Frost churning: mixing of the soil matrix giving irregular or broken horizons, involutions, organic matter on the permafrost table, oriented rock fragments, silt caps.",high,KST2022 ch.3 p.43,verified,
+gelic materials,USDA,diagnostic,Gelic materials,"Mineral or organic soil materials with evidence of cryoturbation and/or ice segregation in the active layer and/or upper permafrost (ice lenses, vein ice, segregated ice crystals, ice wedges).",high,KST2022 ch.3 p.44,verified,
+glacic layer,USDA,diagnostic,Glacic layer,"Massive ice or ground ice (lenses or wedges), >=30 cm thick, with >=75% visible ice.",high,KST2022 ch.3 p.44,verified,
+permafrost,USDA,diagnostic,Permafrost,Thermal condition: material remains below 0 °C for 2 or more years in succession; may be ice-impregnated or dry.,high,KST2022 ch.3 p.46-47,verified,
+anhydrous conditions,USDA,diagnostic,Anhydrous conditions,Moisture condition of very cold deserts and other permafrost areas (often dry permafrost): very low precipitation and moisture.,medium,KST2022 ch.3 p.33,verified,
+gelic STR,USDA,diagnostic,Gelic soil temperature regime,"Mean annual soil temperature at or below 0 °C (Gelic suborders and great groups) or 1 °C or lower (Gelisols), at 50 cm or at a densic/lithic/paralithic contact (wording as printed).",high,KST2022 ch.3 p.49,verified,
+cryic STR,USDA,diagnostic,Cryic soil temperature regime,"Mean annual soil temperature between 0 and 8 °C WITHOUT permafrost, with cool summers. NOT the WRB Cryic qualifier.",high,KST2022 ch.3 p.49,verified,
+Gelisols,USDA,order,Gelisols,"Soils with permafrost within 100 cm of the surface, or gelic materials within 100 cm and permafrost within 200 cm. First in the key to orders.",high,KST2022 ch.4 p.67; ch.9 p.189,verified,
+Histels,USDA,suborder,Histels,Gelisols dominated by organic soil materials (e.g. >=80% of the volume to 50 cm or to a glacic layer or contact).,high,KST2022 ch.9 p.189,verified,
+Turbels,USDA,suborder,Turbels,"Other Gelisols with one or more horizons showing cryoturbation (irregular/broken boundaries, involutions, organic matter on the permafrost, ice or sand wedges, oriented rock fragments).",high,KST2022 ch.9 p.189,verified,
+Orthels,USDA,suborder,Orthels,Other Gelisols (no cryoturbated horizons as defined for Turbels).,high,KST2022 ch.9 p.189,verified,
+Folistels,USDA,great_group,Folistels,[Histels] Histels saturated <30 cumulative days in normal years (not drained).,high,KST2022 ch.9 Key to Great Groups p.189,verified,
+Glacistels,USDA,great_group,Glacistels,[Histels] Other Histels saturated >=30 days with a glacic layer within 100 cm and <3/4 Sphagnum fibers.,high,KST2022 ch.9 Key to Great Groups p.189,verified,
+Fibristels,USDA,great_group,Fibristels,[Histels] Other Histels with fibric materials thickest to 50 cm (or contact).,high,KST2022 ch.9 Key to Great Groups p.189,verified,
+Hemistels,USDA,great_group,Hemistels,[Histels] Other Histels with hemic materials thickest to 50 cm (or contact).,high,KST2022 ch.9 Key to Great Groups p.189,verified,
+Sapristels,USDA,great_group,Sapristels,[Histels] Other Histels.,high,KST2022 ch.9 Key to Great Groups p.189,verified,
+Historthels,USDA,great_group,Historthels,[Orthels] Orthels with a histic epipedon.,high,KST2022 ch.9 Key to Great Groups p.191,verified,
+Aquorthels,USDA,great_group,Aquorthels,[Orthels] Other Orthels with redox depletions (chroma <=2) within 50 cm and aquic conditions.,high,KST2022 ch.9 Key to Great Groups p.191,verified,
+Anhyorthels,USDA,great_group,Anhyorthels,[Orthels] Other Orthels with anhydrous conditions.,high,KST2022 ch.9 Key to Great Groups p.191,verified,
+Mollorthels,USDA,great_group,Mollorthels,[Orthels] Other Orthels with a mollic epipedon.,high,KST2022 ch.9 Key to Great Groups p.191,verified,
+Umbrorthels,USDA,great_group,Umbrorthels,[Orthels] Other Orthels with an umbric epipedon.,high,KST2022 ch.9 Key to Great Groups p.191,verified,
+Argiorthels,USDA,great_group,Argiorthels,[Orthels] Other Orthels with an argillic horizon within 100 cm.,high,KST2022 ch.9 Key to Great Groups p.191,verified,
+Psammorthels,USDA,great_group,Psammorthels,[Orthels] Other Orthels with <35% rock fragments and loamy fine sand or coarser texture in the control section.,high,KST2022 ch.9 Key to Great Groups p.191,verified,
+Haplorthels,USDA,great_group,Haplorthels,[Orthels] Other Orthels.,high,KST2022 ch.9 Key to Great Groups p.191,verified,
+Histoturbels,USDA,great_group,Histoturbels,"[Turbels] Turbels with, in >=30% of the pedon, >40% organic soil materials to 50 cm meeting histic saturation.",high,KST2022 ch.9 Key to Great Groups p.195,verified,
+Aquiturbels,USDA,great_group,Aquiturbels,[Turbels] Other Turbels with redox depletions (chroma <=2) within 50 cm and aquic conditions.,high,KST2022 ch.9 Key to Great Groups p.195,verified,
+Anhyturbels,USDA,great_group,Anhyturbels,[Turbels] Other Turbels with anhydrous conditions.,high,KST2022 ch.9 Key to Great Groups p.195,verified,
+Molliturbels,USDA,great_group,Molliturbels,[Turbels] Other Turbels with a mollic epipedon.,high,KST2022 ch.9 Key to Great Groups p.195,verified,
+Umbriturbels,USDA,great_group,Umbriturbels,[Turbels] Other Turbels with an umbric epipedon.,high,KST2022 ch.9 Key to Great Groups p.195,verified,
+Psammoturbels,USDA,great_group,Psammoturbels,[Turbels] Other Turbels with <35% rock fragments and loamy fine sand or coarser texture in the control section.,high,KST2022 ch.9 Key to Great Groups p.195-196,verified,
+Haploturbels,USDA,great_group,Haploturbels,[Turbels] Other Turbels.,high,KST2022 ch.9 Key to Great Groups p.196,verified,
+Cryofibrists,USDA,great_group,Cryofibrists,"[Histosols] Fibrists with a cryic soil temperature regime (cold, NO permafrost).",medium,KST2022 ch.10 p.199,verified,
+Cryofolists,USDA,great_group,Cryofolists,"[Histosols] Folists with a cryic soil temperature regime (cold, NO permafrost).",medium,KST2022 ch.10 p.200,verified,
+Cryohemists,USDA,great_group,Cryohemists,"[Histosols] Hemists with a cryic soil temperature regime (cold, NO permafrost).",medium,KST2022 ch.10 p.201,verified,
+Cryosaprists,USDA,great_group,Cryosaprists,"[Histosols] Saprists with a cryic soil temperature regime (cold, NO permafrost).",medium,KST2022 ch.10 p.202,verified,
+H,WRB,master_horizon,H (peat / saturated organic) layer,"Organic (or organotechnic, with u) layer, not litter, saturated >30 consecutive days in most years or drained; peat or organic limnic layer.",high,WRB2022 Annex 3 Table 10.1 p.225,verified,
+O,WRB,master_horizon,O (non-saturated organic) horizon,"Organic (or organotechnic, with u) horizon, not litter, saturated <=30 consecutive days in most years and not drained.",high,WRB2022 Annex 3 Table 10.1 p.225,verified,
+A,WRB,master_horizon,A horizon,Mineral horizon at the mineral soil surface (or buried) with organic matter at least partly modified in situ and >=50% soil structure; cultivated layers are A.,medium,WRB2022 Annex 3 Table 10.1 p.225,verified,
+E,WRB,master_horizon,E horizon,"Mineral horizon that lost Fe, Al and/or Mn species, clay minerals or organic matter by downward (vertical or lateral) movement.",low,WRB2022 Annex 3 Table 10.1 p.225,verified,
+B,WRB,master_horizon,B horizon,"Mineral horizon formed (at least originally) below A or E, rock structure <50%, with structure formation, clay/oxide formation, illuvial accumulation, or removal of carbonates/gypsum.",medium,WRB2022 Annex 3 Table 10.1 p.225,verified,
+C,WRB,master_horizon,C layer,"Mineral layer, unconsolidated or consolidated but more fractured than R, without soil formation meeting A/E/B criteria.",high,WRB2022 Annex 3 Table 10.1 p.225,verified,
+R,WRB,layer,R layer,"Consolidated rock not slaking in water within 24 h, fractures <10% by volume, not a cemented soil horizon.",medium,WRB2022 Annex 3 Table 10.1 p.225,verified,
+I,WRB,layer,I (ice) layer,">=75% ice by volume (whole soil), permanent, below an H, O, A, E, B or C layer. Takes no suffixes.",high,WRB2022 Annex 3 Table 10.1 p.225,verified,
+W,WRB,layer,W (water) layer,Permanent water above the soil surface or between layers; may be seasonally frozen. Takes no suffixes.,high,WRB2022 Annex 3 Table 10.1 p.225,verified,
+a,WRB,suffix,Advanced decomposition,Organic material: after gentle rubbing <=1/6 of the volume is recognizable dead plant tissue.,high,WRB2022 Annex 3 Table 10.2 p.226,verified,"H, O"
+b,WRB,suffix,Buried horizon,Horizon formed first and then buried by mineral material.,medium,WRB2022 Annex 3 Table 10.2 p.226,verified,"H, O, A, E, B"
+c,WRB,suffix,Concretions and/or nodules,"Only after a suffix naming the accumulated substance (k, q, v, y).",low,WRB2022 Annex 3 Table 10.2 p.226,verified,
+d,WRB,suffix,Drained,Drained organic layer.,medium,WRB2022 Annex 3 Table 10.2 p.226,verified,H
+e,WRB,suffix,"Intermediate decomposition (H, O)",Organic material: after gentle rubbing >1/6 and <=2/3 recognizable dead plant tissue.,high,WRB2022 Annex 3 Table 10.2 p.226,verified,"H, O"
+e,WRB,suffix,Saprolite (C),Saprolite.,low,WRB2022 Annex 3 Table 10.2 p.226,verified,C
+f,WRB,suffix,Permafrost,Permafrost (covers ice-bearing and dry permafrost; cf. Field Guide Table 8.82).,high,WRB2022 Annex 3 Table 10.2 p.226,verified,"H, O, A, E, B, C"
+g,WRB,suffix,Stagnic pattern,"Fe/Mn oxides concentrated inside aggregates and lost from aggregate surfaces (A, B, C), or lateral loss of Fe/Mn with pale colours >=50% (E); transport in reduced form. NOT USDA strong gleying.",medium,WRB2022 Annex 3 Table 10.2 p.226,verified,"A, B, C; E"
+h,WRB,suffix,Organic matter,"Significant organic matter: in A modified in situ, in B mainly illuvial, in C part of the parent material.",medium,WRB2022 Annex 3 Table 10.2 p.226,verified,"A, B, C"
+i,WRB,suffix,"Initial decomposition (H, O)",Organic material: after gentle rubbing >2/3 recognizable dead plant tissue.,high,WRB2022 Annex 3 Table 10.2 p.226,verified,"H, O"
+i,WRB,suffix,Slickensides (B),Slickensides and/or wedge-shaped aggregates.,low,WRB2022 Annex 3 Table 10.2 p.226,verified,B
+j,WRB,suffix,Jarosite/schwertmannite,Accumulation of jarosite and/or schwertmannite.,low,WRB2022 Annex 3 Table 10.2 p.226,verified,"H, O, A, E, B, C"
+k,WRB,suffix,Secondary carbonates,Secondary carbonates visible when moist and/or CaCO3 equivalent >=5% (absolute) above an underlying layer without lithic discontinuity.,low,WRB2022 Annex 3 Table 10.2 p.227,verified,"H, O, A, E, B, C"
+l,WRB,suffix,Capillary (gleyic) pattern,"Fe/Mn accumulated at aggregate surfaces by upward capillary water, reduced inside aggregates.",high,WRB2022 Annex 3 Table 10.2 p.227,verified,"H, A, B, C"
+m,WRB,suffix,Pedogenic cementation,>=50% of volume at least moderately cemented; only after the suffix naming the cementing agent.,low,WRB2022 Annex 3 Table 10.2 p.227,verified,
+n,WRB,suffix,Sodium,Exchangeable sodium percentage >=6%.,low,WRB2022 Annex 3 Table 10.2 p.227,verified,"E, B, C"
+o,WRB,suffix,Residual oxides,Residual accumulation of large amounts of pedogenic oxides in strongly weathered horizons.,low,WRB2022 Annex 3 Table 10.2 p.227,verified,B
+p,WRB,suffix,Cultivation,Modified by cultivation (e.g. ploughing); cultivated mineral layers are A.,low,WRB2022 Annex 3 Table 10.2 p.227,verified,"H, O, A"
+q,WRB,suffix,Secondary silica,Accumulation of secondary silica.,low,WRB2022 Annex 3 Table 10.2 p.227,verified,"A, E, B, C"
+r,WRB,suffix,Strong reduction,Strong reduction. NOT USDA r (weathered bedrock).,high,WRB2022 Annex 3 Table 10.2 p.227,verified,"A, E, B, C"
+s,WRB,suffix,Sesquioxides,"Fe oxides, Mn oxides and/or Al accumulated by vertical illuviation from above.",medium,WRB2022 Annex 3 Table 10.2 p.227,verified,"B, C"
+t,WRB,suffix,Clay illuviation,Accumulation of clay minerals by illuviation.,low,WRB2022 Annex 3 Table 10.2 p.227,verified,"B, C"
+u,WRB,suffix,Artefacts,Containing or consisting of artefacts.,low,WRB2022 Annex 3 Table 10.2 p.227,verified,"H, O, A, E, B, C, R"
+v,WRB,suffix,Plinthite,Plinthite.,low,WRB2022 Annex 3 Table 10.2 p.227,verified,"B, C"
+w,WRB,suffix,Weathering,Formation of soil aggregate structure and/or oxides and/or clay minerals.,medium,WRB2022 Annex 3 Table 10.2 p.227,verified,B
+x,WRB,suffix,Fragic,"Firm, brittle aggregates that roots cannot enter.",low,WRB2022 Annex 3 Table 10.2 p.228,verified,"E, B, C"
+y,WRB,suffix,Secondary gypsum,Accumulation of secondary gypsum.,low,WRB2022 Annex 3 Table 10.2 p.228,verified,"A, E, B, C"
+z,WRB,suffix,Readily soluble salts,Presence of readily soluble salts.,low,WRB2022 Annex 3 Table 10.2 p.228,verified,"H, O, A, E, B, C"
+@,WRB,suffix,Cryogenic alteration,"Cryogenic alteration (cf. Field Guide Table 8.81: ice wedge, ice lens, disrupted boundary, organic/mineral involutions, coarse/fine separation). Written last together with f and b (@b, fb).",high,WRB2022 Annex 3 Table 10.2 p.228,verified,"H, O, A, E, B, C"
+α,WRB,suffix,Primary carbonates,Presence of primary carbonates.,low,WRB2022 Annex 3 Table 10.2 p.228,verified,"H, A, E, B, C, R"
+β,WRB,suffix,Low bulk density,Bulk density <=0.9 kg dm-3.,low,WRB2022 Annex 3 Table 10.2 p.228,verified,B
+γ,WRB,suffix,Volcanic glass,>=5% (grain count) volcanic glass in the >0.02-2 mm fraction.,low,WRB2022 Annex 3 Table 10.2 p.228,verified,"H, O, A, E, B, C"
+δ,WRB,suffix,Dense,"High bulk density (not cementation, not fragic, not retic) so that roots enter only along cracks.",low,WRB2022 Annex 3 Table 10.2 p.228,verified,"A, E, B, C"
+λ,WRB,suffix,Limnic,Deposited in a body of water (limnic).,medium,WRB2022 Annex 3 Table 10.2 p.228,verified,"H, A, C"
+ρ,WRB,suffix,Relict,"Relict feature; only after the suffix it qualifies (g, k, l, p, r, @); e.g. @ρ = relict cryogenic alteration.",high,WRB2022 Annex 3 Table 10.2 p.228,verified,
+σ,WRB,suffix,Permanent saturation,Permanent water saturation without redoximorphic features.,medium,WRB2022 Annex 3 Table 10.2 p.228,verified,"A, E, B, C"
+τ,WRB,suffix,Human-transported natural material,Human-transported natural material.,low,WRB2022 Annex 3 Table 10.2 p.228,verified,"H, O, A, B, C"
+φ,WRB,suffix,Lateral flow pattern,Fe/Mn accumulated by lateral subsurface flow with subsequent oxidation.,low,WRB2022 Annex 3 Table 10.2 p.228,verified,"A, B, C"
+suffix-order,WRB,convention,Suffix order rules,"c/m/ρ follow the suffix they qualify; i, e, a first in H and O; @, f and b written last; otherwise by dominance (Btng, Btgb).",high,WRB2022 Annex 3 p.228-229,verified,
+AhBw,WRB,transitional,"Superimposed transitional layer (pattern, e.g. AhBw, BwC)","Master symbols of superimposed layers concatenated, dominant first, each followed by its own suffixes; a suffix applying to both follows the first master (AhkBw).",low,WRB2022 Annex 3 10.3 p.229,verified,
+Bt/E,WRB,transitional,Layer with distinct parts (pattern X/Y),"Masters joined by slash, dominant first, for distinct, separate parts in the same depth range. H, O, I and R combine only by slash; W never combines.",medium,WRB2022 Annex 3 10.3 p.229,verified,
+2,WRB,convention,Stratum prefix,Figures before the designation mark strata (lithic discontinuities) from the second stratum on; I and W are not strata.,low,WRB2022 Annex 3 10.4 p.229,verified,
+1,WRB,convention,Numbering of repeated designations,Repeated identical designations get trailing figures that continue across strata (Bw1-Bw2-2Bw3).,low,WRB2022 Annex 3 10.4 p.229,verified,
+Bw@,WRB,designation,Bw@,Weathered B with cryogenic alteration (Cryosol example Oi-Ah-Bw@-Bwf-Cf).,high,WRB2022 Annex 3 10.5 p.230,verified,
+Bwf,WRB,designation,Bwf,Weathered B in permafrost.,high,WRB2022 Annex 3 10.5 p.230,verified,
+Cf,WRB,designation,Cf,C layer in permafrost.,high,WRB2022 Annex 3 10.5 p.230,verified,
+Hef,WRB,designation,Hef,Peat of intermediate decomposition in permafrost (Histosol example Hi-Hef-Haf-Cf).,high,WRB2022 Annex 3 10.5 p.230,verified,
+Haf,WRB,designation,Haf,Peat of advanced decomposition in permafrost.,high,WRB2022 Annex 3 10.5 p.230,verified,
+Ah,WRB,designation,Ah,A horizon with organic matter (standard WRB topsoil).,high,WRB2022 Annex 3 10.5 p.230,verified,
+Oi,WRB,designation,Oi,Non-saturated organic horizon of initial decomposition (Cryosol example Oi-Oe-Ah-Cf).,high,WRB2022 Annex 3 10.5 p.230,verified,
+cryic horizon,WRB,diagnostic,Cryic horizon,"Perennially frozen soil horizon (mineral or organic), >=5 cm thick, for >=2 consecutive years either with massive ice, ice cementation or visible ice crystals, or <0 °C with too little water for visible ice. A soil horizon, so not in continuous rock.",high,WRB2022 3.1.8 p.42,verified,
+histic horizon,WRB,diagnostic,Histic horizon,"Organic material saturated >=30 consecutive days in most years (or drained), >=10 cm thick.",high,WRB2022 3.1.15 p.48,verified,
+folic horizon,WRB,diagnostic,Folic horizon,"Organic material saturated <30 consecutive days in most years and not drained, >=10 cm thick.",high,WRB2022 3.1.12 p.46,verified,
+organic material,WRB,diagnostic,Organic material,>=20% soil organic carbon (plus criteria on dead plant residues); litter layers excluded.,high,WRB2022 3.3.13 p.91,verified,
+cryogenic alteration,WRB,diagnostic,Evidence of cryogenic alteration,"Cryoturbation, frost heave, cryogenic sorting, thermal cracking, ice segregation, patterned ground etc. (Cryosols key criterion 2).",high,WRB2022 ch.4 Key p.98,verified,
+IW,WRB,field_code,Cryogenic alteration: Ice wedge,Field Guide code for a cryogenic-alteration feature; up to three per layer with % of exposed area.,high,WRB2022 Annex 1 8.4.34 Table 8.81 p.208,verified,
+IL,WRB,field_code,Cryogenic alteration: Ice lens,Field Guide code for a cryogenic-alteration feature; up to three per layer with % of exposed area.,high,WRB2022 Annex 1 8.4.34 Table 8.81 p.208,verified,
+DB,WRB,field_code,Cryogenic alteration: Disrupted lower layer boundary,Field Guide code for a cryogenic-alteration feature; up to three per layer with % of exposed area.,high,WRB2022 Annex 1 8.4.34 Table 8.81 p.208,verified,
+OI,WRB,field_code,Cryogenic alteration: Organic involutions in a mineral layer,Field Guide code for a cryogenic-alteration feature; up to three per layer with % of exposed area.,high,WRB2022 Annex 1 8.4.34 Table 8.81 p.208,verified,
+MI,WRB,field_code,Cryogenic alteration: Mineral involutions in an organic layer,Field Guide code for a cryogenic-alteration feature; up to three per layer with % of exposed area.,high,WRB2022 Annex 1 8.4.34 Table 8.81 p.208,verified,
+CF,WRB,field_code,Cryogenic alteration: Separation of coarse material and fine material,Field Guide code for a cryogenic-alteration feature; up to three per layer with % of exposed area.,high,WRB2022 Annex 1 8.4.34 Table 8.81 p.208,verified,
+OT,WRB,field_code,Cryogenic alteration: Other,Field Guide code for a cryogenic-alteration feature; up to three per layer with % of exposed area.,high,WRB2022 Annex 1 8.4.34 Table 8.81 p.208,verified,
+NO,WRB,field_code,Cryogenic alteration: None,Field Guide code for a cryogenic-alteration feature; up to three per layer with % of exposed area.,high,WRB2022 Annex 1 8.4.34 Table 8.81 p.208,verified,
+PF:I,WRB,field_code,"Layer with permafrost: Massive ice, cementation by ice or readily visible ice crystals",Field Guide code (Table 8.82) recorded per layer; permafrost = condition held continuously >=2 consecutive years. The table code is a bare letter; 'PF:' prefix added here to avoid a clash with master symbol I.,high,WRB2022 Annex 1 8.4.34 Table 8.82 p.208,verified,
+PF:T,WRB,field_code,Layer with permafrost: Soil temperature <0 °C and insufficient water for readily visible ice crystals,Field Guide code (Table 8.82) recorded per layer; permafrost = condition held continuously >=2 consecutive years. The table code is a bare letter; 'PF:' prefix added here to avoid a clash with master symbol I.,high,WRB2022 Annex 1 8.4.34 Table 8.82 p.208,verified,
+PF:N,WRB,field_code,Layer with permafrost: No permafrost,Field Guide code (Table 8.82) recorded per layer; permafrost = condition held continuously >=2 consecutive years. The table code is a bare letter; 'PF:' prefix added here to avoid a clash with master symbol I.,high,WRB2022 Annex 1 8.4.34 Table 8.82 p.208,verified,
+Cryosols,WRB,reference_group,Cryosols,"Soils (not keyed out as Histosols, Anthrosols or Technosols) with a cryic horizon starting <=100 cm, or <=200 cm with evidence of cryogenic alteration within 100 cm.",high,WRB2022 ch.4 Key p.98,verified,
+Histosols,WRB,reference_group,Histosols,"Soils with thick organic material (e.g. combined >=40 cm or >=60 cm within 100 cm, or >=10 cm directly over ice, continuous rock or technic hard material). First in the WRB key, i.e. before Cryosols.",high,WRB2022 ch.4 Key p.95,verified,
+Cryic,WRB,qualifier,Cryic (cy),"Cryic horizon starting <=100 cm, or <=200 cm with cryogenic alteration in some layer <=100 cm. Principal in Histosols. NOT the USDA cryic soil temperature regime.",high,WRB2022 ch.5 p.131,verified,
+Gelic,WRB,qualifier,Gelic (ge),"Layer <0 °C for >=2 consecutive years starting <=200 cm, without qualifying for Cryic.",high,WRB2022 ch.5 p.135,verified,
+Glacic,WRB,qualifier,Glacic (gc),"Layer >=30 cm thick, starting <=100 cm, with >=75% ice by volume (whole soil). Principal in Cryosols; not listed for Histosols.",high,WRB2022 ch.5 p.135,verified,
+Turbic,WRB,qualifier,Turbic (tu),Features of cryogenic alteration within 100 cm and above a cryic horizon OR above a seasonally frozen layer.,high,WRB2022 ch.5 p.150,verified,
+Relictiturbic,WRB,qualifier,Relictiturbic (rb),Cryogenic-alteration features within 100 cm caused by past frost action.,high,WRB2022 ch.5 p.150,verified,
+Gelistagnic,WRB,qualifier,Gelistagnic (gt),Temporary water saturation caused by a frozen layer.,high,WRB2022 ch.5 p.135,verified,
+Reductaquic,WRB,qualifier,Reductaquic (ra),"Above a cryic horizon a layer >=25 cm thick starting <=75 cm, saturated during thaw with reducing conditions at some time (Cryosols only).",high,WRB2022 ch.5 p.144-145,verified,
+Oxyaquic,WRB,qualifier,Oxyaquic (oa),"Layer >=25 cm thick starting <=75 cm saturated >=20 consecutive days, without gleyic or stagnic properties within 100 cm.",medium,WRB2022 ch.5 p.143,verified,
+Histic,WRB,qualifier,Histic (hi),Histic horizon at the surface (or below a thin mulmic or folic-type layer).,medium,WRB2022 ch.5 p.136,verified,
+Folic,WRB,qualifier,Folic (fo),Folic horizon starting at the soil surface.,medium,WRB2022 ch.5 p.134,verified,
+Fibric,WRB,qualifier,Fibric (fi),Organic material with >2/3 recognizable dead plant tissue after rubbing in >=30 cm within 100 cm (Histosols: weighted average).,medium,WRB2022 ch.5 p.134,verified,
+Hemic,WRB,qualifier,Hemic (hm),As Fibric but >1/6 and <=2/3 recognizable dead plant tissue.,medium,WRB2022 ch.5 p.136,verified,
+Sapric,WRB,qualifier,Sapric (sa),As Fibric but <=1/6 recognizable dead plant tissue.,medium,WRB2022 ch.5 p.146,verified,
+Dorsic,WRB,qualifier,Dorsic (ds),In Cryosols: cryic horizon starting >100 cm.,high,WRB2022 ch.5 p.131,verified,
+Leptic,WRB,qualifier,Leptic (le),Continuous rock starting <=100 cm.,medium,WRB2022 ch.5 p.139,verified,
+Protic,WRB,qualifier,Protic (pr),No soil horizon development except a possible cryic horizon.,high,WRB2022 ch.5 p.144,verified,
+Haplic,WRB,qualifier,Haplic (ha),No other principal qualifier of the RSG applies.,medium,WRB2022 ch.5 p.136,verified,
+Mollic,WRB,qualifier,Mollic (mo),Having a mollic horizon.,medium,WRB2022 ch.5 p.141,verified,
+Umbric,WRB,qualifier,Umbric (um),Having an umbric horizon.,medium,WRB2022 ch.5 p.150,verified,
+Luvic,WRB,qualifier,Luvic (lv),Argic horizon <=100 cm with high-activity clay and Al not dominating the exchange complex.,medium,WRB2022 ch.5 p.140,verified,
+Alic,WRB,qualifier,Alic (al),Argic horizon <=100 cm with high-activity clay and exchangeable Al dominant.,medium,WRB2022 ch.5 p.128,verified,
+Arenic,WRB,qualifier,Arenic (ar),Mineral material of sand or loamy sand texture in specified thickness within 100 cm (supplementary).,medium,WRB2022 ch.5 p.128,verified,
+Coarsic,WRB,qualifier,Coarsic (cs),<20% fine earth plus dead plant residues averaged over 75 cm (or to a limiting layer).,medium,WRB2022 ch.5 p.130,verified,
+Yermic,WRB,qualifier,Yermic (ye),"Having yermic properties (desert pavement and/or vesicular, platy surface layer).",medium,WRB2022 ch.5 p.151,verified,
+H,FAO2006,master_horizon,H horizon or layer,Organic layer (undecomposed or partly decomposed) saturated for prolonged periods or drained.,high,FAO2006 ch.5 p.67,verified,
+O,FAO2006,master_horizon,O horizon or layer,Organic litter layer not saturated for prolonged periods.,high,FAO2006 ch.5 p.68,verified,
+A,FAO2006,master_horizon,A horizon,"Mineral surface horizon with humified organic matter, cultivation effects or surface-process morphology.",medium,FAO2006 ch.5 p.68,verified,
+E,FAO2006,master_horizon,E horizon,"Mineral horizon with loss of silicate clay, Fe, Al.",low,FAO2006 ch.5 p.68-69,verified,
+B,FAO2006,master_horizon,B horizon,"Subsurface horizon with pedogenic alteration below A, E, H or O.",medium,FAO2006 ch.5 p.69,verified,
+C,FAO2006,master_horizon,C horizon or layer,"Layer little affected by pedogenesis, excluding hard bedrock.",high,FAO2006 ch.5 p.69-70,verified,
+R,FAO2006,layer,R layer,Hard bedrock (does not slake in 24 h).,medium,FAO2006 ch.5 p.70,verified,
+I,FAO2006,layer,I (ice) layer,Ice lenses and wedges with >=75% ice by volume that distinctly separate organic or mineral layers; not used in transitional designations.,high,FAO2006 ch.5 p.70,verified,
+L,FAO2006,layer,L (limnic) layer,"Subaqueous limnic sediments (coprogenous earth, diatomaceous earth, marl).",medium,FAO2006 ch.5 p.70,verified,
+W,FAO2006,layer,W (water) layer,"Water layers in soils or water submerging soils, permanent or tidal; (W) for tidal water.",medium,FAO2006 ch.5 p.70-71,verified,
+AB,FAO2006,transitional,Transitional horizons (XY and X/Y),"As USDA: AB, BE, BC (properties superimposed) and E/B, B/C, C/R (separate parts); CR allowed for diggable weathered bedrock; I, L and W never in transitional designations.",low,FAO2006 ch.5 p.71,verified,
+a,FAO2006,suffix,Highly decomposed organic material,Highly decomposed organic material (<1/6 visible plant remains),high,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,H and O horizons
+b,FAO2006,suffix,Buried genetic horizon,"Buried genetic horizon (mineral soils; not in organic or cryoturbated soils, not with C)",medium,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,"mineral horizons, not cryoturbated"
+c,FAO2006,suffix,Concretions or nodules,Concretions or nodules,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,mineral horizons
+c,FAO2006,suffix,Coprogenous earth,Coprogenous earth,medium,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,L horizon
+d,FAO2006,suffix,Dense layer,Dense layer (physically root restrictive),low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,"mineral horizons, not with m"
+d,FAO2006,suffix,Diatomaceous earth,Diatomaceous earth,medium,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,L horizon
+e,FAO2006,suffix,Moderately decomposed organic material,Moderately decomposed organic material (1/6 to 2/3 visible plant remains),high,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,H and O horizons
+f,FAO2006,suffix,Frozen soil,Frozen soil: permanent ice or perennially <0 °C; not for seasonal frost or R; dry frozen layers may be written (f),high,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,not in I and R horizons
+g,FAO2006,suffix,Stagnic conditions,Stagnic conditions (seasonal surface waterlogging mottling),medium,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+h,FAO2006,suffix,Accumulation of organic matter,Accumulation of organic matter (surface or illuvial),medium,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,mineral horizons
+i,FAO2006,suffix,Slickensides,Slickensides,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,mineral horizons
+i,FAO2006,suffix,Slightly decomposed organic material,Slightly decomposed organic material (>2/3 visible plant remains),high,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,H and O horizons
+j,FAO2006,suffix,Jarosite accumulation,Jarosite accumulation,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+k,FAO2006,suffix,Accumulation of pedogenetic carbonates,Accumulation of pedogenetic carbonates,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+l,FAO2006,suffix,Capillary fringe mottling,Capillary fringe mottling (gleying) from ascending groundwater,high,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+m,FAO2006,suffix,Strong cementation or induration,"Strong cementation or induration (pedogenetic, massive)",low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,mineral horizons
+m,FAO2006,suffix,Marl,Marl,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,L horizon
+n,FAO2006,suffix,Pedogenetic accumulation of exchangeable sodium,Pedogenetic accumulation of exchangeable sodium,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+o,FAO2006,suffix,Residual accumulation of sesquioxides,Residual accumulation of sesquioxides,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+p,FAO2006,suffix,Ploughing or other human disturbance,Ploughing or other human disturbance,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,"no restriction (E, B or C as Ap)"
+q,FAO2006,suffix,Accumulation of pedogenetic silica,Accumulation of pedogenetic silica,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+r,FAO2006,suffix,Strong reduction,Strong reduction,high,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+s,FAO2006,suffix,Illuvial accumulation of sesquioxides,Illuvial accumulation of sesquioxides,medium,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,B horizons
+t,FAO2006,suffix,Illuvial accumulation of silicate clay,Illuvial accumulation of silicate clay,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,B and C horizons
+u,FAO2006,suffix,Urban and other human-made materials,Urban and other human-made materials,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,"H, O, A, E, B and C horizons"
+v,FAO2006,suffix,Occurrence of plinthite,Occurrence of plinthite,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+w,FAO2006,suffix,Development of colour or structure,Development of colour or structure,medium,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,B horizons
+x,FAO2006,suffix,Fragipan characteristics,Fragipan characteristics,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+y,FAO2006,suffix,Pedogenetic accumulation of gypsum,Pedogenetic accumulation of gypsum,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+z,FAO2006,suffix,Pedogenetic accumulation of salts more soluble than gypsum,Pedogenetic accumulation of salts more soluble than gypsum,low,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+@,FAO2006,suffix,Evidence of cryoturbation,"Evidence of cryoturbation: irregular/broken boundaries, sorted rock fragments, organic matter at the active-layer/permafrost boundary; always written last (Hi@)",high,FAO2006 ch.5 Table 85 p.72; text p.72-75,verified,no restriction
+(f),FAO2006,convention,Dry frozen soil (optional notation),Optional label for layers perennially below 0 °C without ice ('dry frozen soil').,high,FAO2006 ch.5 p.73,verified,
+Hi@,FAO2006,designation,Hi@,"Cryoturbated, slightly decomposed peat layer (example given in the text).",high,FAO2006 ch.5 p.75,verified,

@@ -1,0 +1,66 @@
+parameter,unit,qualifier,n_datasets,example_datasets
+"Water content, wet mass",%,(no qualifier),40,399023 399024 399025 399026 399027 399028
+Ice content,%,COMMENT: absolute,33,611530 611531 611532 611534 611535 611537
+Ice content,%,COMMENT: gravimetric,33,611530 611531 611532 611534 611535 611537
+Ice content,%,METHOD/DEVICE: Visual description | COMMENT: absolut,20,611410 611411 611412 611413 611414 611415
+Ice content,%,METHOD/DEVICE: Visual description | COMMENT: gravimetric,20,611410 611411 611412 611413 611414 611415
+"Water content, wet mass",%,COMMENT: wt%,18,880929 880930 880931 880932 880934 880935
+Ice content,%,(no qualifier),8,868978 868982 868983 868984 877343 907399
+Ice content,%,METHOD/DEVICE: Gravimetric analysis | COMMENT: The gravimetric ice content was determined in the field laboratory as the ratio ,4,877880 877882 877959 877985
+"Ice content, gravimetric",%,(no qualifier),4,895163 945355 967485 988280
+"Water content, wet mass",%,METHOD/DEVICE: Calculated from mass/volume,4,106783 106785 776413 855418
+Ice content,%,COMMENT: absolute wt. %,3,884357 884358 884359
+Ice content,%,COMMENT: vol%,3,858642 858646 858714
+Ice content,%,COMMENT: absolute wt%,2,858642 858646
+Ice content,%,"COMMENT: absolute, wt%",2,858698 858714
+Ice content,%,COMMENT: gravimetric wt%,2,858642 858646
+"Ice content, gravimetric",%,COMMENT: wt. %,2,884063 884069
+"Ice content, volumetric",%,(no qualifier),2,895163 967485
+"Ice content, volumetric",%,METHOD/DEVICE: Weight loss during freeze-drying,2,898750 898751
+Ground-ice,%,COMMENT: Mean visible ground ice content in the permafrost depth interval,1,927861
+Ice content,%,COMMENT: # = ground ice,1,838951
+Ice content,%,COMMENT: Absolute ice content derived from weight difference of frozen and dry samples [w,1,892306
+Ice content,%,COMMENT: Absolute ice content wt%,1,922724
+Ice content,%,COMMENT: Massive and wedge ice,1,987813
+Ice content,%,COMMENT: Massive ground ice volumetric in layer (MI),1,884689
+Ice content,%,COMMENT: Massive ice plus wedge ice in layer (MI+WI),1,884689
+Ice content,%,COMMENT: Water/Ice content,1,876392
+Ice content,%,COMMENT: Wedge ice volumetric in layer (WI),1,884689
+Ice content,%,COMMENT: dry based,1,859262
+Ice content,%,"COMMENT: gravimetric, wt%",1,858714
+Ice content,%,COMMENT: maximum,1,875144
+Ice content,%,COMMENT: mean,1,875144
+Ice content,%,COMMENT: minimum,1,875144
+Ice content,%,COMMENT: vol %,1,868912
+Ice content,%,COMMENT: wet based,1,859262
+Ice content,arbitrary units,"COMMENT: Ice wedge, of total ground ice, vol.% as decimal number",1,868913
+Ice content,arbitrary units,"COMMENT: Ice wedge, of total sediment, vol.% as decimal number, Couture (2010) and refere",1,868913
+Ice content,arbitrary units,"COMMENT: Massive ice beds, of total ground ice, vol.% as decimal number",1,868913
+Ice content,arbitrary units,"COMMENT: Massive ice beds, of total sediment, vol.% as decimal number, Couture (2010) and",1,868913
+Ice content,arbitrary units,"COMMENT: Non-massive intrasedimental ice, of total ground ice, vol.% as decimal number",1,868913
+Ice content,arbitrary units,"COMMENT: Non-massive intrasedimental ice, of total sediment, vol.% as decimal number, Cou",1,868913
+Ice content,arbitrary units,"COMMENT: of total sediment, vol.% as decimal number, Couture (2010) and references therei",1,868913
+Ice content,arbitrary units,"COMMENT: total ice, of total ground ice, vol.% as decimal number",1,868913
+Ice content,arbitrary units,"COMMENT: total ice, of total sediment, vol.% as decimal number",1,868913
+"Ice content, gravimetric",%,COMMENT: The ice content (water loss) in a sample divided by the dry weight of a sample. ,1,895541
+"Ice content, gravimetric",%,COMMENT: Weighing before and after freeze drying,1,959782
+"Ice content, gravimetric",%,COMMENT: the ice content (water loss) in a sample divided by the dry weight of a sample. ,1,967494
+"Ice content, gravimetric",%,COMMENT: wt%,1,922724
+"Ice content, gravimetric",%,METHOD/DEVICE: Weighing samples before and after drying at 50°C | COMMENT: absolute,1,963953
+"Ice content, volumetric",%,COMMENT: Intrasedimentary ice (excluding wedge ice volume),1,883574
+"Ice content, volumetric",%,COMMENT: The volume of ice in a sample (water loss divided by the density of ice 0.9127) ,1,895541
+"Ice content, volumetric",%,COMMENT: the volume of ice in a sample (water loss divided by the density of ice 0.9127) ,1,967494
+"Water content, dry mass",%,(no qualifier),1,847262
+"Water content, wet mass",%,COMMENT: (wet mass) - (dry mass))/(wet mass),1,895163
+"Water content, wet mass",%,COMMENT: The difference between the wet weight and the dry weight divided by the wet weig,1,895541
+"Water content, wet mass",%,COMMENT: absolute water / ice content,1,968906
+"Water content, wet mass",%,COMMENT: absolute water / ice content wt%,1,933256
+"Water content, wet mass",%,COMMENT: absolute water/ice content [wt%],1,971244
+"Water content, wet mass",%,"COMMENT: of soils, #2.5 = 1-5 %",1,786522
+"Water content, wet mass",%,"METHOD/DEVICE: Calculated | COMMENT: 15 dry wt%, pore-water",1,779032
+"Water content, wet mass",%,"METHOD/DEVICE: Calculated | COMMENT: 20 dry wt%, pore-water",1,779032
+"Water content, wet mass",%,"METHOD/DEVICE: Measured | COMMENT: adjacent level, # = 20-24%",1,779032
+"Water content, wet mass",%,METHOD/DEVICE: Measured | COMMENT: hydroxyl,1,779032
+"Water content, wet mass",%,METHOD/DEVICE: Measured | COMMENT: total water,1,779032
+"Water content, wet mass",g,(no qualifier),1,926471
+"Water content, wet mass",g,COMMENT: (wet mass) - (dry mass),1,895163

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROBE scope decisions</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2430; --muted:#5b6575; --line:#d9dee6; --accent:#1d4ed8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line); padding:8px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .bar { flex:1; min-width:140px; height:8px; background:#e7ebf0; border-radius:6px; overflow:hidden; } .bar > i { display:block; height:100%; background:var(--accent); width:0; }
+  .count { color:var(--muted); font-size:14px; white-space:nowrap; }
+  main { max-width:1240px; margin:16px auto; padding:0 16px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+  h1 { font-size:22px; margin:0 0 6px; } h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:14px 0 4px; }
+  .cite { font-size:16px; font-weight:600; } .muted { color:var(--muted); }
+  .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+  .abs { background:#f8f9fb; border-left:3px solid var(--line); padding:8px 12px; border-radius:4px; max-height:300px; overflow:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td, th { border-bottom:1px solid #eef0f4; padding:3px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:500; } td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .chips span { display:inline-block; background:#eef0f4; border-radius:14px; padding:1px 9px; margin:2px 4px 2px 0; font-size:13px; }
+  .ask { background:#eef3ff; border:1px solid #c9d7ff; border-radius:10px; padding:10px 14px; margin:16px 0 8px; font-size:16px; }
+  .btns { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; } @media (max-width:700px) { .btns { grid-template-columns:1fr; } }
+  button { font:inherit; border-radius:10px; border:1px solid var(--line); background:#fff; padding:10px 12px; cursor:pointer; text-align:left; }
+  button:hover { border-color:#9aa6b8; } button.sel { outline:3px solid var(--accent); }
+  button .k { display:inline-block; min-width:20px; height:20px; border-radius:5px; background:#eef0f4; color:var(--muted); text-align:center; font-size:12px; line-height:20px; margin-right:6px; }
+  button.keep { border-color:#9fd3b1; } button.drop { border-color:#efb5b0; } button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; text-align:center; }
+  textarea { width:100%; font:inherit; border:1px solid var(--line); border-radius:8px; padding:8px; min-height:44px; margin-top:8px; }
+  .nav { display:flex; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  a { color:var(--accent); } ul { margin:4px 0; padding-left:20px; }
+</style>
+</head>
+<body>
+<header><b>PROBE scope decisions</b><div class="bar"><i id="barfill"></i></div><span class="count" id="count"></span>
+  <button id="list">All sources</button><button id="dl">Download my answers</button></header>
+<main id="app"></main>
+<script>
+const D = __DATA__;
+const KEY = "probe_scope_r4b";
+let S = { screen:"welcome", i:0, answers:{} };
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) S = Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const OPTS = [["keep","keep","Keep all: permafrost or active-layer ground (including ground ice and taliks)"],
+              ["lake","drop","Drop all: lake or pond (bottom sediment or water)"],
+              ["marine","drop","Drop all: marine (sea floor, lagoon, shelf)"],
+              ["other","drop","Drop all: other (streams, plants, lab material, soil outside permafrost, ...)"],
+              ["split","","Split: keep some sites or samples, drop others (say which in the note)"],
+              ["cant_tell","","Can't tell from what is shown here"]];
+const app = document.getElementById("app");
+document.getElementById("dl").onclick = download;
+document.getElementById("list").onclick = () => { S.screen = "list"; save(); render(); };
+const fmt = v => v == null ? "" : (Math.abs(v) >= 100 ? Math.round(v) : +(+v).toFixed(2));
+const osm = s => s.lat == null ? "" : '<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lon + '#map=9/' + s.lat + '/' + s.lon + '">map</a>';
+function progress() {
+  const n = D.items.length, d = D.items.filter(x => S.answers[x.id]).length;
+  document.getElementById("barfill").style.width = (100 * d / n) + "%";
+  document.getElementById("count").textContent = d + " of " + n + " decided";
+}
+function card(x) {
+  const g = S.answers[x.id] || {};
+  let h = '<div class="card"><p class="muted" style="margin:0">Source ' + (D.items.indexOf(x) + 1) + ' of ' + D.items.length + ' · ' + esc(x.source_id) + '</p>'
+    + '<p class="cite">' + esc(x.cite) + '</p>'
+    + (x.link ? '<p><a href="' + esc(x.link) + '" target="_blank" rel="noopener">Open the source ↗</a></p>' : '<p class="muted">No link stored for this source.</p>')
+    + '<p style="font-size:17px"><b>' + x.n_samples + '</b> samples from <b>' + x.n_sites + '</b> site' + (x.n_sites === 1 ? '' : 's') + ' (' + x.n_sf + ' sampling point' + (x.n_sf === 1 ? '' : 's') + ': cores, profiles, pits or grab spots)' + (x.dates ? ', sampled ' + esc(x.dates) : '') + '</p>'
+    + '<div class="grid"><div>'
+    + '<h2>What the source says</h2>' + (x.abstract ? '<div class="abs">' + esc(x.abstract) + '</div>' : '<p class="muted">No abstract available: use the link above.</p>')
+    + (x.note ? '<h2>Our note on the source</h2><p class="muted">' + esc(x.note) + '</p>' : '')
+    + '<h2>Why the rules could not decide</h2><ul>' + x.rules.map(r => '<li>' + esc(r) + '</li>').join("") + '</ul>'
+    + '<h2>Measured</h2><div class="chips">' + x.variables.map(v => '<span>' + esc(v[0]) + ' · ' + v[1] + '</span>').join("") + '</div>'
+    + '</div><div>'
+    + '<h2>Where (permafrost zone: Obu et al. 2019)</h2><table><tr><th>Site</th><th>Lat, lon</th><th>Zone</th><th class="n">Samples</th><th></th></tr>'
+    + x.sites.map(s => '<tr><td>' + esc(s.name) + '</td><td>' + (s.lat == null ? '' : (+s.lat).toFixed(4) + ', ' + (+s.lon).toFixed(4)) + '</td><td>' + esc(s.zone) + (s.near ? ' <span class="muted">(' + esc(s.near) + ' within 1 km)</span>' : '') + (s.sea ? ' <b>at sea</b>' : '') + '</td><td class="n">' + s.n + '</td><td>' + osm(s) + '</td></tr>').join("")
+    + '</table>' + (x.more_sites ? '<p class="muted">… and ' + x.more_sites + ' more sites. All sites by zone: ' + x.zones.map(z => esc(z[0]) + ' ' + z[1]).join(", ") + '</p>' : '')
+    + '<h2>What was sampled</h2><table>'
+    + '<tr><td>Material (PROBE)</td><td>' + x.materials.map(m => esc(m[0]) + ' ' + m[1]).join(", ") + '</td></tr>'
+    + (x.mat_given.length ? '<tr><td>Material (as the source says)</td><td>' + x.mat_given.map(esc).join("; ") + '</td></tr>' : '')
+    + '<tr><td>Feature type</td><td>' + x.sf_types.map(m => esc(m[0]) + ' ' + m[1]).join(", ") + '</td></tr>'
+    + '<tr><td>Depth (m below surface)</td><td>' + (x.depth ? x.depth.min + ' to ' + x.depth.max + ', median ' + x.depth.median + ' <span class="muted">(' + x.depth.n + ' with a depth)</span>' : 'none stored') + '</td></tr>'
+    + (x.frozen.length ? '<tr><td>Frozen state of layers</td><td>' + x.frozen.map(f => esc(f[0]) + ' ' + f[1]).join(", ") + '</td></tr>' : '')
+    + '</table>'
+    + (x.layers.length ? '<h2>Layer descriptions (most common)</h2><ul>' + x.layers.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul>' : '')
+    + '<h2>Example samples</h2><table><tr><th>Label</th><th>Site</th><th class="n">Depth (m)</th></tr>'
+    + x.examples.map(e => '<tr><td>' + esc(e.label) + '</td><td>' + esc(e.site) + '</td><td class="n">' + (e.top == null ? '' : fmt(e.top) + (e.bottom != null && e.bottom !== e.top ? '–' + fmt(e.bottom) : '')) + '</td></tr>').join("")
+    + '</table></div></div>'
+    + '<div class="ask">Should PROBE keep the samples of this source?</div><div class="btns">'
+    + OPTS.map((o, k) => '<button class="ans ' + o[1] + (g.a === o[0] ? ' sel' : '') + '" data-a="' + o[0] + '"><span class="k">' + (k + 1) + '</span>' + esc(o[2]) + '</button>').join("")
+    + '</div><textarea id="note" placeholder="Note (needed for Split: which sites or samples to keep; optional otherwise)">' + esc(g.note || "") + '</textarea></div>';
+  return h;
+}
+function render() {
+  progress(); window.scrollTo(0, 0);
+  if (S.screen === "welcome") {
+    app.innerHTML = '<div class="card"><h1>Scope decisions for ' + D.items.length + ' sources</h1>'
+      + '<p>The scope rules could not decide these sources. ' + D.total_sources + ' sources (' + D.total_samples + ' samples) are undecided in all; these are the ' + D.items.length + ' largest, covering ' + D.items.reduce((a, x) => a + x.n_samples, 0) + ' samples.</p>'
+      + '<h2>The question</h2><p>For each source: <b>should PROBE keep its samples?</b> One answer applies to every sample of the source. If only some sites or samples belong, choose <b>Split</b> and name them in the note; I apply that per site or core.</p>'
+      + '<h2>What counts as in scope</h2><ul><li><b>Keep:</b> ground in permafrost terrain, frozen or in the active layer: cores, boreholes, exposures, soil pits, ground ice, taliks under your earlier decisions.</li>'
+      + '<li><b>Drop:</b> lake or pond bottoms and water, the sea floor, stream or river water and sediment, plants and litter, lab material not tied to a permafrost sample, soils outside permafrost.</li></ul>'
+      + '<h2>What each card shows</h2><p>The citation and a link, the abstract, every site with its coordinates, permafrost zone and a map link, what was sampled (material, depth, layer descriptions, frozen state), what was measured, and why the rules stalled.</p>'
+      + '<p class="muted">Keys 1–6 answer; ← and → move. Answers are saved in this browser; use <b>Download my answers</b> when done (or to pause safely).</p>'
+      + '<div class="nav"><span></span><button class="primary" id="go">Start</button></div></div>';
+    document.getElementById("go").onclick = () => { S.screen = "main"; save(); render(); };
+    return;
+  }
+  if (S.screen === "list") {
+    app.innerHTML = '<div class="card"><h1>All sources</h1><table><tr><th>#</th><th>Source</th><th class="n">Samples</th><th>Answer</th></tr>'
+      + D.items.map((x, k) => '<tr><td>' + (k + 1) + '</td><td><a href="#" data-k="' + k + '">' + esc(x.cite.slice(0, 120)) + '</a></td><td class="n">' + x.n_samples + '</td><td>' + esc((S.answers[x.id] || {}).a || "") + '</td></tr>').join("")
+      + '</table></div>';
+    app.querySelectorAll("a[data-k]").forEach(a => a.onclick = e => { e.preventDefault(); S.i = +a.dataset.k; S.screen = "main"; save(); render(); });
+    return;
+  }
+  const x = D.items[S.i];
+  app.innerHTML = card(x) + '<div class="nav"><button id="prev"' + (S.i ? '' : ' disabled') + '>← Previous</button><button id="next">' + (S.i < D.items.length - 1 ? 'Next →' : 'Finish') + '</button></div>';
+  app.querySelectorAll("button.ans").forEach(b => b.onclick = () => {
+    S.answers[x.id] = { a:b.dataset.a, note:document.getElementById("note").value, t:Date.now() };
+    if (S.i < D.items.length - 1) S.i += 1; else S.screen = "list";
+    save(); render();
+  });
+  document.getElementById("note").onchange = e => { if (S.answers[x.id]) { S.answers[x.id].note = e.target.value; save(); } };
+  document.getElementById("prev").onclick = () => { S.i = Math.max(0, S.i - 1); save(); render(); };
+  document.getElementById("next").onclick = () => { if (S.i < D.items.length - 1) S.i += 1; else S.screen = "list"; save(); render(); };
+}
+function download() {
+  const rows = [["item","source_id","n_samples","answer","note","answered_at"]];
+  D.items.forEach(x => { const r = S.answers[x.id]; rows.push([x.id, x.source_id, x.n_samples, r ? r.a : "", r ? r.note : "", r ? new Date(r.t).toISOString() : ""]); });
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type:"text/csv" }));
+  a.download = "PROBE_scope_answers_Hugues.csv"; document.body.appendChild(a); a.click(); a.remove();
+}
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || S.screen !== "main") return;
+  const k = parseInt(e.key, 10);
+  if (k >= 1 && k <= 6) { const b = app.querySelectorAll("button.ans")[k - 1]; if (b) b.click(); }
+  if (e.key === "ArrowRight") document.getElementById("next").click();
+  if (e.key === "ArrowLeft") document.getElementById("prev").click();
+});
+render();
+</script>
+</body>
+</html>

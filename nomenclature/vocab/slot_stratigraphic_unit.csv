@@ -1,0 +1,11 @@
+slot,code,label,definition,source_ref,canonical_unit,family
+stratigraphic_unit,CTX_GEN_SYN,syngenetic permafrost,"Permafrost formed at the same time as cold-climate sedimentation, the active-layer base aggrading upward.",FS2010 (section 3; Fig. 2A),,permafrost_genesis
+stratigraphic_unit,CTX_GEN_EPI,epigenetic permafrost,Permafrost formed after deposition of the host sediment or rock.,FS2010 (section 3; Fig. 2B),,permafrost_genesis
+stratigraphic_unit,CTX_GEN_POLY,polygenetic permafrost,Permafrost body with syngenetic and epigenetic parts.,FS2010 (section 3),,permafrost_genesis
+stratigraphic_unit,CTX_GEN_PARASYN,parasyngenetic permafrost,Lateral freezing of a lake talik during partial lake drainage (Katasonov 1962).,FS2010 (section 7; Fig. 8B),,permafrost_genesis
+stratigraphic_unit,CTX_CRYOFACIES,cryofacies,"Sediment unit characterized by distinct ice lenses/layers, volumetric ice content and ice-crystal size; subdivided by cryostructure.",FS2010 (abstract; section 10; Table 4 (Murton & French 1994)),,unit_type
+stratigraphic_unit,CTX_CRYOFACIES_ASSEMBLAGE,cryofacies assemblage,Several cryofacies forming a distinctive cryostratigraphic unit.,FS2010 (section 10),,unit_type
+stratigraphic_unit,CTX_CRYOSTRAT_UNIT,cryostratigraphic (cryo-lithostratigraphic) unit,"Unit defined by sediment and ice characteristics (e.g. CRREL tunnel units Sscs, Snscs, Sor, Ssor, Gr).",FS2010 (Table 3 (Bray et al. 2006)),,unit_type
+stratigraphic_unit,CTX_U_YEDOMA,Yedoma (Yedoma Ice Complex),"Late Pleistocene ice- and organic-rich syngenetic permafrost deposits with large syngenetic ice wedges, in unglaciated Beringia.",STR2017 (p. 75-76; KAN2022 p. 1-2),,strat_unit
+stratigraphic_unit,CTX_U_THERMOKARST,thermokarst (alas) deposits,Deposits of thermokarst lakes and basins formed on degraded Yedoma (Holocene).,STR2017 (p. 80 (carbon inventories: thermokarst deposits)),,strat_unit
+stratigraphic_unit,CTX_U_TABERAL,taberal deposits (taberite),"Former Yedoma sediments thawed in situ in a talik below a large water body, with loss of original cryostructure and compaction; refrozen or unfrozen.",STR2017 (p. 80 (after Kaplina 1981)),,strat_unit

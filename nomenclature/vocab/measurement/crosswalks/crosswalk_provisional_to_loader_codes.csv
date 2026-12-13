@@ -1,0 +1,34 @@
+slot,provisional_code,code,match,note
+sampling_device,rotary_core_drill,rotary_core_drill,exact,
+sampling_device,sipre_corer,sipre_corer,exact,
+sampling_device,crrel_core,crrel_core,exact,
+sampling_device,hand_ice_drill,hand_ice_drill,exact,
+sampling_device,chain_saw,chain_saw,exact,
+sampling_device,hand_sampling,hand_sampling,exact,
+sampling_device,soil_sampling_ring,soil_sampling_ring,exact,
+sampling_device,hole_saw_subsampling,hole_saw_subsampling,exact,
+sampling_device,grab_engineering,grab_engineering,exact,
+sampling_device,unknown,unknown,exact,
+sampling_feature_type,core,core,exact,
+sampling_feature_type,borehole,borehole,exact,
+sampling_feature_type,exposure,exposure,exact,
+sampling_feature_type,thaw_slump_headwall,thaw_slump_headwall,exact,
+sampling_feature_type,transect_vertical,transect_vertical,exact,
+sampling_feature_type,transect_horizontal,transect_horizontal,exact,
+sampling_feature_type,pit,pit,exact,
+sampling_feature_type,ice_body,ice_body,exact,
+sampling_feature_type,grab_locality,grab_locality,exact,
+sampling_feature_type,literature_site_record,literature_site_record,exact,
+licence,CC-BY-3.0,CC-BY-3.0,exact,PANGAEA label CC-BY-3.0
+licence,CC-BY-4.0,CC-BY-4.0,exact,"PANGAEA label CC-BY-4.0; PermHg V1.0 Zenodo record 10.5281/zenodo.18483492 (license id 'cc-by-4.0', schema/sources copy)"
+licence,OGL-Canada,OGL-Canada-2.0,narrower (version not stated in the provisional term),provisional term 'OGL-Canada' (schema agent); SPDX lists version 2.0 only - which version the source uses was not checked
+licence,GSC-EUA-2009,GSC-EUA-2009,exact,"provisional term (Geological Survey of Canada end-user agreement, 2009 CD-ROM); not an SPDX identifier"
+licence,publisher_copyright,publisher_copyright,exact,provisional term (journal article under publisher copyright); not an SPDX identifier
+location_accuracy,gps_survey,gps_survey,exact,
+location_accuracy,gps_handheld,gps_handheld_post_2000,narrower (split by date),
+location_accuracy,gps_handheld,gps_handheld_pre_2000,narrower (split by date),
+location_accuracy,gps_handheld,gps_handheld,exact,
+location_accuracy,map_derived,map_derived,exact,
+location_accuracy,rounded_coordinates,rounded_coordinates,exact,
+location_accuracy,place_name_only,place_name_only,exact,
+location_accuracy,precise_method_unstated,precise_method_unstated,exact,

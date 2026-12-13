@@ -1,0 +1,2435 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://example.invalid/psdb/record_bundle.schema.json",
+ "title": "PSDB record bundle",
+ "description": "Interchange format for harvesters (agents 3 and 4) and hand-built records. Generated from ddl/schema.sql by gidb/jsonschema_gen.py - do not edit by hand.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "bundle_id",
+  "description"
+ ],
+ "properties": {
+  "bundle_id": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "shape": {
+   "type": "string"
+  },
+  "curation_notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "source": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/source"
+   }
+  },
+  "source_citation": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/source_citation"
+   }
+  },
+  "person": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/person"
+   }
+  },
+  "organization": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/organization"
+   }
+  },
+  "campaign": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/campaign"
+   }
+  },
+  "method": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/method"
+   }
+  },
+  "site": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/site"
+   }
+  },
+  "sampling_feature": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/sampling_feature"
+   }
+  },
+  "interval": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/interval"
+   }
+  },
+  "sample": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/sample"
+   }
+  },
+  "alternate_identifier": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/alternate_identifier"
+   }
+  },
+  "identity_assertion": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/identity_assertion"
+   }
+  },
+  "occurrence": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/occurrence"
+   }
+  },
+  "position": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/position"
+   }
+  },
+  "aggregate": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/aggregate"
+   }
+  },
+  "aggregate_member": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/aggregate_member"
+   }
+  },
+  "measurement": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/measurement"
+   }
+  },
+  "assemblage": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/assemblage"
+   }
+  },
+  "taxon_count": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/taxon_count"
+   }
+  },
+  "series": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/series"
+   }
+  },
+  "series_point": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/series_point"
+   }
+  },
+  "external_record": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/external_record"
+   }
+  },
+  "age_assignment": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/age_assignment"
+   }
+  },
+  "qc_issue": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/qc_issue"
+   }
+  },
+  "agent_role": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/agent_role"
+   }
+  }
+ },
+ "$defs": {
+  "source": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "source_id": {
+     "type": "string"
+    },
+    "source_type": {
+     "type": "string",
+     "enum": [
+      "dataset",
+      "dataset_collection",
+      "journal_article",
+      "book_chapter",
+      "report",
+      "thesis",
+      "database",
+      "map",
+      "field_record",
+      "lab_record",
+      "personal_communication",
+      "other"
+     ]
+    },
+    "doi": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "handle_or_url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "citation": {
+     "type": "string"
+    },
+    "year": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "language": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "licence_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "licence_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parent_source_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "supplement_to_source_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "is_compilation": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ]
+    },
+    "retrieved_on": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "local_copy": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "local_copy_md5": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "source_id",
+    "source_type",
+    "citation"
+   ]
+  },
+  "source_citation": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "citing_source_id": {
+     "type": "string"
+    },
+    "cited_source_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "cited_as_given": {
+     "type": "string"
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "citing_source_id",
+    "cited_as_given"
+   ]
+  },
+  "person": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "person_id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "orcid": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "person_id",
+    "name"
+   ]
+  },
+  "organization": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "org_id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "ror": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "kind": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "institute",
+      "laboratory",
+      "company",
+      "agency",
+      "repository",
+      "other",
+      null
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "org_id",
+    "name"
+   ]
+  },
+  "campaign": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "campaign_id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "optional_label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date_start": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date_end": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "campaign_id",
+    "label"
+   ]
+  },
+  "method": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "method_id": {
+     "type": "string"
+    },
+    "method_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "name_as_given": {
+     "type": "string"
+    },
+    "instrument": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "standard_ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "method_id",
+    "name_as_given"
+   ]
+  },
+  "site": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "site_id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "alt_names": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "country_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "region": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lat": {
+     "type": "number",
+     "minimum": -90.0,
+     "maximum": 90.0
+    },
+    "lon": {
+     "type": "number",
+     "minimum": -180.0,
+     "maximum": 180.0
+    },
+    "location_accuracy_code": {
+     "type": "string"
+    },
+    "location_uncertainty_m": {
+     "type": "number",
+     "minimum": 0.0
+    },
+    "uncertainty_basis": {
+     "type": "string",
+     "enum": [
+      "stated_by_source",
+      "inferred_from_method",
+      "inferred_from_decimal_precision",
+      "inferred_from_conflicting_sources",
+      "class_default_convention"
+     ]
+    },
+    "coords_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "crs_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "known_only_from_literature": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ]
+    },
+    "permafrost_zone_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "site_id",
+    "name",
+    "lat",
+    "lon",
+    "location_accuracy_code",
+    "location_uncertainty_m",
+    "uncertainty_basis"
+   ]
+  },
+  "sampling_feature": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "sf_id": {
+     "type": "string"
+    },
+    "site_id": {
+     "type": "string"
+    },
+    "parent_sf_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sf_type_code": {
+     "type": "string"
+    },
+    "label_as_given": {
+     "type": "string"
+    },
+    "igsn": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "campaign_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lat": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -90.0,
+     "maximum": 90.0
+    },
+    "lon": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -180.0,
+     "maximum": 180.0
+    },
+    "location_accuracy_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "location_uncertainty_m": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0
+    },
+    "uncertainty_basis": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "stated_by_source",
+      "inferred_from_method",
+      "inferred_from_decimal_precision",
+      "inferred_from_conflicting_sources",
+      "class_default_convention",
+      null
+     ]
+    },
+    "coords_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "surface_elevation_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "surface_elevation_uncert_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "elevation_datum": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "elevation_method": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "depth_zero_ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "height_zero_ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "distance_zero_ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "azimuth_deg": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 360.0
+    },
+    "total_length_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "date_start": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date_end": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "device_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "device_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "status_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "sf_id",
+    "site_id",
+    "sf_type_code",
+    "label_as_given"
+   ]
+  },
+  "interval": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "interval_id": {
+     "type": "string"
+    },
+    "sf_id": {
+     "type": "string"
+    },
+    "parent_interval_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "interval_kind": {
+     "type": "string",
+     "enum": [
+      "cryostratigraphic_unit",
+      "lithological_unit",
+      "ice_description",
+      "core_segment",
+      "soil_horizon",
+      "stratigraphic_unit",
+      "sampling_interval",
+      "other"
+     ]
+    },
+    "label_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "cryostructure_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "cryostructure_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_form_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_genesis_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_genesis_basis": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "stated_by_source",
+      "inferred_by_compiler",
+      null
+     ]
+    },
+    "ice_genesis_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_timing_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_description_scheme": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_description_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "host_material_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "deposit_genesis_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "deposit_genesis_basis": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "stated_by_source",
+      "inferred_by_compiler",
+      null
+     ]
+    },
+    "deposit_genesis_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "texture_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "texture_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "soil_horizon_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "strat_unit_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "strat_unit_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "frozen_state": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "frozen",
+      "unfrozen",
+      "partially_frozen",
+      "unknown",
+      null
+     ]
+    },
+    "source_id": {
+     "type": "string"
+    },
+    "source_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "interval_id",
+    "sf_id",
+    "interval_kind",
+    "source_id"
+   ]
+  },
+  "sample": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "sample_id": {
+     "type": "string"
+    },
+    "igsn": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sf_id": {
+     "type": "string"
+    },
+    "interval_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parent_sample_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sample_kind": {
+     "type": "string",
+     "enum": [
+      "field_sample",
+      "core_section",
+      "subsample",
+      "split",
+      "aliquot",
+      "extract",
+      "composite",
+      "dated_fraction"
+     ]
+    },
+    "material_type_code": {
+     "type": "string"
+    },
+    "material_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_form_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_genesis_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_genesis_basis": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "stated_by_source",
+      "inferred_by_compiler",
+      null
+     ]
+    },
+    "ice_genesis_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_timing_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_type_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "deposit_genesis_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "deposit_genesis_basis": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "stated_by_source",
+      "inferred_by_compiler",
+      null
+     ]
+    },
+    "deposit_genesis_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "cryostructure_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "frozen_state": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "frozen",
+      "unfrozen",
+      "partially_frozen",
+      "unknown",
+      null
+     ]
+    },
+    "frozen_state_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "preparation_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "preparation_method_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "collection_device_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "collection_device_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "collection_date": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "collector_person_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "physical_status": {
+     "type": "string",
+     "enum": [
+      "curated",
+      "exists_uncurated",
+      "consumed",
+      "destroyed",
+      "unknown"
+     ]
+    },
+    "existence_evidence": {
+     "type": "string",
+     "enum": [
+      "curation_record",
+      "listed_in_dataset",
+      "described_in_literature",
+      "inferred"
+     ]
+    },
+    "storage_location": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "size_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "sample_id",
+    "sf_id",
+    "sample_kind",
+    "material_type_code",
+    "existence_evidence"
+   ]
+  },
+  "alternate_identifier": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "entity_kind": {
+     "type": "string",
+     "enum": [
+      "sample",
+      "sampling_feature",
+      "site"
+     ]
+    },
+    "entity_id": {
+     "type": "string"
+    },
+    "scheme": {
+     "type": "string"
+    },
+    "identifier": {
+     "type": "string"
+    },
+    "issuer": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "entity_kind",
+    "entity_id",
+    "scheme",
+    "identifier"
+   ]
+  },
+  "identity_assertion": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "assertion_id": {
+     "type": "string"
+    },
+    "entity_kind": {
+     "type": "string",
+     "enum": [
+      "site",
+      "sampling_feature",
+      "interval",
+      "sample",
+      "aggregate",
+      "measurement",
+      "occurrence"
+     ]
+    },
+    "a_id": {
+     "type": "string"
+    },
+    "b_id": {
+     "type": "string"
+    },
+    "relation": {
+     "type": "string",
+     "enum": [
+      "same_as",
+      "same_result_as",
+      "subsample_of",
+      "split_from",
+      "located_within",
+      "overlaps",
+      "co_located_sibling",
+      "different_from"
+     ]
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "certain",
+      "probable",
+      "possible"
+     ]
+    },
+    "evidence": {
+     "type": "string"
+    },
+    "conflict_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "asserted_by": {
+     "type": "string"
+    },
+    "asserted_on": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "assertion_id",
+    "entity_kind",
+    "a_id",
+    "b_id",
+    "relation",
+    "confidence",
+    "evidence",
+    "asserted_by",
+    "asserted_on"
+   ]
+  },
+  "occurrence": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "occurrence_id": {
+     "type": "string"
+    },
+    "entity_kind": {
+     "type": "string",
+     "enum": [
+      "site",
+      "sampling_feature",
+      "interval",
+      "sample",
+      "aggregate"
+     ]
+    },
+    "entity_id": {
+     "type": "string"
+    },
+    "source_id": {
+     "type": "string"
+    },
+    "source_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "label_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lat_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lon_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "elevation_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "date_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "extra_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "match_assertion_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "occurrence_id",
+    "entity_kind",
+    "entity_id",
+    "source_id"
+   ]
+  },
+  "position": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "position_id": {
+     "type": "string"
+    },
+    "sample_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "interval_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "axis": {
+     "type": "string",
+     "enum": [
+      "depth_below_surface",
+      "elevation_asl",
+      "height_above_base",
+      "distance_along_transect",
+      "distance_from_wedge_centre",
+      "depth_below_core_top",
+      "sequence_index"
+     ]
+    },
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "top": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "bottom": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "m",
+      "cm",
+      "mm",
+      "index"
+     ]
+    },
+    "reference": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "uncertainty": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "basis": {
+     "type": "string",
+     "enum": [
+      "as_given",
+      "derived",
+      "inferred"
+     ]
+    },
+    "derivation": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_id": {
+     "type": "string"
+    },
+    "occurrence_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "position_id",
+    "axis",
+    "basis",
+    "source_id"
+   ]
+  },
+  "aggregate": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "aggregate_id": {
+     "type": "string"
+    },
+    "site_id": {
+     "type": "string"
+    },
+    "sf_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "interval_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "population_as_given": {
+     "type": "string"
+    },
+    "material_type_code": {
+     "type": "string"
+    },
+    "ice_form_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_genesis_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_genesis_basis": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "stated_by_source",
+      "inferred_by_compiler",
+      null
+     ]
+    },
+    "ice_genesis_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_timing_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ice_type_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "deposit_genesis_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "deposit_genesis_basis": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "stated_by_source",
+      "inferred_by_compiler",
+      null
+     ]
+    },
+    "deposit_genesis_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "n_as_given": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "member_link_status": {
+     "type": "string",
+     "enum": [
+      "all_members_linked",
+      "some_members_linked",
+      "no_members_in_db",
+      "unknown"
+     ]
+    },
+    "reproduced": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "yes",
+      "no",
+      "partial",
+      "not_attempted",
+      null
+     ]
+    },
+    "reproduction_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_id": {
+     "type": "string"
+    },
+    "source_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "aggregate_id",
+    "site_id",
+    "population_as_given",
+    "material_type_code",
+    "member_link_status",
+    "source_id"
+   ]
+  },
+  "aggregate_member": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "aggregate_id": {
+     "type": "string"
+    },
+    "sample_id": {
+     "type": "string"
+    },
+    "basis": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "aggregate_id",
+    "sample_id",
+    "basis"
+   ]
+  },
+  "measurement": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "measurement_id": {
+     "type": "string"
+    },
+    "sample_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "interval_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sf_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "aggregate_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "variable_code": {
+     "type": "string"
+    },
+    "variable_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "statistic": {
+     "type": "string",
+     "enum": [
+      "value",
+      "mean",
+      "median",
+      "min",
+      "max",
+      "sd",
+      "se",
+      "n",
+      "mode",
+      "slope",
+      "intercept",
+      "r2",
+      "range"
+     ]
+    },
+    "value_as_given": {
+     "type": "string"
+    },
+    "unit_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value_num": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "value_low": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "value_high": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "value_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "censoring": {
+     "type": "string",
+     "enum": [
+      "none",
+      "lt",
+      "le",
+      "gt",
+      "ge",
+      "not_detected",
+      "range",
+      "approx"
+     ]
+    },
+    "detection_limit": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "unit_norm": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value_norm": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "value_low_norm": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "value_high_norm": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "normalisation": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "uncertainty": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "uncertainty_kind": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "sd_1sigma",
+      "2sigma",
+      "analytical_precision",
+      "range_halfwidth",
+      "se",
+      "unknown",
+      null
+     ]
+    },
+    "method_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lab_org_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lab_sample_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "analysis_date": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "replicate_group": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "is_derived": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ]
+    },
+    "derivation": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_id": {
+     "type": "string"
+    },
+    "source_locator": {
+     "type": "string"
+    },
+    "occurrence_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "digitised_from_figure": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ]
+    },
+    "digitisation_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "qc_flag": {
+     "type": "string",
+     "enum": [
+      "unchecked",
+      "good",
+      "questionable",
+      "bad",
+      "corrected"
+     ]
+    },
+    "qc_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "measurement_id",
+    "variable_code",
+    "value_as_given",
+    "source_id",
+    "source_locator"
+   ]
+  },
+  "assemblage": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "assemblage_id": {
+     "type": "string"
+    },
+    "sample_id": {
+     "type": "string"
+    },
+    "assemblage_kind": {
+     "type": "string",
+     "enum": [
+      "pollen_spores",
+      "plant_macrofossils",
+      "diatoms",
+      "chironomids",
+      "testate_amoebae",
+      "ostracods",
+      "vertebrate_remains",
+      "dna_metabarcoding",
+      "microbial_16s",
+      "other"
+     ]
+    },
+    "count_type": {
+     "type": "string",
+     "enum": [
+      "raw_count",
+      "read_count",
+      "percent",
+      "concentration",
+      "presence"
+     ]
+    },
+    "count_unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "marker_or_prep": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reference_db": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "total_count": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "n_taxa_stored": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "n_taxa_in_source": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "method_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_id": {
+     "type": "string"
+    },
+    "source_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "assemblage_id",
+    "sample_id",
+    "assemblage_kind",
+    "count_type",
+    "source_id"
+   ]
+  },
+  "taxon_count": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "assemblage_id": {
+     "type": "string"
+    },
+    "taxon_as_given": {
+     "type": "string"
+    },
+    "taxon_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "taxon_authority": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "assemblage_id",
+    "taxon_as_given",
+    "value"
+   ]
+  },
+  "series": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "series_id": {
+     "type": "string"
+    },
+    "sample_id": {
+     "type": "string"
+    },
+    "series_kind": {
+     "type": "string",
+     "enum": [
+      "grain_size_distribution",
+      "sieve_passing_curve",
+      "incubation_time_series",
+      "other"
+     ]
+    },
+    "x_variable": {
+     "type": "string"
+    },
+    "x_unit": {
+     "type": "string"
+    },
+    "y_variable": {
+     "type": "string"
+    },
+    "y_unit": {
+     "type": "string"
+    },
+    "is_cumulative": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ]
+    },
+    "basis": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "method_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_id": {
+     "type": "string"
+    },
+    "source_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "series_id",
+    "sample_id",
+    "series_kind",
+    "x_variable",
+    "x_unit",
+    "y_variable",
+    "y_unit",
+    "source_id"
+   ]
+  },
+  "series_point": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "series_id": {
+     "type": "string"
+    },
+    "seq": {
+     "type": "integer"
+    },
+    "x": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "x_low": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "x_high": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "y": {
+     "type": "number"
+    },
+    "y_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "series_id",
+    "seq",
+    "y"
+   ]
+  },
+  "external_record": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "external_id": {
+     "type": "string"
+    },
+    "sample_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sf_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "archive": {
+     "type": "string"
+    },
+    "accession_type": {
+     "type": "string"
+    },
+    "accession": {
+     "type": "string"
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "content": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "metadata_standard": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "external_id",
+    "archive",
+    "accession_type",
+    "accession"
+   ]
+  },
+  "age_assignment": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "age_id": {
+     "type": "string"
+    },
+    "sample_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "interval_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "aggregate_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "age_kind": {
+     "type": "string",
+     "enum": [
+      "calibrated_14c",
+      "age_model",
+      "stratigraphic_assignment",
+      "osl",
+      "irsl",
+      "u_th",
+      "tephra",
+      "cl36",
+      "as_given_unspecified"
+     ]
+    },
+    "based_on_measurement_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "value_min": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "value_max": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "confidence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "calibration": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value_as_given": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_id": {
+     "type": "string"
+    },
+    "source_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "qc_flag": {
+     "type": "string",
+     "enum": [
+      "unchecked",
+      "good",
+      "questionable",
+      "bad",
+      "corrected"
+     ]
+    },
+    "qc_note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "age_id",
+    "age_kind",
+    "source_id"
+   ]
+  },
+  "qc_issue": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "issue_id": {
+     "type": "string"
+    },
+    "entity_kind": {
+     "type": "string"
+    },
+    "entity_id": {
+     "type": "string"
+    },
+    "rule": {
+     "type": "string"
+    },
+    "severity": {
+     "type": "string",
+     "enum": [
+      "info",
+      "warning",
+      "error"
+     ]
+    },
+    "message": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "open",
+      "accepted",
+      "fixed",
+      "wont_fix"
+     ]
+    },
+    "raised_by": {
+     "type": "string"
+    },
+    "raised_on": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "issue_id",
+    "entity_kind",
+    "entity_id",
+    "rule",
+    "severity",
+    "message",
+    "raised_by",
+    "raised_on"
+   ]
+  },
+  "agent_role": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "entity_kind": {
+     "type": "string"
+    },
+    "entity_id": {
+     "type": "string"
+    },
+    "person_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "org_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "role": {
+     "type": "string",
+     "enum": [
+      "collector",
+      "pi",
+      "analyst",
+      "driller",
+      "contractor",
+      "curator",
+      "compiler"
+     ]
+    }
+   },
+   "required": [
+    "entity_kind",
+    "entity_id",
+    "role"
+   ]
+  }
+ }
+}

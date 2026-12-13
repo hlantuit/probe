@@ -1,0 +1,48 @@
+scheme,source_term,source_label,target,relation,ref,notes
+SJ1998,P n,"pore, nonvisible (structureless)",CS_PS,exact,SJ1998 Table 1,
+SJ1998,P v,"pore, visible",CS_ST,exact,SJ1998 Table 1,size classes v/f/m/c/l kept as sj98_size
+SJ1998,O,organic-matrix (nonvisible / visible),CS_OMX,broader,SJ1998 Table 1; p. 995,nonvisible organic-matrix would be CS_PS in AND2026
+SJ1998,C,crustal (entire c / partial p),CS_CR,exact,SJ1998 Table 1,
+SJ1998,V v,"vein, vertical or inclined",CS_VN,exact,SJ1998 Table 1,
+SJ1998,V i,"vein, irregularly oriented",CS_RT|CS_DEN,lossy,SJ1998 Table 1,
+SJ1998,L,lenticular (h/i/c/g; planar/wavy; v/f/m),CS_LEN,exact,SJ1998 Table 1,orientation qualifiers sj98_lenticular_orientation
+SJ1998,B,"layered or bedded (<10 cm thick; sparse <5 %, medium 5-25 %, dense 25-50 %)",CS_LAY,broader,SJ1998 Table 1,"includes ice belts ('belt (thick-layered) cryogenic structure', p. 995) that AND2026 separates as CS_BLT"
+SJ1998,R t,"reticulate, trapezoidal (prismatic)",CS_IRT,lossy,SJ1998 Table 1,
+SJ1998,R l,"reticulate, lattice (regular, blocky)",CS_RRT,exact,SJ1998 Table 1,
+SJ1998,R f,"reticulate, foliated (platy)",CS_RT,lossy,SJ1998 Table 1,
+SJ1998,A,"ataxitic (suspended); medium 50-75 %, dense 75-95 %, very dense 95-99 % ice",CS_SUS,exact,SJ1998 Table 1,
+SJ1998,S,"solid (>10 cm thick): clear, opaque, dirty <1 % soil, porous, columnar",CS_MA,exact,SJ1998 Table 1,
+SJ1998,S h,"solid, sheet, horizontally stratified",CS_MA,narrower,SJ1998 Table 1,form FORM_TABULAR
+SJ1998,S w,"solid, wedge, vertically stratified",CS_WI,exact,SJ1998 Table 1,
+SJ1998,composite,composite cryogenic structure (layered + fine/medium reticulate between layers),CS_LAY|CS_RT,lossy,SJ1998 p. 995,
+SHUR2010,porous (structureless),no visible ice (Fig. 2.2 empty box),CS_NS,lossy,SHUR2010 Fig. 2.2,AND2026 splits into CS_ST (visible) / CS_PS (non-visible)
+SHUR2010,porphyritic,,CS_PRH,exact,SHUR2010 Fig. 2.2,
+SHUR2010,crustal,,CS_CR,exact,SHUR2010 Fig. 2.2,
+SHUR2010,lenticular,,CS_LEN,exact,SHUR2010 Fig. 2.2,
+SHUR2010,layered,,CS_LAY,exact,SHUR2010 Fig. 2.2,
+SHUR2010,braided,,CS_NWLAY,exact,SHUR2010 Fig. 2.2; AND2026 2.2.1 ('braided' = NWLAY),
+SHUR2010,reticulate (< 50 % ice),,CS_RT,exact,SHUR2010 Fig. 2.2,
+SHUR2010,suspended (ataxitic) (> 50 % ice),,CS_SUS,exact,SHUR2010 Fig. 2.2,
+SHUR2010,latent micro-lenticular,,CS_LATMLEN,exact,SHUR2010 Fig. 3.3,
+SHUR2010,micro-porphyritic (porous visible),,CS_MPRH,exact,SHUR2010 Fig. 3.3,
+SHUR2010,micro-lenticular,lenses and spacing usually <= 0.5 mm,CS_MLEN,narrower,SHUR2010 p. 16,AND2026 limit < 1 mm
+SHUR2010,micro-layered lenticular,,CS_MLAYLEN,exact,SHUR2010 Fig. 3.3,
+SHUR2010,micro-layered,,CS_MLAY,exact,SHUR2010 Fig. 3.3,
+SHUR2010,micro-braided lenticular,,CS_MBRDLEN,exact,SHUR2010 Fig. 3.3,not in AND2026 Table 6 (provisional code)
+SHUR2010,micro-braided,,CS_MBRD,exact,SHUR2010 Fig. 3.3,
+SHUR2010,micro-ataxitic (suspended),,CS_MSUS,exact,SHUR2010 Fig. 3.3,
+SHUR2010,belt-like / ice 'belts',distinct ice layers several mm to several cm,CS_BLT,exact,"SHUR2010 p. 17, Fig. 3.8",
+FS2010,micro-lenticular (CRREL tunnel),"thin short lenses, thickness generally < 0.5 mm",CS_MLEN,narrower,FS2010 section 7 (1),
+FS2010,layered (CRREL tunnel),"ice layers 0.2-1.0 cm thick, spacing 2-5 cm",CS_LAY,narrower,FS2010 section 7 (2),
+FS2010,lenticular-layered (CRREL tunnel),"lenses 0.5-1.5 mm thick, few mm-1 cm long, forming continuous layers with soil inclusions",CS_LEN|CS_LAY,lossy,FS2010 section 7 (3),no AND2026 type; closest CS_MLAYLEN
+FS2010,massive (Bray et al. 2006),Fig. 7A 'massive cryostructure',CS_PS,lossy,FS2010 Fig. 7; AND2026 Table 1 ('Massive (Bray et al. 2006)' listed under porous),
+FS2010,reticulate-chaotic,,CS_RTCH,exact,FS2010 Fig. 6C,
+STE2010,Lenticular,lens-shaped ice > 1 mm (Fig. 3 caption),CS_LEN,exact,STE2010 Table 1; Fig. 3,
+STE2010,Microlenticular,< 1 mm,CS_MLEN,exact,STE2010 Table 1; Fig. 3,
+STE2010,Layered/belt-like structure,"assemblage of lenticular cryostructures, cm-dm thick",CS_LAY|CS_BLT,lossy,STE2010 Table 1,
+STE2010,Ice veins,frost crack 1-5 mm; dilation/extension cracks cm-dm,CS_VN,exact,STE2010 Table 1,
+STE2010,Reticulate,"net of sub-horizontal lenses and sub-vertical veins, 35-95 % volume",CS_RT,exact,STE2010 Table 1,ice range exceeds AND2026's <50 %
+STE2010,Suspended,"aggregates in ice, up to 90-95 % volume",CS_SUS,exact,STE2010 Table 1,
+STE2010,Crustal,ice coating around fragments/aggregates,CS_CR,exact,STE2010 Table 1,
+STE2010,Porous visible,pore ice visible to the eye; < 30 % volume,CS_ST|CS_MPRH,lossy,STE2010 Table 1; SHUR2010 Fig. 3.3,AND2026 would call visible pore ice in mineral soil 'structureless'
+STE2010,Porous invisible,pore ice not visible; < 10-30 % volume,CS_PS,exact,STE2010 Table 1,

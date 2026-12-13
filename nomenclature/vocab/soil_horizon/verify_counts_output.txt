@@ -1,0 +1,115 @@
+vocab rows: 252
+  scheme FAO2006: 44
+  scheme USDA: 107
+  scheme WRB: 101
+  FAO2006  convention      1
+  FAO2006  designation     1
+  FAO2006  layer           4
+  FAO2006  master_horizon  6
+  FAO2006  suffix          31
+  FAO2006  transitional    1
+  USDA     convention      6
+  USDA     designation     13
+  USDA     diagnostic      12
+  USDA     great_group     24
+  USDA     layer           5
+  USDA     master_horizon  6
+  USDA     order           1
+  USDA     suborder        3
+  USDA     suffix          34
+  USDA     transitional    3
+  WRB      convention      3
+  WRB      designation     7
+  WRB      diagnostic      5
+  WRB      field_code      11
+  WRB      layer           3
+  WRB      master_horizon  6
+  WRB      qualifier       24
+  WRB      reference_group 2
+  WRB      suffix          38
+  WRB      transitional    2
+  status: {'verified': 252}
+  permafrost_relevance: {'high': 123, 'medium': 57, 'low': 72}
+crosswalk rows: 97
+  relation: {'lossy': 55, 'no-equivalent': 10, 'narrower': 8, 'broader': 16, 'exact': 8}
+  level: {'horizon_symbol': 55, 'diagnostic': 13, 'taxon': 29}
+  basis: {'definition_comparison': 68, 'published': 3, 'own': 26}
+  taxon rows by basis: {'published': 3, 'own': 26}
+PASS no duplicate (scheme, code, applies_to, label) rows
+PASS every vocab row has a source
+PASS every crosswalk row has a source
+KST 2022 ch.18 suffix headings parsed: 34 -> a b c co d di e f ff g h i j jj k kk m ma n o p q r s se ss t u v w x y yy z
+PASS vocab USDA suffixes == KST 2022 ch.18 suffix list
+PASS '@' absent from KST 2022 ch.18 text
+lines containing '@' in whole KST 2022 text: 1; all are e-mail addresses: True
+lines containing '@' in Field Book v3.0 text: 0
+lines containing '@' in FAO 2006 text: 5 (includes the e-mail on the copyright page)
+PASS USDA masters = the 10 letters of KST p.377 (O L V A E B C R M W)
+PASS WRB masters = the 9 symbols of Table 10.1
+PASS FAO 2006 masters = the 10 letters of p.67
+WRB Table 10.2 Latin/@ symbols parsed from text: 25 -> @ a b c d e f g h i j l m n o p q r s t u v w y z
+WRB suffix rows in vocab: 38 (distinct symbols 36; e and i each have two meanings)
+PASS every Latin/@ WRB suffix parsed from Annex 3 text is in vocab
+WRB Greek suffixes in vocab (transcribed from rendered p.228): 9 -> α β γ δ λ ρ σ τ φ
+FAO 2006 Table 85 rows in vocab: 31 (transcribed from rendered p.72)
+Gelisol great groups in vocab: 20 (Histels 5, Orthels 8, Turbels 7)
+PASS great group Folistels found in KST Gelisols key text
+PASS great group Glacistels found in KST Gelisols key text
+PASS great group Fibristels found in KST Gelisols key text
+PASS great group Hemistels found in KST Gelisols key text
+PASS great group Sapristels found in KST Gelisols key text
+PASS great group Historthels found in KST Gelisols key text
+PASS great group Aquorthels found in KST Gelisols key text
+PASS great group Anhyorthels found in KST Gelisols key text
+PASS great group Mollorthels found in KST Gelisols key text
+PASS great group Umbrorthels found in KST Gelisols key text
+PASS great group Argiorthels found in KST Gelisols key text
+PASS great group Psammorthels found in KST Gelisols key text
+PASS great group Haplorthels found in KST Gelisols key text
+PASS great group Histoturbels found in KST Gelisols key text
+PASS great group Aquiturbels found in KST Gelisols key text
+PASS great group Anhyturbels found in KST Gelisols key text
+PASS great group Molliturbels found in KST Gelisols key text
+PASS great group Umbriturbels found in KST Gelisols key text
+PASS great group Psammoturbels found in KST Gelisols key text
+PASS great group Haploturbels found in KST Gelisols key text
+PASS every Gelisol great group has a crosswalk row
+PASS every crosswalk usda_code exists in the USDA vocab
+PASS USDA suffix a has a crosswalk row
+PASS USDA suffix b has a crosswalk row
+PASS USDA suffix c has a crosswalk row
+PASS USDA suffix co has a crosswalk row
+PASS USDA suffix d has a crosswalk row
+PASS USDA suffix di has a crosswalk row
+PASS USDA suffix e has a crosswalk row
+PASS USDA suffix f has a crosswalk row
+PASS USDA suffix ff has a crosswalk row
+PASS USDA suffix g has a crosswalk row
+PASS USDA suffix h has a crosswalk row
+PASS USDA suffix i has a crosswalk row
+PASS USDA suffix j has a crosswalk row
+PASS USDA suffix jj has a crosswalk row
+PASS USDA suffix k has a crosswalk row
+PASS USDA suffix kk has a crosswalk row
+PASS USDA suffix m has a crosswalk row
+PASS USDA suffix ma has a crosswalk row
+PASS USDA suffix n has a crosswalk row
+PASS USDA suffix o has a crosswalk row
+PASS USDA suffix p has a crosswalk row
+PASS USDA suffix q has a crosswalk row
+PASS USDA suffix r has a crosswalk row
+PASS USDA suffix s has a crosswalk row
+PASS USDA suffix se has a crosswalk row
+PASS USDA suffix ss has a crosswalk row
+PASS USDA suffix t has a crosswalk row
+PASS USDA suffix u has a crosswalk row
+PASS USDA suffix v has a crosswalk row
+PASS USDA suffix w has a crosswalk row
+PASS USDA suffix x has a crosswalk row
+PASS USDA suffix y has a crosswalk row
+PASS USDA suffix yy has a crosswalk row
+PASS USDA suffix z has a crosswalk row
+crosswalk wrb_code values (non-taxon) that are compound designations not listed as vocab rows: ['B/C', 'Cλ', 'Hλ', 'Ru']
+no-equivalent rows have empty wrb_code: True
+Cryosols principal qualifiers transcribed from WRB p.98 image: 25; of these in vocab: 14
+ALL CHECKS PASSED

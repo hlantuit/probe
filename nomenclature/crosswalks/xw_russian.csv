@@ -1,0 +1,76 @@
+scheme,source_term,source_translit,source_gloss_en,target,relation,ref,notes
+Russian cryotexture,массивная,massivnaya,massive (no visible schlieren; ice cement only),CS_NS,broader,GOSTR58325 Table Г.1; GOST25100_95 Table Б.32; HAR1988 p. 24 (Soviet 'massive'),Covers visible (CS_ST) and non-visible (CS_PS) pore ice. NEVER map to CS_MA (massive ICE): opposite meaning.
+Russian cryotexture,массивно-поровая,massivno-porovaya,massive-porous,CS_PS,exact,HAR1988 p. 24; AND2026 Table 1 ('massive-porous ... frozen sands not completely saturated'),
+Russian cryotexture,линзовидная,linzovidnaya,lens-like / lenticular,CS_LEN,exact,"GOSTR58325 Table Г.1; AND2026 Table 1 ('lens-type', Kudriavtsev 1978)",
+Russian cryotexture,слоистая,sloistaya,layered,CS_LAY,exact,GOSTR58325 Table Г.1; GOST25100_95 Table Б.32; HAR1988 p. 24,Russian usage also covers ice belts (AND2026 2.2.1).
+Russian cryotexture,волнистая,volnistaya,wavy (layered),CS_LAY,narrower,"GOSTR58325 Table Г.1 ('Слоистая, волнистая')",Subtype W of AND2026 Table 6; parallelism unknown.
+Russian cryotexture,сетчатая,setchataya,reticulate (net-like),CS_RT,exact,GOSTR58325 Table Г.1; GOST25100_95 Table Б.32,GOST R groups it with 'uniformly reticulate'.
+Russian cryotexture,ячеистая,yacheistaya,cellular (reticulate),CS_RT,exact,"GOSTR58325 Table Г.1 ('Ячеистая, сетчатая')",
+Russian cryotexture,сложно сетчатая,slozhno setchataya,complex reticulate,CS_IRT,lossy,GOSTR58325 Table Г.1 (non-uniformly reticulate),May also be CS_RTCH.
+Russian cryotexture,решетчатая,reshetchataya,lattice (lattice type),CS_RRT,lossy,HAR1988 p. 24 (English 'lattice type' only; Cyrillic form not seen in an opened source),Cyrillic UNVERIFIED.
+Russian cryotexture,корковая,korkovaya,crustal / crust-like,CS_CR,exact,GOSTR58325 Table Г.1; GOST25100_95 Table Б.32; AND2026 Table 1 ('crust-like'),
+Russian cryotexture,порфировая,porfirovaya,porphyritic,CS_PRH,exact,"GOSTR58325 Table Г.1 ('Порфировая, пятнистая')",
+Russian cryotexture,порфировидная,porfirovidnaya,porphyritic (porphyry-like),CS_PRH,exact,GOST25100_95 Table Б.32,
+Russian cryotexture,пятнистая,pyatnistaya,spotted,CS_PRH,lossy,GOSTR58325 Table Г.1,
+Russian cryotexture,базальная,bazal'naya,basal (coarse clasts/aggregates floating in ice),CS_SUS,narrower,GOSTR58325 Table Г.1 (coarse-clastic soils); GOST25100_95 Table Б.32; AND2026 Table 1 ('basal ... coarse inclusions in an ice matrix'),FS2010 section 5 also uses 'basal' for brecciated rock cryotexture.
+Russian cryotexture,базально-слоистая,bazal'no-sloistaya,basal-layered,CS_SUS|CS_LAY,lossy,HAR1988 p. 24 (English only),Cyrillic UNVERIFIED.
+Russian cryotexture,атакситовая,ataksitovaya,ataxitic,CS_SUS,exact,GOSTR58325 Table Г.1; GOST25100_95 Table Б.32; FS2010 Table 2; AND2026 2.3.1,
+Russian cryotexture,массивно-агрегатная,massivno-agregatnaya,massive-agglomerate,CS_SUS,lossy,HAR1988 p. 24 (English only); AND2026 Table 1 lists it under both reticulate and suspended,Cyrillic UNVERIFIED (reconstructed from the English).
+Russian cryotexture,сетчато-блоковая,setchato-blokovaya,lattice-block type,CS_IRT,lossy,HAR1988 p. 24 (English only); AND2026 Table 1 ('reticulate-blocky ... similar to irregular reticulate'),Cyrillic UNVERIFIED.
+Russian cryotexture,шлировая,shlirovaya,schlieren (segregated-ice) texture,CS_SEG,exact,"VTY1974 (e.g. 'шлировая', 12 occurrences counted in OCR text)",
+Russian cryotexture,микрошлировая,mikroshlirovaya,micro-schlieren,CS_MICRO,lossy,VTY1974 (11 occurrences; one description gives schlieren 'до 1 мм'),Size limit not defined in the opened text.
+Russian cryotexture,тонкошлировая,tonkoshlirovaya,thin-schlieren,CS_SEG,narrower,VTY1974 (10 occurrences),"thickness class VN/TN implied, not defined"
+Russian cryotexture,среднешлировая,sredneshlirovaya,medium-schlieren,CS_SEG,narrower,VTY1974,
+Russian cryotexture,толстошлировая,tolstoshlirovaya,thick-schlieren,CS_SEG,narrower,VTY1974 ('толстошлировой слоистой криотекстуры'),
+Russian cryotexture,неполношлировая,nepolnoshlirovaya,incomplete schlieren (transitional to massive),CS_LATMLEN,lossy,"VTY1974 ('группа криотекстур, переходных от шлировых к массивным')",No exact Shur equivalent.
+Russian cryotexture,ложношлировая,lozhnoshlirovaya,"false (pseudo-) schlieren, in peat",CS_OMX,lossy,VTY1974 (peat: 'ложных шлиров'),
+Russian cryotexture,частослоистая,chastosloistaya,densely layered,CS_LAY,narrower,VTY1974,SJ1998 layer density 'dense' (25-50 %).
+Russian cryotexture,неполнослоистая,nepolnosloistaya,incompletely layered,CS_LEN,lossy,VTY1974,
+Russian cryotexture,сетчато-слоистая,setchato-sloistaya,reticulate-layered,CS_RT|CS_LAY,lossy,VTY1974 (legend item 8 of a figure),
+Russian cryotexture,микросетчатая,mikrosetchataya,micro-reticulate,,no-equivalent,VTY1974,AND2026 has no micro-reticulate type; closest CS_MICRO.
+Russian cryotexture,неполносетчатая,nepolnosetchataya,incomplete reticulate,CS_RT,lossy,VTY1974; SJ1998 p. 995 ('incomplete reticulate structure'); SHUR2010 Fig. 5.18 caption ('reticulate incomplete'),
+Russian cryotexture,гнездовая,gnezdovaya,nest-like (ice in pockets),CS_PRH|CS_BOD,lossy,VTY1974 ('массивная с отдельными гнездами льда'),
+Russian cryotexture,поясковая,poyaskovaya,belt-like,CS_BLT,exact,VTY1974 p. 66 (Katasonov 1954 'прослойки-пояски'); SHUR2010 p. 17 ('belts'),
+Russian cryotexture,скрытопоясковая,skrytopoyaskovaya,latent-belt,CS_SUS,lossy,VTY1974 (Katasonova's name for ataxitic texture of the lower seasonally thawed layer),
+Russian cryotexture,цементная,tsementnaya,cement (ice-cement) texture,CS_NS,exact,VTY1974 ('цементного льдообразования'); GOST25100_2020 3.10 ('лед-цемент'),
+Russian cryotexture,трещинная,treshchinnaya,fissure,,no-equivalent,GOSTR58325 Table Г.2; GOST25100_95 Table Б.32,closest CS_VN; bedrock gap in Shur scheme
+Russian cryotexture,трещинная расширенная,treshchinnaya rasshirennaya,widened fissure,,no-equivalent,GOSTR58325 Table Г.2,cf. FS2010 Fig. 4D 'frost-widened joint'
+Russian cryotexture,трещинно-жильная,treshchinno-zhil'naya,fissure-vein,,no-equivalent,GOSTR58325 Table Г.2,
+Russian cryotexture,пластово-трещинная,plastovo-treshchinnaya,bedding-fissure,,no-equivalent,GOSTR58325 Table Г.2,
+Russian cryotexture,пластовая,plastovaya,bedding (sheet) texture of rock,,no-equivalent,GOST25100_95 Table Б.32,not 'пластовый лед' (tabular massive ice)
+Russian cryotexture,полостная,polostnaya,cavity texture of rock,,no-equivalent,GOST25100_95 Table Б.32,
+Russian ground-ice type,конституционный лед,konstitutsionnyy led,constitutional (intra-ground) ice,GEN_PORE|GEN_SEG|GEN_INTR,broader,GOST25100_95 Table 3; GOST25100_2020 Table 3 ('Льды конституционные (грунтовые)'),"GOST 2020 also lists glacier, infiltration and wedge ice as its subtypes."
+Russian ground-ice type,сегрегационный лед,segregatsionnyy led,segregation ice,GEN_SEG,exact,GOST25100_2020 Table 3; GOST25100_95 Table 3,
+Russian ground-ice type,инъекционный лед,inektsionnyy led,injection ice,GEN_INTR,exact,"GOST25100_2020 Table 3; HAR1988 p. 46 (injection = intrusive, not recommended)",
+Russian ground-ice type,ледниковый лед,lednikovyy led,glacier ice,GEN_BUR_GLAC,lossy,GOST25100_2020 Table 3 (as a subtype of constitutional ice); GOST25100_95 Table 3,GOST 2020 groups it under constitutional ice; HAR1988/COU2019 treat it as buried surface ice.
+Russian ground-ice type,погребенный лед,pogrebennyy led,buried ice,GEN_BUR,exact,GOST25100_95 Table 3 (type 'Погребенные'),
+Russian ground-ice type,наледный лед,nalednyy led,"icing (aufeis, naled) ice",GEN_BUR_ICING,exact,GOST25100_95 Table 3,if buried; modern icing = MAT_WATER_REF
+Russian ground-ice type,речной лед,rechnoy led,river ice,GEN_BUR_RIVER,exact,GOST25100_95 Table 3,if buried
+Russian ground-ice type,озерный лед,ozernyy led,lake ice,GEN_BUR_LAKE,exact,GOST25100_95 Table 3,if buried
+Russian ground-ice type,морской лед,morskoy led,sea ice,GEN_BUR_SEA,exact,GOST25100_95 Table 3,if buried
+Russian ground-ice type,донный лед,donnyy led,bottom (anchor) ice,GEN_BUR,narrower,GOST25100_95 Table 3,no specific Shur/NRC code
+Russian ground-ice type,инфильтрационный (снежный) лед,infil'tratsionnyy (snezhnyy) led,infiltration (snow) ice,GEN_BUR_SNOW,lossy,GOST25100_95 Table 3; GOST25100_2020 Table 3 ('инфильтрационные'),
+Russian ground-ice type,жильный лед,zhil'nyy led,vein ice,GEN_VEIN,exact,GOST25100_95 Table 3; GOST25100_2020 Table 3,
+Russian ground-ice type,повторно-жильный лед,povtorno-zhil'nyy led,repeated-vein ice (ice wedge),GEN_WEDGE,exact,GOST25100_2020 Table 3; GOST25100_95 Table 3 ('повторножильные'),
+Russian ground-ice type,пещерный лед,peshchernyy led,cave ice,GEN_TKCAVE,lossy,GOST25100_95 Table 3 (type 'Пещерно-жильные'),"HAR1988 'ice, cave' (p. 44) is ice in caves of temperate areas; thermokarst-cave ice is narrower."
+Russian ground-ice type,пластовый лед,plastovyy led,tabular (massive) ice,GEN_UNDET,no-equivalent,"STE2010 p. 477 (massive tabular ice >=30 cm, after Vtyurin 1975); FORM_TABULAR","A form, not a genesis: map form to FORM_TABULAR."
+Russian ground-ice type,ледогрунт,ledogrunt,"ice soil (ice with soil, iciness >0.8)",FORM_ICE_SOIL,exact,GOST25100_2020 Tables Б.26-Б.27,maps to the FORM vocabulary
+Russian ground-ice type,лед-цемент,led-tsement,ice cement,GEN_PORE,exact,GOST25100_2020 3.10; HAR1988 p. 48 (synonym of pore ice),
+GOST 25100-2020 iciness class,слабольдистый,slabol'distyy,"slightly icy (rock, i_i  <=0.01)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,льдистый,l'distyy,"icy (rock, i_i >0.01 <=0.05)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,сильнольдистый,sil'nol'distyy,"very icy (rock, i_i >0.05 )",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,нельдистый,nel'distyy,"non-icy (clayey, i_i  <=0.03)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,слабольдистый,slabol'distyy,"slightly icy (clayey, i_i >0.03 <=0.2)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,льдистый,l'distyy,"icy (clayey, i_i >0.2 <=0.4)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,сильнольдистый,sil'nol'distyy,"very icy (clayey, i_i >0.4 <=0.8)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,ледогрунт,ledogrunt,"ice soil (clayey, i_i >0.8 )",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,нельдистый,nel'distyy,"non-icy (clayey, i_tot  <=0.2)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,слабольдистый,slabol'distyy,"slightly icy (clayey, i_tot >0.2 <=0.35)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,льдистый,l'distyy,"icy (clayey, i_tot >0.35 <=0.5)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,сильнольдистый,sil'nol'distyy,"very icy (clayey, i_tot >0.5 <=0.85)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,ледогрунт,ledogrunt,"ice soil (clayey, i_tot >0.85 )",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,нельдистый,nel'distyy,"non-icy (sand, i_tot  <=0.2)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,слабольдистый,slabol'distyy,"slightly icy (sand, i_tot >0.2 <=0.4)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,льдистый,l'distyy,"icy (sand, i_tot >0.4 <=0.6)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,сильнольдистый,sil'nol'distyy,"very icy (sand, i_tot >0.6 <=0.8)",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()
+GOST 25100-2020 iciness class,ледогрунт,ledogrunt,"ice soil (sand, i_tot >0.8 )",,no-equivalent,GOST25100_2020 Tables Б.25-Б.27,class of a measured quantity; use icecontent.gost_iciness_class()

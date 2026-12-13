@@ -1,0 +1,8 @@
+code,published_code,label,grade_range
+CSS_GR,GR,granular,1-3
+CSS_ABK,ABK,angular blocky,1-3
+CSS_SBK,SBK,subangular blocky,1-3
+CSS_LEN,LEN,lenticular,1-3
+CSS_PL,PL,platy,1-3
+CSS_MA,MA,massive (structureless soil),0
+CSS_SGR,SGR,single grain,0

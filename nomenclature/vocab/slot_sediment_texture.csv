@@ -1,0 +1,53 @@
+slot,code,label,definition,source_ref,canonical_unit,family
+sediment_texture,PS_CLAY_F,fine clay,0.0 <= d < 0.0002 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_CLAY_C,coarse clay,0.0002 <= d < 0.002 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_SILT_F,fine silt,0.002 <= d < 0.02 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_SILT_C,coarse silt,0.02 <= d < 0.05 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_SAND_VF,very fine sand,0.05 <= d < 0.1 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_SAND_F,fine sand,0.1 <= d < 0.25 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_SAND_M,medium sand,0.25 <= d < 0.5 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_SAND_C,coarse sand,0.5 <= d < 1.0 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_SAND_VC,very coarse sand,1.0 <= d < 2.0 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_GRAVEL_F,fine gravel,2.0 <= d < 5.0 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_GRAVEL_M,medium gravel,5.0 <= d < 20.0 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_GRAVEL_C,coarse gravel,20.0 <= d < 76.0 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_COBBLE,cobbles,76.0 <= d < 250.0 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_STONE,stones,250.0 <= d < 600.0 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,PS_BOULDER,boulders,d >= 600.0 mm,FB2012 (p. 2-45 (table read as image)),,particle_size_fraction
+sediment_texture,HS_TX_S,sand,silt + 1.5*clay < 15 (% of fine earth <2 mm),AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_LS,loamy sand,silt + 1.5*clay >= 15 and silt + 2*clay < 30 (% of fine earth <2 mm),AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_SL,sandy loam,remaining area after all other rules (AQP default) (% of fine earth <2 mm),AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_L,loam,"7 <= clay < 27, 28 <= silt < 50, sand <= 52 (% of fine earth <2 mm)",AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_SIL,silt loam,"silt >= 50 and clay < 27, excluding silt (% of fine earth <2 mm)",AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_SI,silt,silt >= 80 and clay < 12 (% of fine earth <2 mm),AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_SCL,sandy clay loam,"20 <= clay < 35, silt < 28, sand > 45 (% of fine earth <2 mm)",AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_CL,clay loam,"27 <= clay < 40, 20 < sand <= 45 (% of fine earth <2 mm)",AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_SICL,silty clay loam,"27 <= clay < 40, sand <= 20 (% of fine earth <2 mm)",AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_SC,sandy clay,"clay >= 35, sand > 45 (% of fine earth <2 mm)",AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_SIC,silty clay,"clay >= 40, silt >= 40 (% of fine earth <2 mm)",AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_C,clay,"clay >= 40, sand <= 45, silt < 40 (% of fine earth <2 mm)",AQP; FB2012 (aqp 2.3.2 R/texture.R ssc_to_texcl(); FB2012 p. 2-37 (codes)),,texture_class
+sediment_texture,HS_TX_COS,coarse sand,sand-size criteria not read (UNVERIFIED),FB2012 (p. 2-37),,texture_subclass
+sediment_texture,HS_TX_FS,fine sand,sand-size criteria not read (UNVERIFIED),FB2012 (p. 2-37),,texture_subclass
+sediment_texture,HS_TX_VFS,very fine sand,sand-size criteria not read (UNVERIFIED),FB2012 (p. 2-37),,texture_subclass
+sediment_texture,HS_TX_LCOS,loamy coarse sand,sand-size criteria not read (UNVERIFIED),FB2012 (p. 2-37),,texture_subclass
+sediment_texture,HS_TX_LFS,loamy fine sand,sand-size criteria not read (UNVERIFIED),FB2012 (p. 2-37),,texture_subclass
+sediment_texture,HS_TX_LVFS,loamy very fine sand,sand-size criteria not read (UNVERIFIED),FB2012 (p. 2-37),,texture_subclass
+sediment_texture,HS_TX_COSL,coarse sandy loam,sand-size criteria not read (UNVERIFIED),FB2012 (p. 2-37),,texture_subclass
+sediment_texture,HS_TX_FSL,fine sandy loam,sand-size criteria not read (UNVERIFIED),FB2012 (p. 2-37),,texture_subclass
+sediment_texture,HS_TX_VFSL,very fine sandy loam,sand-size criteria not read (UNVERIFIED),FB2012 (p. 2-37),,texture_subclass
+sediment_texture,HS_ORG,organic soil material,organic carbon >= 17 % by weight (CSSC 1998: about 30 % organic matter; KST 2022 p. 7 uses 12 %),KST2022 (p. 7 ('Mineral and Organic Soil Material'); ch. 3 'Kinds of Organic Soil Materials'),,organic_material
+sediment_texture,HS_ORG_FIBRIC,fibric (peat),fibre content after rubbing >= 3/4 by volume (or >= 2/5 with pale pyrophosphate colour),KST2022 (p. 7 ('Mineral and Organic Soil Material'); ch. 3 'Kinds of Organic Soil Materials'),,organic_material
+sediment_texture,HS_ORG_HEMIC,hemic (mucky peat),intermediate between fibric and sapric,KST2022 (p. 7 ('Mineral and Organic Soil Material'); ch. 3 'Kinds of Organic Soil Materials'),,organic_material
+sediment_texture,HS_ORG_SAPRIC,sapric (muck),fibre content after rubbing < 1/6 by volume,KST2022 (p. 7 ('Mineral and Organic Soil Material'); ch. 3 'Kinds of Organic Soil Materials'),,organic_material
+sediment_texture,HS_MIN,mineral soil material,organic carbon < 17 % by weight (CSSC 1998; KST 2022 p. 7 uses 12 %),KST2022 (p. 7 ('Mineral and Organic Soil Material'); ch. 3 'Kinds of Organic Soil Materials'),,organic_material
+sediment_texture,HS_MIN_ORGRICH,"organic-rich mineral material (field term: 'organic silt', 'peaty silt')",mineral material described as organic-bearing; no KST class - keep measured TOC,PJ1963 (Table II / App. A),,organic_material
+sediment_texture,HS_FAM_GRAVEL,gravel / gravelly sediment,">2 mm fragments dominant; members: HS_RF_LIEU, HS_RF_EX, HS_RF_VX",(this vocabulary) (grouping defined here for field words),,lithology_family
+sediment_texture,HS_FAM_SAND,sand family,"sandy textures; members: HS_TX_S, HS_TX_LS",(this vocabulary) (grouping defined here for field words),,lithology_family
+sediment_texture,HS_FAM_SILT,"silt family (field 'silt', 'sandy silt', 'clayey silt', 'loess(-like)')","silt-dominated textures; members: HS_TX_SI, HS_TX_SIL, HS_TX_SICL",(this vocabulary) (grouping defined here for field words),,lithology_family
+sediment_texture,HS_FAM_LOAM,loam family,"mixed textures; members: HS_TX_L, HS_TX_SL, HS_TX_SCL, HS_TX_CL",(this vocabulary) (grouping defined here for field words),,lithology_family
+sediment_texture,HS_FAM_CLAY,clay family,"clay-dominated textures; members: HS_TX_C, HS_TX_SIC, HS_TX_SC",(this vocabulary) (grouping defined here for field words),,lithology_family
+sediment_texture,HS_FAM_DIAMICTON,diamicton / till,poorly sorted mixture of clay to boulders (no single USDA class); no USDA member,(this vocabulary) (grouping defined here for field words),,lithology_family
+sediment_texture,HS_FAM_PEAT,peat / organic,"organic soil material; members: HS_ORG, HS_ORG_FIBRIC, HS_ORG_HEMIC, HS_ORG_SAPRIC",(this vocabulary) (grouping defined here for field words),,lithology_family
+sediment_texture,HS_FAM_ORGMIN,"organic-mineral mixture (peaty silt, silty peat, 'M+P')",interbedded or mixed mineral and organic material; members: HS_MIN_ORGRICH,(this vocabulary) (grouping defined here for field words),,lithology_family
+sediment_texture,HS_FAM_TEPHRA,tephra / volcanic ash,volcanic ash layer; no USDA member,(this vocabulary) (grouping defined here for field words),,lithology_family
+sediment_texture,HS_FAM_ROCK,bedrock,consolidated rock; no USDA member,(this vocabulary) (grouping defined here for field words),,lithology_family

@@ -1,0 +1,27 @@
+scheme,source_term,source_label,target,relation,ref,notes
+Murton & French 1994 cryostructure,Sl,structureless,CS_NS,broader,MF1994 via FS2010 Fig. 5 / Table 2,FS2010 Table 2: 'ice is not visible ... lacks a cryostructure (termed massive in the Russian literature)'; Fig. 5A: pore ice in sand/gravel. AND2026 cites M&F for 'structureless = VISIBLE pore ice' - contradiction; see REPORT.
+Murton & French 1994 cryostructure,Le,lenticular,CS_LEN,exact,MF1994 via FS2010 Fig. 5 / Table 2,"FS2010 Table 2 / Fig. 5; descriptors inclination, thickness, length, shape, relationship"
+Murton & French 1994 cryostructure,La,layered,CS_LAY,broader,MF1994 via FS2010 Fig. 5 / Table 2,"continuous bands of ice, sediment or both; includes what AND2026 separates as ice belts (CS_BLT)"
+Murton & French 1994 cryostructure,R,regular-reticulate (code as printed in FS2010 Table 2),CS_RRT,exact,MF1994 via FS2010 Fig. 5 / Table 2,"Table 2 prints 'R', Fig. 5A prints 'Rr'"
+Murton & French 1994 cryostructure,Rr,regular reticulate,CS_RRT,exact,MF1994 via FS2010 Fig. 5 / Table 2,FS2010 Fig. 5A
+Murton & French 1994 cryostructure,Ri,irregular reticulate,CS_IRT,exact,MF1994 via FS2010 Fig. 5 / Table 2,FS2010 Fig. 5A; Table 2
+Murton & French 1994 cryostructure,Cr,crustal,CS_CR,exact,MF1994 via FS2010 Fig. 5 / Table 2,ice crust or rim around a rock clast and gravel
+Murton & French 1994 cryostructure,Su,suspended,CS_SUS,exact,MF1994 via FS2010 Fig. 5 / Table 2,'ataxitic' in the Russian transliterated literature
+Murton & French 1994 layered/lenticular descriptor,parallel,parallel,AND2026 Table 6 subtype P (subtype 1),exact,FS2010 Fig. 5B; AND2026 Table 6,
+Murton & French 1994 layered/lenticular descriptor,non-parallel,non-parallel,AND2026 Table 6 subtype N (subtype 1),exact,FS2010 Fig. 5B; AND2026 Table 6,
+Murton & French 1994 layered/lenticular descriptor,planar,planar,AND2026 Table 6 subtype P (subtype 2),exact,FS2010 Fig. 5B; AND2026 Table 6,
+Murton & French 1994 layered/lenticular descriptor,wavy,wavy,AND2026 Table 6 subtype W (subtype 2),exact,FS2010 Fig. 5B; AND2026 Table 6,
+Murton & French 1994 layered/lenticular descriptor,curved,curved,AND2026 Table 6 subtype C (subtype 2),exact,FS2010 Fig. 5B; AND2026 Table 6,
+Murton & French 1994 cryofacies,I,"pure ice (pure ice; VIC 100 %; cryostructures: Le, La)",CS_MA,lossy,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,SPI,"sand-poor ice (sediment-poor ice; VIC >75 to <=100 %; cryostructures: Le, La, Su)",CS_IM,narrower,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,API,aggregate-poor ice (sediment-poor ice; VIC >75 to <=100 %; cryostructures: -),CS_IM,narrower,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,SRI,sand-rich ice (sediment-rich ice; VIC >50 to <=75 %; cryostructures: -),CS_IM,narrower,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,ARI,"aggregate-rich ice (sediment-rich ice; VIC >50 to <=75 %; cryostructures: Le, La, Su)",CS_SUS,lossy,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,IRS,"ice-rich sand (ice-rich sediment; VIC >25 to <=50 %; cryostructures: Sl, Le, La)",CS_SEG,lossy,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,IRM,"ice-rich mud (ice-rich sediment; VIC >25 to <=50 %; cryostructures: Le, La, Rr, Ri, Cr)",CS_SEG,lossy,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,IRD,ice-rich diamicton (ice-rich sediment; VIC >25 to <=50 %; cryostructures: -),CS_SEG,lossy,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,IPM,ice-poor mud (ice-poor sediment; VIC <=25 %; cryostructures: Sl; various),,no-equivalent,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,IPS,ice-poor sand (ice-poor sediment; VIC <=25 %; cryostructures: non-ice sedimentary structures),,no-equivalent,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,IPG,ice-poor gravel (ice-poor sediment; VIC <=25 %; cryostructures: non-ice sedimentary structures),,no-equivalent,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,IPD,ice-poor diamicton (ice-poor sediment; VIC <=25 %; cryostructures: non-ice sedimentary structures),,no-equivalent,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()
+Murton & French 1994 cryofacies,IPP,ice-poor peat (ice-poor sediment; VIC <=25 %; cryostructures: non-ice sedimentary structures),,no-equivalent,MF1994 via FS2010 Table 4,volumetric-ice-content class: also computed by icecontent.mf1994_cryofacies()

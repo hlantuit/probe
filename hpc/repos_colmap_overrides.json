@@ -1,0 +1,1025 @@
+{
+  "_readme": [
+    "Hand-made column mappings: layer 1 of hpc/repos_colmap.py, it wins over the rules and over the cached LLM proposals.",
+    "Key = '<package folder>/<file>[#<sheet>]' as printed in hpc/out/repos_adc_tables.csv ('#*' = every sheet of the workbook).",
+    "Per table: header_row (0-based row of the column names), sub_header_rows (0 = none), data_start, data_end, kind (sample | layer | feature | other),",
+    "ffill {column: true} (carry a block-wise blank feature or date cell down), needs_person (text for the summary), note, and",
+    "columns {header exactly as printed: {role, variable, unit, evidence}}; role is one of repos_colmap.ROLES, variable a code of slot_variable.csv.",
+    "A gravimetric water content is never given a mass basis here: use variable 'water_content_gravimetric' and the evidence ladder decides.",
+    "Audit R5 (2026-10-27): optional keys of a column spec read by hpc/repos_adc.py: 'derivation' (the value is derived: is_derived 1 with this text).",
+    "2026-11-05: optional table key 'sample_material' {code, why, as_given} sets the material of every sample of the table (hpc/repos_adc.py sample_material); optional column key 'lon_convention' ('W' / 'E') states the hemisphere of positive longitudes (hpc/repos_adc.py lon_convention).",
+    "2026-11-05: optional table key 'borehole_summary_layers' {id, alt_id, presence, top, bottom, hole_depth, open_bottom, missing, ice_flags} turns a table of one row per borehole (depth to frozen ground) into one row per stated interval before the layout is read (hpc/repos_adc.py borehole_summary_layers); the new columns are Borehole, Interval_Top_m, Interval_Bottom_m, FrozenStatus, Interval_Description."
+  ],
+  "doi_10.18739_A21V5BG5T/Tbl_Soil_C14_2026.csv": {
+    "note": "Jorgenson / Kanevskiy Alaska soils database 2026: the EML gives the 14C age the unit 'number', which no unit gate accepts for an age, so the 2026 ages were not loaded and the newer-release rule would have dropped the 2024 ones (audit fix 2026-10-16).",
+    "columns": {
+      "Age": {
+        "role": "variable",
+        "variable": "radiocarbon_age",
+        "unit": "yr",
+        "unit_src": "override",
+        "evidence": [
+          "EML attributeDefinition '14C radiocarbon age' (unit 'number'); the same column of the 2024 release (A27P8TG0G tbl_Soil_C14_2024.csv 'Age', unit nominalYear) agrees within 0.5 yr for 414 of 421 shared samples; unit written as 'yr' like the 2023 / 2024 releases"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2260V/Moisure_content_boreholes_CRREL_New_Tunnel_Kanevskiy_Shur.xls#*": {
+    "note": "CRREL permafrost tunnel boreholes (Kanevskiy, Shur 2010 and 2012): the sheet is the borehole. The workbook carries three depth labels that do not agree with each other ('Label (Depth, ft)', 'Label -2 cm' and 'Depth, m'): the position is not loaded until a person has decided which one is the depth below the surface.",
+    "needs_person": "which of 'Label (Depth, ft)', 'Label -2 cm' and 'Depth, m' is the sample depth below the surface (e.g. 0-3 ft = 0-91 cm, but a sample labelled 114-123 cm sits under '0-3 ft', and 'Depth, m' is 0.45 for a sample labelled 75-80 cm); all three stay verbatim in the occurrence",
+    "columns": {
+      "Depth, m": {
+        "role": "extra",
+        "evidence": [
+          "frame unclear: the values do not match the cm label of the same sample"
+        ]
+      },
+      "Label -2\ncm": {
+        "role": "extra",
+        "evidence": [
+          "second depth label of the sample (cm): frame unclear, see needs_person"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A21341/JR-soil_properties.xls#Sheet3": {
+    "note": "Jago River ground-ice data (Kanevskiy, Jorgenson 2015), Sheet3: GMC, VMC and VIC are fractions computed from the row's own masses and volume (GMC = (wet - dry) / dry: 509.5 g wet, 132.22 g dry -> 2.853); the rules left them verbatim because the header gives no unit (audit R5, batch 14, repository_418). EC (uS/cm) of the soil stays verbatim: no variable code for a soil / paste conductivity.",
+    "columns": {
+      "GMC": {
+        "role": "variable",
+        "variable": "water_content_gravimetric",
+        "unit": "g/g",
+        "unit_src": "override",
+        "evidence": [
+          "gravimetric moisture as a fraction of the dry mass: GMC = (wet weight - dry weight) / dry weight of the same row (checked on two rows, see basis_evidence)"
+        ],
+        "pending": "basis",
+        "basis": "dry",
+        "basis_evidence": "the row's own masses: GMC = (wet weight - dry weight) / dry weight (DA1 10-18: (509.5 - 132.22) / 132.22 = 2.853 = GMC; DA2 4-10: (414.12 - 53.86) / 53.86 = 6.689 = GMC)"
+      },
+      "VMC (water)": {
+        "role": "variable",
+        "variable": "water_content_volumetric",
+        "unit": "cm3/cm3",
+        "unit_src": "override",
+        "evidence": [
+          "volumetric moisture as a fraction: VMC = water mass / V (cm3) of the same row (DA1 10-18: 377.28 g / 443.12 cm3 = 0.851)"
+        ]
+      },
+      "VIC (ice)": {
+        "role": "variable",
+        "variable": "ice_content_volumetric",
+        "unit": "cm3/cm3",
+        "unit_src": "override",
+        "evidence": [
+          "volumetric ice content as a fraction, beside VMC (water) of the same sample"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A27M0427G/PFThaw_DB_AO_BGC.csv": {
+    "note": "PFThaw (Mark 2025): 'Year' is the year of the referenced publication (EML attribute definition), not a sampling date: kept verbatim, never a collection date (audit R5, batch 23, repository_374).",
+    "columns": {
+      "Year": {
+        "role": "extra",
+        "evidence": [
+          "EML: Year of referenced publication; the publication year is not the date of sampling"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A27M0427G/PFThaw_DB_Geomorph.csv": {
+    "note": "PFThaw (Mark 2025): 'Year' is the year of the referenced publication (EML attribute definition), not a sampling date: kept verbatim, never a collection date (audit R5, batch 23, repository_374).",
+    "columns": {
+      "Year": {
+        "role": "extra",
+        "evidence": [
+          "EML: Year of referenced publication; the publication year is not the date of sampling"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A27M0427G/PFThaw_DB_Speleo.csv": {
+    "note": "PFThaw (Mark 2025): 'Year' is the year of the referenced publication (EML attribute definition), not a sampling date: kept verbatim, never a collection date (audit R5, batch 23, repository_374).",
+    "columns": {
+      "Year": {
+        "role": "extra",
+        "evidence": [
+          "EML: Year of referenced publication; the publication year is not the date of sampling"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A27M0427G/PFThaw_DB_Thermokarst.csv": {
+    "note": "PFThaw (Mark 2025): 'Year' is the year of the referenced publication (EML attribute definition), not a sampling date: kept verbatim, never a collection date (audit R5, batch 23, repository_374).",
+    "columns": {
+      "Year": {
+        "role": "extra",
+        "evidence": [
+          "EML: Year of referenced publication; the publication year is not the date of sampling"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2T14TQ8P/ENVIRONMENT_Thermokarst.csv": {
+    "note": "Timling 2022 thermokarst plots: 'factors/plot' (BImB1, ERI10, PPWB5) names the plot sampled; 'location' (BI, ER, PP) is the study area. Each plot row is repeated 64 times in the file (exact copies, read once by hpc/repos_adc.py); the plot id is the sample id, so the samples are not labelled 'PP (row)' (audit R5, batch 1/3, repository_302/307).",
+    "columns": {
+      "factors/plot": {
+        "role": "sample",
+        "evidence": [
+          "plot id: one row per plot (PGF x replicate), repeated 64 times as exact copies"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2X921M1C/OrganicMatter.csv": {
+    "note": "Walker et al. Healy eolian sediment (A2X921M1C): 'Age (cal yr BP)' of the OrganicMatter / ParticleSize tables is the geochronR age-depth model age at the sample depth (AgeModels.csv 'Med Age' at the same depth), not a calibrated date of the sample (audit R5, batch 6, repository_393): loaded as age_unspecified, derived.",
+    "columns": {
+      "Age (cal yr BP)": {
+        "role": "variable",
+        "variable": "age_unspecified",
+        "unit": "cal yr BP",
+        "unit_src": "override",
+        "derivation": "age-depth model age (geochronR, AgeModels.csv 'Med Age' at this depth): interpolated by the authors' age model, not a dated sample",
+        "evidence": [
+          "equals AgeModels.csv 'Med Age (yr)' at the sample depth (HLY21-6 15 cm: 603)"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2X921M1C/ParticleSize_general.csv": {
+    "note": "Walker et al. Healy eolian sediment (A2X921M1C): 'Age (cal yr BP)' of the OrganicMatter / ParticleSize tables is the geochronR age-depth model age at the sample depth (AgeModels.csv 'Med Age' at the same depth), not a calibrated date of the sample (audit R5, batch 6, repository_393): loaded as age_unspecified, derived.",
+    "columns": {
+      "Age (cal yr BP)": {
+        "role": "variable",
+        "variable": "age_unspecified",
+        "unit": "cal yr BP",
+        "unit_src": "override",
+        "derivation": "age-depth model age (geochronR, AgeModels.csv 'Med Age' at this depth): interpolated by the authors' age model, not a dated sample",
+        "evidence": [
+          "equals AgeModels.csv 'Med Age (yr)' at the sample depth (HLY21-6 15 cm: 603)"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2VM42Z20/ARCSEES_AirportSite_2015_TBL3.6_T3-T5_SoilsDesc.csv": {
+    "note": "Walker et al. 2015 Prudhoe Bay Airport site (A2VM42Z20): the soil tables name the relevé of each sample ('RELEVE' T3-050-T); the coordinates table TBL3.7 names the same plots in 'LOCATTION' (T3_50t, misspelled header): both are the feature id, so every sample sits at its plot's surveyed point and not at the package box centre (audit R5, batch 14, repository_440).",
+    "columns": {
+      "RELEVE": {
+        "role": "feature",
+        "evidence": [
+          "relevé (permanent plot) of the soil pit: transect - distance - C/T"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2VM42Z20/ARCSEES_AirportSite_2015_TBL3.5_T3-T5_SoilsData.csv": {
+    "note": "Walker et al. 2015 Prudhoe Bay Airport site (A2VM42Z20): the soil tables name the relevé of each sample ('RELEVE' T3-050-T); the coordinates table TBL3.7 names the same plots in 'LOCATTION' (T3_50t, misspelled header): both are the feature id, so every sample sits at its plot's surveyed point and not at the package box centre (audit R5, batch 14, repository_440).",
+    "columns": {
+      "RELEVE NUMBER": {
+        "role": "feature",
+        "evidence": [
+          "relevé (permanent plot) of the soil sample"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2VM42Z20/ARCSEES_AirportSite_2015_TBL3.7_AllCoordinates.csv": {
+    "note": "Walker et al. 2015 Prudhoe Bay Airport site (A2VM42Z20): the soil tables name the relevé of each sample ('RELEVE' T3-050-T); the coordinates table TBL3.7 names the same plots in 'LOCATTION' (T3_50t, misspelled header): both are the feature id, so every sample sits at its plot's surveyed point and not at the package box centre (audit R5, batch 14, repository_440).",
+    "columns": {
+      "LOCATTION": {
+        "role": "feature",
+        "evidence": [
+          "surveyed point id (T3_50t = relevé T3-050-T)"
+        ]
+      },
+      "SITE": {
+        "role": "extra",
+        "evidence": [
+          "transect name, not a point"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2CP5C/20092011_MTJ_Thermokarst_Permafrost_Soil.xlsx#tbl_Soil_Chemistry": {
+    "note": "Jorgenson 2013 MTJ workbook, tbl_Soil_Chemistry: N-tot% and C-tot% are the measured total nitrogen and carbon (read into extra_as_given only before: the rules took 'N-tot' for a note). C-org% = C-tot% - C-inorg%, and C-inorg% is 0.2 on most rows (C-tot - C-org = 0.200 on 72 rows): an assumed carbonate carbon, so C-org% is loaded as derived and C-inorg% stays verbatim (audit R5, batch 24, repository_346).",
+    "columns": {
+      "N-tot%": {
+        "role": "variable",
+        "variable": "total_nitrogen",
+        "unit": "%",
+        "unit_src": "override",
+        "evidence": [
+          "header 'N-tot%': total nitrogen in percent (values 0.03-2.5, beside C-tot%)"
+        ]
+      },
+      "C-tot%": {
+        "role": "variable",
+        "variable": "total_carbon",
+        "unit": "%",
+        "unit_src": "override",
+        "evidence": [
+          "header 'C-tot%': total carbon in percent"
+        ]
+      },
+      "C-org%": {
+        "role": "variable",
+        "variable": "total_organic_carbon",
+        "unit": "%",
+        "unit_src": "override",
+        "derivation": "C-org% = C-tot% - C-inorg% of the same row; C-inorg% is 0.2 on most rows (an assumed carbonate carbon, not a measurement)",
+        "evidence": [
+          "C-tot% - C-org% = 0.200 on 72 rows of the sheet"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A24B2X68B/Holocene_Ice_Wedge_Stable_Water_Isotopes.csv": {
+    "note": "Jones et al. 2025 (ADC A24B2X68B, Bethel / Yukon-Kuskokwim Delta): Holocene ice-wedge stable water isotopes of 13 Alaskan sites (176 samples; 16 from the Bethel boreholes of this study, the rest compiled by the authors). The EML gives the isotope columns the unit 'dimensionless' and the longitudes are printed positive although every site lies in Alaska, in the western hemisphere (Bethel 60.8 161.82 is 161.82 W, inside the package's own bounding box): set by hand 2026-11-05 (E. Makopoulou's list, PI: load the missing datasets). Site coordinates are printed to 0.01 degree, one point per site; the sample name carries the borehole and the depth in cm (kept verbatim).",
+    "kind": "sample",
+    "columns": {
+      "Sample Name": {
+        "role": "sample",
+        "evidence": [
+          "sample name as printed: borehole id and depth interval in cm (e.g. 'BET-10   130-140')"
+        ]
+      },
+      "Site": {
+        "role": "feature",
+        "evidence": [
+          "site name; the table gives one coordinate pair per site, not per borehole"
+        ]
+      },
+      "Lat": {
+        "role": "lat",
+        "evidence": [
+          "EML 'Lat', unit degree"
+        ]
+      },
+      "Long": {
+        "role": "lon",
+        "lon_convention": "W",
+        "evidence": [
+          "EML 'Long', unit degree, printed positive; every site is an Alaskan place (Bethel, Utqiagvik, Prudhoe, Jago, Kaktovik, Point Lay, Creamers Field ...): degrees west"
+        ]
+      },
+      "d18O": {
+        "role": "variable",
+        "variable": "d18o_water",
+        "unit": "permil",
+        "unit_src": "override",
+        "evidence": [
+          "EML gives d18O, d2H and dexcess the unit 'dimensionless', which no unit gate accepts for an isotope ratio",
+          "values -12.6 to -26.8 permil: d18O of ice-wedge ice (VSMOW), as the table name says"
+        ]
+      },
+      "d2H": {
+        "role": "variable",
+        "variable": "d2h_water",
+        "unit": "permil",
+        "unit_src": "override",
+        "evidence": [
+          "EML gives d18O, d2H and dexcess the unit 'dimensionless', which no unit gate accepts for an isotope ratio",
+          "values -101 to -216 permil: dD of ice-wedge ice (VSMOW)"
+        ]
+      },
+      "dexcess": {
+        "role": "variable",
+        "variable": "d_excess",
+        "unit": "permil",
+        "unit_src": "override",
+        "derivation": "deuterium excess as printed by the source (d = dD - 8 d18O)",
+        "evidence": [
+          "EML gives d18O, d2H and dexcess the unit 'dimensionless', which no unit gate accepts for an isotope ratio",
+          "deuterium excess computed by the authors from the two columns of the row"
+        ]
+      },
+      "Period": {
+        "role": "extra",
+        "evidence": [
+          "'Holocene' on every row"
+        ]
+      },
+      "Region": {
+        "role": "extra",
+        "evidence": [
+          "region name"
+        ]
+      }
+    },
+    "sample_material": {
+      "code": "MAT_ICE",
+      "as_given": "Holocene ice wedge (table name 'Holocene_Ice_Wedge_Stable_Water_Isotopes')",
+      "why": "the table holds the stable water isotopes of Holocene ice wedges (file name, EML entity name and the package abstract); without a sample-type column the adapter read the samples as pore water"
+    }
+  },
+  "doi_10.18739_A2XK84S4B/StableIsotopeMixingModel.csv": {
+    "note": "Maio et al. (ADC A2XK84S4B, Cape Espenberg marsh cores), set by hand 2026-11-05 (E. Makopoulou's list, PI: load the missing datasets): 'd15N (Fp)' and 'd15N (Ff)' are the fractions of the authors' two-source mixing model (0-1, Fp + Ff = 1 in the next column), not d15N values; the second 'Conc C (%)' repeats the first one of the same row (C:N block).",
+    "columns": {
+      "d15N (Fp)": {
+        "role": "extra",
+        "evidence": [
+          "mixing-model fraction (between 0 and 1), the 'Fp-Ff=1' column checks Fp + Ff = 1: not a d15N ratio"
+        ]
+      },
+      "d15N (Ff)": {
+        "role": "extra",
+        "evidence": [
+          "mixing-model fraction (between 0 and 1), the 'Fp-Ff=1' column checks Fp + Ff = 1: not a d15N ratio"
+        ]
+      },
+      "Conc C (%) #2": {
+        "role": "extra",
+        "evidence": [
+          "second 'Conc C (%)' column of the C:N block: the same value as 'Conc C (%)' on every row"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2XK84S4B/CarbonAccumulationRate2.csv": {
+    "note": "Maio et al. (ADC A2XK84S4B, Cape Espenberg marsh cores), set by hand 2026-11-05 (E. Makopoulou's list, PI: load the missing datasets): '%C from Density Calculation' is a carbon content computed from dry bulk density (an empirical relation of the authors), not a measurement on the sample: kept verbatim, not loaded as organic carbon.",
+    "columns": {
+      "%C from Density Calculation": {
+        "role": "extra",
+        "evidence": [
+          "header and EML: carbon percent calculated from density, not measured"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2P55DJ80/Bethel_Geotechnical_Reports_Boreholes.csv": {
+    "note": "Wilson & Jones 2024 (ADC A2P55DJ80): one row per borehole of 18 Bethel geotechnical reports (1967-2005), compiled by hand from the reports; permafrost, talik, visible and massive ice presence (0/1; 999 not defined in the EML), depth to the top and bottom of frozen ground ('>' = to the bottom of the hole), hole depth. Set by hand 2026-11-05 (PI: load the report): every row becomes the intervals it states (borehole_summary_layers); locations were georeferenced from the report maps (EML methods).",
+    "kind": "layer",
+    "header_row": 0,
+    "borehole_summary_layers": {
+      "id": "Site_ID",
+      "alt_id": "Borehole_I",
+      "presence": "Permafrost_Presence",
+      "top": "Frozen_Ground_Depth_Top",
+      "bottom": "Frozen_Ground_Depth_Bottom",
+      "hole_depth": "Borehole_Depth_m",
+      "open_bottom": [
+        ">",
+        ".>"
+      ],
+      "ice_flags": {
+        "Visible_Ice_Presence": "visible ice observed in the borehole",
+        "Massive_Ice_Presence": "massive ice in the borehole"
+      },
+      "missing": [
+        "999"
+      ]
+    },
+    "columns": {
+      "FID": {
+        "role": "extra",
+        "evidence": [
+          "row number of the source table"
+        ]
+      },
+      "Site_ID": {
+        "role": "extra",
+        "evidence": [
+          "unique borehole name of the compilation (EML); reused by two reports for 26 ids: the feature label adds Borehole_I there"
+        ]
+      },
+      "Latitude": {
+        "role": "lat",
+        "evidence": [
+          "EML: latitude in decimal degrees, georeferenced from the report map"
+        ]
+      },
+      "Longitude": {
+        "role": "lon",
+        "evidence": [
+          "EML: longitude in decimal degrees (negative = west), georeferenced from the report map"
+        ]
+      },
+      "Agency": {
+        "role": "extra",
+        "evidence": [
+          "agency that published the report"
+        ]
+      },
+      "Report_Nam": {
+        "role": "extra",
+        "evidence": [
+          "report name"
+        ]
+      },
+      "Report_Yea": {
+        "role": "extra",
+        "evidence": [
+          "year of the report"
+        ]
+      },
+      "Project_No": {
+        "role": "extra",
+        "evidence": [
+          "project number of the report"
+        ]
+      },
+      "Drilling_D": {
+        "role": "date",
+        "evidence": [
+          "EML: date the borehole was drilled, formatString MM/DD/YYYY"
+        ]
+      },
+      "Borehole_I": {
+        "role": "extra",
+        "evidence": [
+          "borehole name in the report"
+        ]
+      },
+      "Permafrost_Presence": {
+        "role": "extra",
+        "evidence": [
+          "1 permafrost reported, 0 no permafrost reported (EML); 999 not defined: read by borehole_summary_layers"
+        ]
+      },
+      "Talik_Presence": {
+        "role": "extra",
+        "evidence": [
+          "1 talik present, 0 no talik (EML); no depth given: kept verbatim"
+        ]
+      },
+      "Visible_Ice_Presence": {
+        "role": "extra",
+        "evidence": [
+          "1 visible ice observed in the borehole (EML): in the frozen interval's description"
+        ]
+      },
+      "Massive_Ice_Presence": {
+        "role": "extra",
+        "evidence": [
+          "1 massive ice in the borehole (EML): in the frozen interval's description"
+        ]
+      },
+      "Borehole_Depth_m": {
+        "role": "extra",
+        "evidence": [
+          "total depth of the borehole, m (EML)"
+        ]
+      },
+      "Frozen_Ground_Depth_Top": {
+        "role": "extra",
+        "evidence": [
+          "depth to frozen ground, m (EML): the interval top"
+        ]
+      },
+      "Frozen_Ground_Depth_Bottom": {
+        "role": "extra",
+        "evidence": [
+          "depth to the bottom of frozen ground, m (EML); '>' = the bottom of the hole: the interval bottom"
+        ]
+      },
+      "Borehole": {
+        "role": "feature",
+        "evidence": [
+          "Site_ID (with Borehole_I where the id is used twice), made by borehole_summary_layers"
+        ]
+      },
+      "Interval_Top_m": {
+        "role": "depth_top",
+        "unit": "m",
+        "evidence": [
+          "interval top, m, made by borehole_summary_layers from the row"
+        ]
+      },
+      "Interval_Bottom_m": {
+        "role": "depth_bottom",
+        "unit": "m",
+        "evidence": [
+          "interval bottom, m, made by borehole_summary_layers from the row"
+        ]
+      },
+      "FrozenStatus": {
+        "role": "extra",
+        "evidence": [
+          "F / U / SF made by borehole_summary_layers from Permafrost_Presence and the frozen-ground depths (frozen_of)"
+        ]
+      },
+      "Interval_Description": {
+        "role": "interval_description",
+        "evidence": [
+          "what the row states about the interval, with the cells it comes from"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A2251FM9P/HAND_TRANSCRIPTION_AR_Fire_Borehole_Logs_Table_S1_2010.csv": {
+    "note": "Hand transcription (2026-11-07) of Table S1 (September 2010 boreholes AL1-DOT, AL2-DOT, AL2-1 to AL2-6; pages 15-16) of the package's PDF 'AR_Fire_Permafrost_Borehole_Logs_and_Notes.pdf': its cells hold several depths and values, which no table reader splits, so the rows were transcribed from the rendered pages and checked cell by cell against the PDF's text layer (every value, depth and coordinate matches). One row per cryostratigraphic unit, or per sample of the unit (the unit repeated), as the authors' own CSV tables of ADC A2H12V928 are laid out. Values, depths and coordinates as printed; dates written as ISO. File: hpc/data/hand_transcriptions/doi_10.18739_A2251FM9P/ (README.md). Requested in E. Makopoulou's review (2026-11-05); PI 2026-11-07: transcribe now. Table S2 of the same PDF is not transcribed: the authors publish it as CSV in ADC A2H12V928.",
+    "kind": "sample",
+    "columns": {
+      "Borehole": {
+        "role": "feature",
+        "evidence": [
+          "borehole name as printed in the log table"
+        ]
+      },
+      "Type of drilling": {
+        "role": "extra",
+        "evidence": [
+          "drilling device as printed (Kovacs, SIPRE)"
+        ]
+      },
+      "Date": {
+        "role": "date",
+        "evidence": [
+          "drilling date; printed M/D/YY, written as ISO by the transcription"
+        ]
+      },
+      "Latitude": {
+        "role": "lat",
+        "evidence": [
+          "latitude as printed in the log table (WGS 84)"
+        ]
+      },
+      "Longitude": {
+        "role": "lon",
+        "evidence": [
+          "longitude as printed in the log table (negative = west)"
+        ]
+      },
+      "Unit Depth, cm": {
+        "role": "interval_depth",
+        "unit": "cm",
+        "evidence": [
+          "depth range of the cryostratigraphic unit, cm (column 'Depth, cm' of the log)"
+        ]
+      },
+      "Cryostratigraphic units": {
+        "role": "interval_label",
+        "evidence": [
+          "cryostratigraphic unit and soil as printed (ALU unfrozen active layer, ALF frozen active layer, UF unfrozen soil / talik, TL transient layer, IL intermediate layer, SP / QSP / PSP syngenetic / quasi- / para-syngenetic permafrost, PF permafrost, IW ice wedge: abbreviations of the PDF)"
+        ]
+      },
+      "Sample depth, cm": {
+        "role": "depth",
+        "unit": "cm",
+        "evidence": [
+          "depth range of the sample, cm"
+        ]
+      },
+      "GMC, %": {
+        "role": "variable",
+        "variable": "water_content_gravimetric_dry",
+        "unit": "%",
+        "evidence": [
+          "GMC - gravimetric moisture content, % wt (abbreviations of the PDF)",
+          "per dry mass: the column holds values far above 100 % (to 937 % at Bethel, 323 % at Anaktuvuk), impossible on a wet-mass basis; the authors' protocol (Shur et al., 2021) computes it from the frozen and oven-dried masses"
+        ]
+      },
+      "VMC, %": {
+        "role": "variable",
+        "variable": "water_content_volumetric",
+        "unit": "%",
+        "evidence": [
+          "VMC - volumetric moisture content, % vol (abbreviations of the PDF)"
+        ]
+      },
+      "EIC, %": {
+        "role": "variable",
+        "variable": "excess_ice_content",
+        "unit": "%",
+        "evidence": [
+          "EIC - excess-ice content, % vol (abbreviations of the PDF)"
+        ]
+      },
+      "Notes": {
+        "role": "extra",
+        "evidence": [
+          "notes column of the log, as printed"
+        ]
+      },
+      "PDF page": {
+        "role": "extra",
+        "evidence": [
+          "page of the PDF that prints the row (transcription provenance)"
+        ]
+      }
+    }
+  },
+  "doi_10.18739_A24B2X68B/HAND_TRANSCRIPTION_Bethel_Borehole_Logs_Table_1_2023_2024.csv": {
+    "note": "Hand transcription (2026-11-07) of Table 1 (Bethel boreholes of May 2023, June 2024 and September-October 2024; pages 1-6) of the package's PDF 'Bethel_Borehole_Logs_2023_2024.pdf': its cells hold several depths and values, which no table reader splits, so the rows were transcribed from the rendered pages and checked cell by cell against the PDF's text layer (every value, depth and coordinate matches). One row per cryostratigraphic unit, or per sample of the unit (the unit repeated), as the authors' own CSV tables of ADC A2H12V928 are laid out. Values, depths and coordinates as printed; dates written as ISO. File: hpc/data/hand_transcriptions/doi_10.18739_A24B2X68B/ (README.md). Requested in E. Makopoulou's review (2026-11-05); PI 2026-11-07: transcribe now. The borehole coordinates of this table also place the radiocarbon ages of Bethel_Radiocarbon_Dating_Results.csv (same borehole names).",
+    "kind": "sample",
+    "columns": {
+      "Borehole": {
+        "role": "feature",
+        "evidence": [
+          "borehole name as printed in the log table"
+        ]
+      },
+      "Type of drilling": {
+        "role": "extra",
+        "evidence": [
+          "drilling device as printed (Kovacs, SIPRE)"
+        ]
+      },
+      "Date": {
+        "role": "date",
+        "evidence": [
+          "drilling date; printed M/D/YY, written as ISO by the transcription"
+        ]
+      },
+      "Latitude": {
+        "role": "lat",
+        "evidence": [
+          "latitude as printed in the log table (WGS 84)"
+        ]
+      },
+      "Longitude": {
+        "role": "lon",
+        "evidence": [
+          "longitude as printed in the log table (negative = west)"
+        ]
+      },
+      "Unit Depth, cm": {
+        "role": "interval_depth",
+        "unit": "cm",
+        "evidence": [
+          "depth range of the cryostratigraphic unit, cm (column 'Depth, cm' of the log)"
+        ]
+      },
+      "Cryostratigraphic units": {
+        "role": "interval_label",
+        "evidence": [
+          "cryostratigraphic unit and soil as printed (ALU unfrozen active layer, ALF frozen active layer, UF unfrozen soil / talik, TL transient layer, IL intermediate layer, SP / QSP / PSP syngenetic / quasi- / para-syngenetic permafrost, PF permafrost, IW ice wedge: abbreviations of the PDF)"
+        ]
+      },
+      "Sample depth, cm": {
+        "role": "depth",
+        "unit": "cm",
+        "evidence": [
+          "depth range of the sample, cm"
+        ]
+      },
+      "GMC, %": {
+        "role": "variable",
+        "variable": "water_content_gravimetric_dry",
+        "unit": "%",
+        "evidence": [
+          "GMC - gravimetric moisture content, % wt (abbreviations of the PDF)",
+          "per dry mass: the column holds values far above 100 % (to 937 % at Bethel, 323 % at Anaktuvuk), impossible on a wet-mass basis; the authors' protocol (Shur et al., 2021) computes it from the frozen and oven-dried masses"
+        ]
+      },
+      "VMC, %": {
+        "role": "variable",
+        "variable": "water_content_volumetric",
+        "unit": "%",
+        "evidence": [
+          "VMC - volumetric moisture content, % vol (abbreviations of the PDF)"
+        ]
+      },
+      "EIC, %": {
+        "role": "variable",
+        "variable": "excess_ice_content",
+        "unit": "%",
+        "evidence": [
+          "EIC - excess-ice content, % vol (abbreviations of the PDF)"
+        ]
+      },
+      "Notes": {
+        "role": "extra",
+        "evidence": [
+          "notes column of the log, as printed"
+        ]
+      },
+      "PDF page": {
+        "role": "extra",
+        "evidence": [
+          "page of the PDF that prints the row (transcription provenance)"
+        ]
+      }
+    }
+  },
+  "doi_10.3334_ORNLDAAC_1759/NSlope_soil_physical_properties.csv": {
+    "note": "Bakian-Dogaheh et al. 2020 (ORNL DAAC 1759; a CUSP source, PI 2026-11-06/07): 102 samples from 8 soil pits of 5 North Slope sites, surface to the permafrost table, August 2018; downloaded by the PI (Earthdata login), column meanings from the user guide (Table 2) and Data_Descriptions_with_Equations.pdf. -9999 = missing.",
+    "kind": "sample",
+    "columns": {
+      "soil_pit_number": {
+        "role": "feature",
+        "evidence": [
+          "soil pit number with the site abbreviation (FB Franklin Bluffs, SGW Sagwon, HV Happy Valley, ICC Ice Cut, IMN Imnavait Creek)"
+        ]
+      },
+      "pit_sample_id": {
+        "role": "sample",
+        "evidence": [
+          "sample id; two adjacent samples per depth (a, b)"
+        ]
+      },
+      "sample_date": {
+        "role": "date",
+        "evidence": [
+          "date the samples were collected, YYYY-MM-DD"
+        ]
+      },
+      "latitude": {
+        "role": "lat",
+        "evidence": [
+          "latitude of the site, decimal degrees"
+        ]
+      },
+      "longitude": {
+        "role": "lon",
+        "evidence": [
+          "longitude of the site, decimal degrees"
+        ]
+      },
+      "min_depth": {
+        "role": "depth_top",
+        "unit": "cm",
+        "evidence": [
+          "minimum sampling depth, cm (user guide Table 2)"
+        ]
+      },
+      "max_depth": {
+        "role": "depth_bottom",
+        "unit": "cm",
+        "evidence": [
+          "maximum sampling depth, cm (user guide Table 2)"
+        ]
+      },
+      "field_wet_mass": {
+        "role": "extra",
+        "evidence": [
+          "wet mass of the sample in the field, g (-9999 = missing)"
+        ]
+      },
+      "dry_mass": {
+        "role": "extra",
+        "evidence": [
+          "mass after 48 h oven-drying at 65 C, g"
+        ]
+      },
+      "moisture_mass": {
+        "role": "extra",
+        "evidence": [
+          "wet minus dry mass, g"
+        ]
+      },
+      "sample_volume": {
+        "role": "extra",
+        "evidence": [
+          "volume of the sampling container, cm3"
+        ]
+      },
+      "sample_volumetric_water_content": {
+        "role": "variable",
+        "variable": "water_content_volumetric",
+        "unit": "cm3/cm3",
+        "evidence": [
+          "volumetric water content of the soil sample, cm3/cm3 = moisture mass x 1 g/cm3 / volume (Data_Descriptions_with_Equations.pdf)"
+        ]
+      },
+      "field_bulk_density": {
+        "role": "variable",
+        "variable": "dry_bulk_density",
+        "unit": "g/cm3",
+        "evidence": [
+          "bulk density in the field, g/cm3 = oven-dry mass / container volume (Data_Descriptions_with_Equations.pdf): dry bulk density"
+        ]
+      },
+      "porosity": {
+        "role": "variable",
+        "variable": "porosity",
+        "unit": "cm3/cm3",
+        "evidence": [
+          "porosity of the soil sample, cm3/cm3 (user guide Table 2)"
+        ]
+      },
+      "saturation_water_fraction": {
+        "role": "extra",
+        "evidence": [
+          "fraction of saturation of the sample"
+        ]
+      },
+      "coarse_root_biomass_fraction": {
+        "role": "extra",
+        "evidence": [
+          "gravimetric fraction > 2 mm of the dry sample (coarse roots), %"
+        ]
+      },
+      "fine_organic_mineral_fraction": {
+        "role": "extra",
+        "evidence": [
+          "gravimetric fraction 0.15-2 mm of the dry sample, %"
+        ]
+      },
+      "soil_fraction": {
+        "role": "extra",
+        "evidence": [
+          "gravimetric fraction < 0.15 mm of the dry sample, %"
+        ]
+      },
+      "soil_organic_matter_fraction": {
+        "role": "variable",
+        "variable": "loss_on_ignition",
+        "unit": "%",
+        "evidence": [
+          "'Soil organic matter content, loss on ignition over the samples < 2mm', g/g (%) (user guide Table 2)"
+        ]
+      },
+      "total_organic_matter_fraction": {
+        "role": "extra",
+        "evidence": [
+          "total organic matter content of the whole sample, g/g (%); the guide gives no method: kept verbatim"
+        ]
+      },
+      "gravel": {
+        "role": "variable",
+        "variable": "gravel_fraction",
+        "unit": "%",
+        "evidence": [
+          "gravel fraction (> 2 mm), g/g (%)"
+        ]
+      },
+      "sand": {
+        "role": "variable",
+        "variable": "sand_fraction",
+        "unit": "%",
+        "evidence": [
+          "sand fraction, hydrometer method, g/g (%)"
+        ]
+      },
+      "silt": {
+        "role": "variable",
+        "variable": "silt_fraction",
+        "unit": "%",
+        "evidence": [
+          "silt fraction, hydrometer method, g/g (%)"
+        ]
+      },
+      "clay": {
+        "role": "variable",
+        "variable": "clay_fraction",
+        "unit": "%",
+        "evidence": [
+          "clay fraction, hydrometer method, g/g (%)"
+        ]
+      },
+      "soil_type": {
+        "role": "extra",
+        "evidence": [
+          "texture class of the mineral soil"
+        ]
+      }
+    }
+  },
+  "doi_10.5066_F7610Z7J/Ebel2018_samples_joined_by_PROBE.csv": {
+    "note": "Ebel 2018 (USGS ScienceBase doi:10.5066/F7610Z7J; a CUSP source, PI 2026-11-07): 52 samples of 6-cm cores and 4 of 13-cm cores at 13 interior-Alaska sites, 2016. The release's tables joined by code (hpc/data/external_packages/stage_ebel_2026-11-07.py; files as downloaded in _as_downloaded/): no value changed; coordinates converted from UTM. NB the four 'WF Dall UB' dry bulk densities (1.2, 1.78, 1.82, 1.66) repeat those of 'Wtwin UB' in the same order while their LOI differ: probably a copy slip of the source.",
+    "kind": "sample",
+    "columns": {
+      "Site": {
+        "role": "feature",
+        "evidence": [
+          "site abbreviation of Table 1 (the sample abbreviation without its replicate number)"
+        ]
+      },
+      "Site name": {
+        "role": "extra",
+        "evidence": [
+          "site name of Table 1"
+        ]
+      },
+      "Sample": {
+        "role": "sample",
+        "evidence": [
+          "sample abbreviation of SoilProperties.csv / ABoVE_PSA.csv"
+        ]
+      },
+      "Core": {
+        "role": "extra",
+        "evidence": [
+          "6-cm cores (N = 4 per site) or 13-cm cores (N = 1), Table 1"
+        ]
+      },
+      "Depth range (cm)": {
+        "role": "depth",
+        "unit": "cm",
+        "evidence": [
+          "'Depth range of sample (cm)' as printed ('12--22')"
+        ]
+      },
+      "Latitude": {
+        "role": "lat",
+        "evidence": [
+          "computed by PROBE from the site's UTM easting / northing (WGS 84 zone 6N, W. Fork Dall 5N; Table 1)"
+        ]
+      },
+      "Longitude": {
+        "role": "lon",
+        "evidence": [
+          "computed by PROBE from the site's UTM easting / northing (WGS 84 zone 6N, W. Fork Dall 5N; Table 1)"
+        ]
+      },
+      "UTM zone": {
+        "role": "extra",
+        "evidence": [
+          "UTM zone stated in the note of Table 1"
+        ]
+      },
+      "Easting (m)": {
+        "role": "extra",
+        "evidence": [
+          "UTM easting as printed"
+        ]
+      },
+      "Northing (m)": {
+        "role": "extra",
+        "evidence": [
+          "UTM northing as printed"
+        ]
+      },
+      "Date sampled": {
+        "role": "date",
+        "evidence": [
+          "'Date sampled (2016)' of Table 1, written as ISO"
+        ]
+      },
+      "Wildfire condition": {
+        "role": "extra",
+        "evidence": [
+          "burned / unburned (Table 1)"
+        ]
+      },
+      "Organic layer thickness (cm)": {
+        "role": "extra",
+        "evidence": [
+          "Table 1"
+        ]
+      },
+      "Active layer thickness (cm)": {
+        "role": "extra",
+        "evidence": [
+          "Table 1"
+        ]
+      },
+      "Dry bulk density (g/cm3)": {
+        "role": "variable",
+        "variable": "dry_bulk_density",
+        "unit": "g/cm3",
+        "evidence": [
+          "'Dry bulk density (grams per cubic cm)'"
+        ]
+      },
+      "Loss on ignition (%)": {
+        "role": "variable",
+        "variable": "loss_on_ignition",
+        "unit": "%",
+        "evidence": [
+          "'Loss on ignition (percentage mass lost)'"
+        ]
+      },
+      "Saturated volumetric water content (cm3/cm3)": {
+        "role": "extra",
+        "evidence": [
+          "saturated volumetric soil water content, cm3/cm3: a hydraulic property, not the field water content"
+        ]
+      },
+      "Saturated hydraulic conductivity": {
+        "role": "extra",
+        "evidence": [
+          "field-saturated (6-cm cores, m/s) or laboratory saturated (13-cm cores, cm/s) hydraulic conductivity, with its unit"
+        ]
+      },
+      "Hydraulic conductivity method": {
+        "role": "extra",
+        "evidence": [
+          "constant / falling head (13-cm cores)"
+        ]
+      },
+      "Sand (%)": {
+        "role": "variable",
+        "variable": "sand_fraction",
+        "unit": "%",
+        "evidence": [
+          "ABoVE_PSA.csv 'Sand (%)'"
+        ]
+      },
+      "Silt (%)": {
+        "role": "variable",
+        "variable": "silt_fraction",
+        "unit": "%",
+        "evidence": [
+          "ABoVE_PSA.csv 'Silt (%)'"
+        ]
+      },
+      "Clay (%)": {
+        "role": "variable",
+        "variable": "clay_fraction",
+        "unit": "%",
+        "evidence": [
+          "ABoVE_PSA.csv 'Clay (%)'"
+        ]
+      },
+      "Source file": {
+        "role": "extra",
+        "evidence": [
+          "file of the release the row's values come from"
+        ]
+      }
+    }
+  }
+}

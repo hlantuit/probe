@@ -1,0 +1,98 @@
+usda_code,wrb_code,relation,notes,source,level,basis
+O,H,lossy,"USDA O spans saturated and unsaturated organic layers; WRB H = saturated >30 consecutive days or drained (also organic limnic). Choose H vs O from saturation. Organic threshold differs: KST >=12% OC, WRB >=20% SOC, so some USDA O are WRB mineral (Ah).",KST2022 ch.18 p.377; KST2022 p.7; WRB2022 Annex 3 Table 10.1 p.225; WRB2022 p.91,horizon_symbol,definition_comparison
+O,O,lossy,"WRB O = organic horizon saturated <=30 consecutive days and not drained. WRB excludes loose litter with >90% recognizable tissue; KST excludes only fresh/undecomposed litter (p.7), so slightly decomposed litter can be USDA Oi but WRB litter.",KST2022 ch.18 p.377; KST2022 p.7; WRB2022 Annex 3 p.224-225,horizon_symbol,definition_comparison
+L,Hλ,lossy,"WRB has no L master; organic limnic layers are H (Table 10.1) and λ marks limnic deposition (H, A, C).","KST2022 ch.18 p.377; WRB2022 Annex 3 p.225, p.228",horizon_symbol,definition_comparison
+L,Cλ,lossy,Mineral limnic material (e.g. marl) would be C with λ in WRB.,KST2022 ch.18 p.377; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+V,,no-equivalent,No WRB master or suffix for vesicular horizons (vesicular pores enter WRB via yermic properties).,KST2022 ch.18 p.377; WRB2022 3.2.17 p.83-84,horizon_symbol,definition_comparison
+A,A,narrower,WRB A requires organic matter modified in situ; USDA also calls weakly humic arid surface horizons A. WRB normally adds h (Ah); USDA does not use Ah.,KST2022 ch.18 p.377-378; WRB2022 Annex 3 p.225,horizon_symbol,definition_comparison
+E,E,broader,WRB E also covers loss of organic matter and Mn.,KST2022 ch.18 p.378; WRB2022 Annex 3 p.225,horizon_symbol,definition_comparison
+B,B,lossy,Overlapping lists of pedogenic processes; USDA admits B below V or O.,KST2022 ch.18 p.378; WRB2022 Annex 3 p.225,horizon_symbol,definition_comparison
+C,C,lossy,Different coherence criteria; USDA Cr (soft bedrock) falls in WRB C (Ce if saprolite).,KST2022 ch.18 p.378; WRB2022 Annex 3 p.225,horizon_symbol,definition_comparison
+R,R,lossy,USDA: strongly coherent+; WRB: no slaking in 24 h and fractures <10% by volume.,KST2022 ch.18 p.378-379; WRB2022 Annex 3 p.225,horizon_symbol,definition_comparison
+M,Ru,lossy,WRB has no M; consolidated artefact layers are R with u.,"KST2022 ch.18 p.379; WRB2022 Annex 3 p.225, p.227",horizon_symbol,definition_comparison
+W,W,lossy,"USDA W = water within/beneath the soil, never above it; WRB W = permanent water above the soil surface or between layers, may be seasonally frozen; WRB W takes no suffix.","KST2022 ch.18 p.379; WRB2022 Annex 3 p.225, p.228",horizon_symbol,definition_comparison
+Wf,I,lossy,WRB I needs >=75% ice by volume (no thickness); USDA Wf has no ice threshold. 'Wf' is not a valid WRB designation (W takes no suffix).,"KST2022 ch.18 p.379; WRB2022 Annex 3 p.225, p.228",horizon_symbol,definition_comparison
+AB,AhBw,lossy,USDA writes suffixes after the letter pair (BCg); WRB writes each master with its own suffixes. Not mechanically convertible without the horizon description.,KST2022 ch.18 p.379; WRB2022 Annex 3 p.229,horizon_symbol,definition_comparison
+OA,,no-equivalent,"WRB: H, O, I and R combine only with a slash, so OA is not a valid WRB designation (nearest: O/A, or separate layers).",KST2022 ch.18 p.384; WRB2022 Annex 3 p.229,horizon_symbol,definition_comparison
+B/C,B/C,exact,"Same slash convention, dominant (greater-volume) part first.",KST2022 ch.18 p.379; WRB2022 Annex 3 p.229,horizon_symbol,definition_comparison
+2,2,lossy,USDA numbers discontinuities only in mineral material; WRB numbers strata incl. organic (2Heb) but not I or W.,KST2022 ch.18 p.382-383; WRB2022 Annex 3 p.229,horizon_symbol,definition_comparison
+′,,no-equivalent,WRB has no prime; repeated designations get continued trailing figures.,KST2022 ch.18 p.383; WRB2022 Annex 3 p.229,horizon_symbol,definition_comparison
+^,τ,lossy,USDA caret prefix = horizon formed in human-transported material; WRB τ suffix = human-transported natural material (artefacts -> u).,KST2022 ch.18 p.383-384; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+a,a,narrower,Near-exact: USDA rubbed fiber <17%; WRB <=1/6 (16.7%) recognizable dead plant tissue.,KST2022 ch.18 p.379; WRB2022 Annex 3 p.226,horizon_symbol,definition_comparison
+b,b,exact,"Same concept (buried genetic horizon). Note FAO 2006 forbids b in cryoturbated soils; cryoturbated organic bodies are jj (USDA) / @ (WRB), not b. FAO 2006 forbids @ with b (p.75); WRB writes @b and fb (p.229).","KST2022 ch.18 p.379; WRB2022 Annex 3 p.226, p.229; FAO2006 p.71, p.75",horizon_symbol,definition_comparison
+c,c,lossy,"WRB c only after k, q, v or y; USDA c excludes those substances (Fe/Mn/Al/Ti concretions).",KST2022 ch.18 p.379; WRB2022 Annex 3 p.226,horizon_symbol,definition_comparison
+co,,no-equivalent,No WRB suffix; express as Hλ (organic limnic).,"KST2022 ch.18 p.379; WRB2022 Annex 3 p.225, p.228",horizon_symbol,definition_comparison
+d,δ,exact,"Both = dense, root-restrictive, not cemented. FALSE FRIEND: WRB d = drained.","KST2022 ch.18 p.379; WRB2022 Annex 3 p.226, p.228",horizon_symbol,definition_comparison
+di,,no-equivalent,No WRB suffix; express as Hλ/Cλ.,KST2022 ch.18 p.379; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+e,e,broader,USDA 17 to <40% rubbed fiber lies inside WRB >1/6 to <=2/3. On C horizons WRB e means saprolite.,KST2022 ch.18 p.380; WRB2022 Annex 3 p.226,horizon_symbol,definition_comparison
+f,f,broader,USDA f = permanent ice only; WRB f = permafrost incl. dry permafrost (Field Guide code T).,KST2022 ch.18 p.380; WRB2022 Annex 3 p.226; WRB2022 p.208,horizon_symbol,definition_comparison
+ff,f,broader,WRB has no separate dry-permafrost suffix; record Field Guide Table 8.82 code T to keep the distinction.,KST2022 ch.18 p.380; WRB2022 Annex 3 p.226; WRB2022 p.208,horizon_symbol,definition_comparison
+g,r,lossy,USDA g = strong gleying (reduced/removed Fe). WRB r = strong reduction; WRB l = capillary (groundwater) pattern. FALSE FRIEND: WRB g = stagnic pattern.,KST2022 ch.18 p.380; WRB2022 Annex 3 p.226-227,horizon_symbol,definition_comparison
+g,l,lossy,Use l when the gleying is a groundwater/capillary-fringe pattern (oxides on aggregate surfaces).,KST2022 ch.18 p.380; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+h,h,broader,USDA h only illuvial in B; WRB h also in A (in situ) and C (parent material).,KST2022 ch.18 p.380; WRB2022 Annex 3 p.226,horizon_symbol,definition_comparison
+i,i,narrower,USDA >=40% rubbed fiber vs WRB >2/3: USDA Oi with 40-67% fibre is WRB Oe/He. On B horizons WRB i means slickensides.,KST2022 ch.18 p.380; WRB2022 Annex 3 p.226,horizon_symbol,definition_comparison
+j,j,broader,WRB j = jarosite and/or schwertmannite.,KST2022 ch.18 p.380; WRB2022 Annex 3 p.226,horizon_symbol,definition_comparison
+jj,@,broader,"WRB @ = cryogenic alteration (also ice lenses, ice wedges, coarse/fine separation, cracks). FAO 2006 @ = cryoturbation (~ jj).",KST2022 ch.18 p.380; WRB2022 Annex 3 p.228; WRB2022 p.208; FAO2006 p.74-75,horizon_symbol,definition_comparison
+k,k,lossy,USDA: visible pedogenic carbonate <50%; WRB: visible when moist and/or CaCO3 equivalent >=5% above underlying layer.,KST2022 ch.18 p.380; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+kk,k,broader,No WRB engulfment suffix.,KST2022 ch.18 p.380; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+m,m,lossy,USDA >=90% cemented; WRB >=50% at least moderately cemented and only after the agent suffix. USDA explicitly excludes ice-cemented permafrost.,KST2022 ch.18 p.380; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+ma,,no-equivalent,No WRB suffix; express as Cλ (mineral limnic).,KST2022 ch.18 p.380; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+n,n,lossy,WRB threshold ESP >=6%; USDA gives none.,KST2022 ch.18 p.380; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+o,o,narrower,WRB: large amounts in strongly weathered horizons only.,KST2022 ch.18 p.381; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+p,p,narrower,USDA p includes pasturing/mechanical disturbance; WRB p = cultivation.,KST2022 ch.18 p.381; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+q,q,exact,Secondary silica accumulation.,KST2022 ch.18 p.381; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+r,e,lossy,"USDA Cr (soft/weathered bedrock) ~ WRB Ce (saprolite) or plain C. FALSE FRIEND: WRB/FAO r = strong reduction, so 'Cr' means opposite things.",KST2022 ch.18 p.381; WRB2022 Annex 3 p.226-227,horizon_symbol,definition_comparison
+s,s,lossy,"USDA s = organo-metal complexes (value/chroma >3); WRB s = Fe/Mn oxides and/or Al by vertical illuviation (B, C).",KST2022 ch.18 p.381; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+se,,no-equivalent,No WRB suffix for sulfides (WRB uses the Sulfidic qualifier).,KST2022 ch.18 p.381; WRB2022 Annex 3 p.226-228,horizon_symbol,definition_comparison
+ss,i,broader,WRB i on B = slickensides and/or wedge-shaped aggregates.,KST2022 ch.18 p.381; WRB2022 Annex 3 p.226,horizon_symbol,definition_comparison
+t,t,exact,Illuvial clay accumulation.,KST2022 ch.18 p.381; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+u,u,exact,Artefacts.,KST2022 ch.18 p.381; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+v,v,exact,Plinthite.,KST2022 ch.18 p.381; WRB2022 Annex 3 p.227,horizon_symbol,definition_comparison
+w,w,lossy,"WRB allows w combined with weakly expressed g, h, k, l, o, q, s, t, v, y (e.g. Bwt); USDA keeps w apart.",KST2022 ch.18 p.381-382; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+x,x,exact,Fragipan/fragic character.,KST2022 ch.18 p.381; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+y,y,broader,WRB y has no separate gypsum-dominance symbol.,KST2022 ch.18 p.381; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+yy,y,broader,No WRB yy.,KST2022 ch.18 p.382; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+z,z,broader,WRB z = presence (not accumulation) of readily soluble salts.,KST2022 ch.18 p.382; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+@,,no-equivalent,'@' is not a USDA symbol (absent from KST 2022 and Field Book v3.0). In legacy FAO 2006 data @ = cryoturbation (~ jj); in WRB 2022 @ = cryogenic alteration. Resolve by the scheme/version of the source description.,KST2022 ch.18 pp.377-384; FB2012; FAO2006 p.74-75; WRB2022 Annex 3 p.228,horizon_symbol,definition_comparison
+organic soil materials,organic material,narrower,KST >=12% OC; WRB >=20% SOC.,KST2022 p.7; WRB2022 p.91,diagnostic,definition_comparison
+fibric soil materials,Fibric,lossy,KST >=3/4 fibres (or >=2/5 + pyrophosphate test); WRB >2/3 recognizable tissue; thickness rules differ.,KST2022 p.40; WRB2022 p.134,diagnostic,definition_comparison
+hemic soil materials,Hemic,lossy,Intermediate class; boundaries follow the fibric/sapric definitions of each scheme.,KST2022 p.40; WRB2022 p.136,diagnostic,definition_comparison
+sapric soil materials,Sapric,broader,Near-exact: KST <1/6 fibre; WRB <=1/6 recognizable tissue.,KST2022 p.40; WRB2022 p.146,diagnostic,definition_comparison
+histic epipedon,histic horizon,lossy,"KST >=20 cm, saturation >=30 days CUMULATIVE; WRB >=10 cm, >=30 CONSECUTIVE days.",KST2022 p.14; WRB2022 p.48,diagnostic,definition_comparison
+permafrost,cryic horizon,narrower,Cryic horizon is a soil horizon >=5 cm (not in continuous rock); permafrost is a thermal condition in any material.,KST2022 p.46-47; WRB2022 p.42; GAL2024 p.6,diagnostic,definition_comparison
+gelic materials,cryogenic alteration,lossy,"Gelic materials = soil material with cryoturbation and/or ice segregation; WRB lists features (also frost heave, thermal cracking, patterned ground).",KST2022 p.44; WRB2022 p.98,diagnostic,definition_comparison
+cryoturbation,@,broader,WRB @ (cryogenic alteration) includes cryoturbation and more.,KST2022 p.43; WRB2022 p.228,diagnostic,definition_comparison
+glacic layer,Glacic,broader,"Same 30 cm / 75% thresholds, but WRB counts all ice by volume (KST: visible ice) and the qualifier requires a start <=100 cm.",KST2022 p.44; WRB2022 p.135,diagnostic,definition_comparison
+glacic layer,I,broader,"WRB I: >=75% ice, no thickness minimum.",KST2022 p.44; WRB2022 p.225,diagnostic,definition_comparison
+anhydrous conditions,,no-equivalent,No WRB diagnostic for anhydrous conditions (Yermic concerns surface features).,KST2022 p.33; WRB2022 p.151,diagnostic,definition_comparison
+cryic STR,,no-equivalent,FALSE FRIEND: KST cryic STR = no permafrost; WRB Cryic = cryic horizon (permafrost). WRB has no temperature regimes.,KST2022 p.49; WRB2022 p.131,diagnostic,definition_comparison
+gelic STR,Gelic,lossy,KST gelic STR = MAST threshold at 50 cm; WRB Gelic = layer <0 °C >=2 yr within 200 cm not meeting Cryic.,KST2022 p.49; WRB2022 p.135,diagnostic,definition_comparison
+Gelisols,Cryosols,narrower,"Published: Cryosols 'similar to Gelisols'; Histosols key before Cryosols in WRB while Gelisols key first in ST, so organic permafrost soils are Cryic Histosols and some Gelisols are WRB Leptosols.","GAL2024 p.5-6; KST2022 p.67; WRB2022 p.95, p.98",taxon,published
+Histels,Cryic Histosols,lossy,Published at reference-group level; differing organic-material definitions (12 vs 20% OC) and thickness rules make it lossy.,GAL2024 p.6; GLI2024 p.10,taxon,published
+Turbels,Turbic Cryosols,lossy,Own mapping. Turbic also covers alteration above a seasonally frozen layer; turbic organic soils may be Turbic (supplementary) Histosols.,"KST2022 p.189; WRB2022 p.98, p.150, p.95",taxon,own
+Turbels,Leptosols,lossy,Published (partial inclusion of Leptosols into Turbels): permafrost in rock does not make a cryic horizon.,GAL2024 p.6,taxon,published
+Orthels,Cryosols (not Turbic),lossy,Own mapping.,KST2022 p.189; WRB2022 p.98,taxon,own
+Folistels,Cryic Folic Histosols,lossy,Own mapping (no published great-group correlation opened). KST <30 CUMULATIVE days saturation vs WRB folic horizon <30 CONSECUTIVE days.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Glacistels,Cryic Histosols,lossy,Own mapping (no published great-group correlation opened). Glacic is not a Histosol qualifier in WRB; Histosols criterion 2 (organic >=10 cm directly over ice) may apply.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Fibristels,Cryic Fibric Histosols,lossy,Own mapping (no published great-group correlation opened). Fibric definitions and dominance rules differ.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Hemistels,Cryic Hemic Histosols,lossy,Own mapping (no published great-group correlation opened). Hemic definitions and dominance rules differ.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Sapristels,Cryic Sapric Histosols,lossy,Own mapping (no published great-group correlation opened). KST residual class (Other Histels); WRB Sapric is defined positively.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Historthels,Histic Cryosols,lossy,Own mapping (no published great-group correlation opened). Histic epipedon (>=20 cm) vs histic horizon (>=10 cm); thick organic covers key out as Histosols in WRB.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Aquorthels,Reductaquic Cryosols,lossy,Own mapping (no published great-group correlation opened). Or Oxyaquic Cryosols; KST uses redox depletions + aquic conditions.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Anhyorthels,Cryosols,lossy,Own mapping (no published great-group correlation opened). No WRB qualifier for anhydrous conditions.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Mollorthels,Mollic Cryosols,lossy,Own mapping (no published great-group correlation opened). Mollic epipedon vs mollic horizon (not compared here).,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Umbrorthels,Umbric Cryosols,lossy,Own mapping (no published great-group correlation opened). Umbric epipedon vs umbric horizon (not compared here).,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Argiorthels,Luvic Cryosols,lossy,Own mapping (no published great-group correlation opened). Or Alic Cryosols; argillic vs argic horizon (not compared here).,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Psammorthels,Cryosols (Arenic),lossy,Own mapping (no published great-group correlation opened). Arenic is supplementary; texture class sets differ.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Haplorthels,Haplic Cryosols,lossy,Own mapping (no published great-group correlation opened). Haplic = no other principal qualifier applies.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Histoturbels,Turbic Histic Cryosols,lossy,Own mapping (no published great-group correlation opened). Or Turbic Histosols when WRB Histosol thickness is met.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Aquiturbels,Turbic Reductaquic Cryosols,lossy,Own mapping (no published great-group correlation opened). Or Turbic Oxyaquic Cryosols.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Anhyturbels,Turbic Cryosols,lossy,Own mapping (no published great-group correlation opened). No WRB qualifier for anhydrous conditions.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Molliturbels,Turbic Mollic Cryosols,lossy,Own mapping (no published great-group correlation opened). ,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Umbriturbels,Turbic Umbric Cryosols,lossy,Own mapping (no published great-group correlation opened). ,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Psammoturbels,Turbic Cryosols (Arenic),lossy,Own mapping (no published great-group correlation opened). Arenic is supplementary.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Haploturbels,Turbic Cryosols,lossy,Own mapping (no published great-group correlation opened). Haplic cannot be combined with Turbic.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Cryofibrists,Fibric Histosols (not Cryic),lossy,Own mapping (no published great-group correlation opened). Cold Histosols WITHOUT permafrost; the Cryo- prefix must not be mapped to WRB Cryic.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Cryofolists,Folic Histosols (not Cryic),lossy,Own mapping (no published great-group correlation opened). As above.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Cryohemists,Hemic Histosols (not Cryic),lossy,Own mapping (no published great-group correlation opened). As above.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own
+Cryosaprists,Sapric Histosols (not Cryic),lossy,Own mapping (no published great-group correlation opened). As above.,"KST2022 ch.9-10; WRB2022 p.95, p.98, ch.5",taxon,own

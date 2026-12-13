@@ -1,0 +1,37 @@
+scheme,source_term,target,relation,ref,notes
+field log,no visible ice,CS_NS,lossy,PJ1963 App. A log ('Frozen--no visible ice segregation'); SHUR2010 Fig. 5.8 captions ('porous cryostructure (no visible ice)'),SHUR2010 equates it with porous; may hide micro-cryostructures
+field log,NVI,CS_NS,lossy,common abbreviation of 'no visible ice' - NOT seen in an opened log (UNVERIFIED),
+field log,well bonded,CS_NS,lossy,PJ1963 Table II; AKDOT2007 Fig. 6-1,N-group qualifier; keep as bonding attribute
+field log,poorly bonded,CS_PS,lossy,PJ1963 Table II,
+field log,friable,CS_PS,lossy,PJ1963 Table II,
+field log,hairline ice lenses,CS_MICRO|CS_LEN,lossy,PJ1963 App. A log,thickness 'hairline' ~ VN
+field log,ice lenses,CS_LEN,lossy,PJ1963 Table II ('Ice Lenses'); AND2026 Table 1,
+field log,horizontal ice lenses,CS_LEN|CS_LAY,lossy,"PJ1963 App. A log ('1/4"" hor. ice lenses')",
+field log,ice crystals,CS_PRH,lossy,PJ1963 Table II; AND2026 Table 1,
+field log,ice coatings,CS_CR,exact,PJ1963 Table II; AKDOT2007 Fig. 6-1,
+field log,ice with soil inclusions,CS_SUS,lossy,PJ1963 Table I C,FORM_ICE_SOIL
+field log,massive ice,CS_MA,exact,AND2026 Table 1; HAR1988 p. 47,form FORM_TABULAR/FORM_MASSIVE_IRREG unknown
+field log,ice-rich,,no-equivalent,"FS2010 Table 4 ('ice-rich sediment' 25-50 % VIC, M&F 1994); STE2010",descriptive ice-content word; not a cryostructure
+field log,ice-poor,,no-equivalent,FS2010 Table 4 ('ice-poor sediment' <=25 % VIC),
+field log,excess ice,,no-equivalent,HAR1988 p. 45; PJ1963 Table II,quantity: ICQ_EIC
+field log,visible ice %,,no-equivalent,PJ1963 Table I B ('estimate volume of visible segregated ice ... as percentage of total sample volume'); AND2026 5.3,quantity: ICQ_VISIBLE
+field log,thawed,CTX_AL_U,lossy,PJ1963 App. A log ('THAWED'),"state at sampling, not necessarily the active layer"
+field log,frozen,,no-equivalent,PJ1963 App. A,state attribute
+field log,ALU,CTX_AL_U,exact,ADC_JAGO Table 1,
+field log,UFAL,CTX_AL_U,exact,ADC_JAGO Fig. 3 legend,
+field log,ALF,CTX_AL_F,exact,ADC_JAGO Table 1,
+field log,FAL,CTX_AL_F,exact,ADC_JAGO Figs 2-3 legend,
+field log,TL,CTX_TL,exact,ADC_JAGO Figs 2-3 legend,
+field log,IL,CTX_IL,exact,ADC_JAGO Figs 2-3 legend ('ice-rich intermediate layer'),
+field log,IL-PD,CTX_IL,narrower,ADC_JAGO Table 1,suffix PD undefined in the documents read
+field log,IL-WD,CTX_IL,narrower,ADC_JAGO Table 1,suffix WD undefined in the documents read
+field log,ALF-TL,CTX_AL_F|CTX_TL,lossy,ADC_JAGO Table 1,transitional unit
+field log,TL-IL,CTX_TZ,lossy,ADC_JAGO CSV 'TL-IL s+p',
+field log,IW,GEN_WEDGE,exact,ADC_JAGO Figs 2-3 legend ('IW - ice wedge'),"material MAT_ICE, form FORM_WEDGE"
+field log,Belt @48,CS_BLT,exact,ADC_JAGO Table 1 notes,
+field log,M+P silt / P+M silt,HS_FAM_ORGMIN,lossy,ADC_JAGO Table 1 (mineral + peat),order presumably = dominance
+field log,s+p,HS_FAM_ORGMIN,lossy,ADC_JAGO CSV layer field,UNVERIFIED reading: silt + peat
+field log,Pt,HS_FAM_PEAT,exact,PJ1963 App. A log (USCS group Pt),
+field log,porous visible,CS_MPRH,lossy,STE2010 Table 1; SHUR2010 Fig. 3.3 ('micro-porphyritic (porous visible)'),
+field log,porous invisible,CS_PS,exact,STE2010 Table 1,
+field log,belt-like,CS_BLT,exact,STE2010 Table 1 ('Layered/belt-like structure'),

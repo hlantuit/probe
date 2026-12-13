@@ -1,0 +1,34 @@
+mixs_field,mixs_slot_uri,envo_id,envo_label,use_for,verified,ancestor_check
+env_broad_scale,MIXS:0000012,ENVO:01000180,tundra biome,lowland Arctic tundra sites,yes,"OLS4 hierarchicalAncestors include: biome, environmental system, astronomical body part"
+env_broad_scale,MIXS:0000012,ENVO:01001505,alpine tundra biome,mountain permafrost above tree line,yes,"OLS4 hierarchicalAncestors include: biome, environmental system, astronomical body part"
+env_broad_scale,MIXS:0000012,ENVO:01000186,polar desert biome,high-Arctic polar desert sites,yes,"OLS4 hierarchicalAncestors include: biome, environmental system, astronomical body part"
+env_broad_scale,MIXS:0000012,ENVO:01000250,subpolar coniferous forest biome,boreal forest / taiga permafrost sites,yes,"OLS4 hierarchicalAncestors include: biome, environmental system, astronomical body part"
+env_broad_scale,MIXS:0000012,ENVO:01000339,polar biome,fallback when tundra vs polar desert is not known,yes,"OLS4 hierarchicalAncestors include: biome, environmental system, astronomical body part"
+env_local_scale,MIXS:0000013,ENVO:04000009,active permafrost layer,samples from the active layer above permafrost,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:01001610,active layer in a cryosphere,alternative for active layer where permafrost is not confirmed,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:03600068,ice wedge,ice-wedge and ice-wedge-host samples,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:01000279,ice lens,segregated-ice lens context,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:03000085,thermokarst,thermokarst-affected terrain,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:03000084,thermokarst depression,drained/undrained thermokarst basins (alas),yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:03000082,thermokarst lake,sub-lake (talik) cores,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:00000413,pingo,pingo cores / exposures,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:00000489,palsa,palsa / peat-plateau samples,yes,"OLS4 hierarchicalAncestors include: environmental system, astronomical body part"
+env_local_scale,MIXS:0000013,ENVO:00000187,tundra mire,tundra peatland samples,yes,OLS4 hierarchicalAncestors include: environmental system
+env_local_scale,MIXS:0000013,ENVO:00000044,peatland,peatland samples (non-tundra),yes,OLS4 hierarchicalAncestors include: environmental system
+env_local_scale,MIXS:0000013,ENVO:00000088,sea cliff,coastal bluff exposures,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:00000143,river bank,river-bank exposures (e.g. Yedoma river cliffs),yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:00000020,lake,lake / lagoon cores,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_local_scale,MIXS:0000013,ENVO:01001524,frozen land,generic frozen ground context,yes,OLS4 hierarchicalAncestors include: astronomical body part
+env_medium,MIXS:0000014,ENVO:00000134,permafrost,bulk frozen permafrost samples,yes,OLS4 hierarchicalAncestors include: environmental material
+env_medium,MIXS:0000014,ENVO:01001614,ice-bearing permafrost,visibly ice-rich permafrost samples,yes,OLS4 hierarchicalAncestors include: environmental material
+env_medium,MIXS:0000014,ENVO:01001526,frozen soil,frozen soil (incl. seasonally frozen active layer),yes,"OLS4 hierarchicalAncestors include: environmental material, astronomical body part"
+env_medium,MIXS:0000014,ENVO:00002236,cryosol,Cryosol soil horizons,yes,"OLS4 hierarchicalAncestors include: environmental material, astronomical body part"
+env_medium,MIXS:0000014,ENVO:00005774,peat soil,peat samples,yes,"OLS4 hierarchicalAncestors include: environmental material, astronomical body part"
+env_medium,MIXS:0000014,ENVO:00002243,histosol,organic soil horizons,yes,"OLS4 hierarchicalAncestors include: environmental material, astronomical body part"
+env_medium,MIXS:0000014,ENVO:00001998,soil,unfrozen mineral soil,yes,"OLS4 hierarchicalAncestors include: environmental material, astronomical body part"
+env_medium,MIXS:0000014,ENVO:00002007,sediment,unfrozen or thawed sediment,yes,OLS4 hierarchicalAncestors include: environmental material
+env_medium,MIXS:0000014,ENVO:00000546,lake sediment,lake / thermokarst-lake sediment,yes,OLS4 hierarchicalAncestors include: environmental material
+env_medium,MIXS:0000014,ENVO:01000277,water ice,"pure ice samples (wedge, massive, segregated ice)",yes,OLS4 hierarchicalAncestors include: environmental material
+env_medium,MIXS:0000014,ENVO:01001513,permafrost congelation ice,ice formed within permafrost,yes,OLS4 hierarchicalAncestors include: environmental material
+env_medium,MIXS:0000014,ENVO:01000722,meltwater,meltwater of ice samples,yes,OLS4 hierarchicalAncestors include: environmental material
+env_medium,MIXS:0000014,ENVO:03600009,interstitial water,pore water,yes,OLS4 hierarchicalAncestors include: environmental material

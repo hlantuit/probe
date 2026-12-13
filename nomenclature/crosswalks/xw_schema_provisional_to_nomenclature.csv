@@ -1,0 +1,89 @@
+slot_name,provisional_code,provisional_label,nomenclature_code,relation,note
+material_type,ice,ground ice (any genetic type),MAT_ICE,exact,
+material_type,meltwater,meltwater of a thawed ice sample,MAT_WATER_MELT,exact,
+material_type,pore_water,pore water extracted from frozen sediment,MAT_WATER_PORE,exact,
+material_type,bulk_frozen_sediment,frozen sediment with its ice (bulk core material),MAT_CORE,exact,
+material_type,sediment,mineral sediment / soil,MAT_SED,exact,
+material_type,peat,peat / organic soil,MAT_ORG,exact,
+material_type,plant_macrofossil,plant macro remains (dated fraction),MAT_REMAINS,narrower,"MAT_REMAINS also covers wood, bone, insects"
+material_type,surface_water,surface water,MAT_WATER_REF,narrower,
+ice_type,ice_wedge,wedge ice,GEN_WEDGE,exact,
+ice_type,massive_ice,massive ice (genesis unspecified),FORM_MASSIVE,exact,
+ice_type,buried_glacier_ice,buried (basal) glacier ice - genetic interpretation,GEN_BUR_GLAC,exact,
+ice_type,buried_lake_ice,buried lake ice - genetic interpretation,GEN_BUR_LAKE,exact,
+ice_type,segregated_ice,segregated / intrasedimental ice,GEN_SEG,lossy,provisional label 'segregated / intrasedimental ice' merges two genetic classes: GEN_SEG and GEN_SEGINTR
+ice_type,intrasedimental_ice,intrasedimental ice (as used by Fritz et al. 2011),GEN_SEGINTR,exact,
+sampling_feature_type,core,core / borehole with recovered core,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_feature_type,borehole,borehole log (engineering),,,see vocab/measurement/ (helper) mapping for this slot
+sampling_feature_type,exposure,natural exposure / cliff section,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_feature_type,thaw_slump_headwall,retrogressive thaw slump headwall exposure,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_feature_type,transect_horizontal,horizontal sampling transect (e.g. across an ice wedge),,,see vocab/measurement/ (helper) mapping for this slot
+sampling_feature_type,transect_vertical,vertical sampling transect,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_feature_type,ice_body,an ice wedge or massive-ice body sampled as a unit,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_feature_type,grab_locality,locality of grab samples without further structure,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_feature_type,pit,soil pit / active-layer pit,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_feature_type,literature_site_record,site known only from a compilation or paper,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,rotary_core_drill,rotary core drilling,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,hand_ice_drill,hand ice drill / ice screw,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,chain_saw,chain saw,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,hand_sampling,sampling by hand (knife / axe / hammer),,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,sipre_corer,SIPRE corer,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,soil_sampling_ring,soil sampling ring (fixed volume),,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,hole_saw_subsampling,laboratory hole-saw subsampling of a core,,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,grab_engineering,grab sample from drill cuttings (disturbed),,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,crrel_core,CRREL core barrel (undisturbed),,,see vocab/measurement/ (helper) mapping for this slot
+sampling_device,unknown,not stated,,,see vocab/measurement/ (helper) mapping for this slot
+location_accuracy,gps_survey,GPS / GNSS position stated <= 10 m,,,see vocab/measurement/ (helper) mapping for this slot
+location_accuracy,gps_handheld,handheld GPS (unspecified accuracy),,,see vocab/measurement/ (helper) mapping for this slot
+location_accuracy,map_derived,read from a map,,,see vocab/measurement/ (helper) mapping for this slot
+location_accuracy,rounded_coordinates,coordinates rounded to few decimals in the source,,,see vocab/measurement/ (helper) mapping for this slot
+location_accuracy,place_name_only,only a place name / description,,,see vocab/measurement/ (helper) mapping for this slot
+licence,CC-BY-3.0,Creative Commons Attribution 3.0,,,see vocab/measurement/ (helper) mapping for this slot
+licence,CC-BY-4.0,Creative Commons Attribution 4.0,,,see vocab/measurement/ (helper) mapping for this slot
+licence,GSC-EUA-2009,Geological Survey of Canada end-user agreement (2009 CD-ROM),,,see vocab/measurement/ (helper) mapping for this slot
+licence,publisher_copyright,journal article under publisher copyright (facts extracted),,,see vocab/measurement/ (helper) mapping for this slot
+variable,d18O_water,delta 18O of water/ice,,,see vocab/measurement/ (helper) mapping for this slot
+variable,dD_water,delta D of water/ice,,,see vocab/measurement/ (helper) mapping for this slot
+variable,d_excess,deuterium excess,,,see vocab/measurement/ (helper) mapping for this slot
+variable,dD_d18O_slope,slope of dD vs d18O regression,,,see vocab/measurement/ (helper) mapping for this slot
+variable,dD_d18O_intercept,intercept of dD vs d18O regression,,,see vocab/measurement/ (helper) mapping for this slot
+variable,dD_d18O_r2,R2 of dD vs d18O regression,,,see vocab/measurement/ (helper) mapping for this slot
+variable,ec_water,electrical conductivity of water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,ph_water,pH of water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,doc_water,dissolved organic carbon,,,see vocab/measurement/ (helper) mapping for this slot
+variable,dic_water,dissolved inorganic carbon,,,see vocab/measurement/ (helper) mapping for this slot
+variable,chloride_water,Cl- in water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,sulfate_water,SO4 2- in water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,nitrate_water,NO3- in water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,bicarbonate_water,HCO3- in water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,calcium_water,Ca2+ in water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,potassium_water,K+ in water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,magnesium_water,Mg2+ in water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,sodium_water,Na+ in water,,,see vocab/measurement/ (helper) mapping for this slot
+variable,toc_mass_fraction,total organic carbon of solids,,,see vocab/measurement/ (helper) mapping for this slot
+variable,tn_mass_fraction,total nitrogen of solids,,,see vocab/measurement/ (helper) mapping for this slot
+variable,tc_mass_fraction,total carbon of solids,,,see vocab/measurement/ (helper) mapping for this slot
+variable,tic_mass_fraction,total inorganic carbon of solids,,,see vocab/measurement/ (helper) mapping for this slot
+variable,ts_mass_fraction,total sulfur of solids,,,see vocab/measurement/ (helper) mapping for this slot
+variable,c_n_ratio,TOC/TN mass ratio,,,see vocab/measurement/ (helper) mapping for this slot
+variable,d13C_org,delta 13C of organic carbon,,,see vocab/measurement/ (helper) mapping for this slot
+variable,hydrogen_index,Rock-Eval hydrogen index,,,see vocab/measurement/ (helper) mapping for this slot
+variable,oxygen_index,Rock-Eval oxygen index,,,see vocab/measurement/ (helper) mapping for this slot
+variable,dry_bulk_density,dry bulk density,,,see vocab/measurement/ (helper) mapping for this slot
+variable,magnetic_susceptibility_vol,volume magnetic susceptibility,,,see vocab/measurement/ (helper) mapping for this slot
+variable,water_content_dry_basis_as_labelled,"water content labelled 'dry mass' by the source (basis questionable, see qc)",,,see vocab/measurement/ (helper) mapping for this slot
+variable,gravimetric_water_content_dry_basis,gravimetric moisture content (% of dry mass),,,see vocab/measurement/ (helper) mapping for this slot
+variable,volumetric_water_content,volumetric water content (% of volume),,,see vocab/measurement/ (helper) mapping for this slot
+variable,water_mass_per_volume,water mass per sample volume,,,see vocab/measurement/ (helper) mapping for this slot
+variable,visible_ice_volume_fraction,visible ice estimated by volume,,,see vocab/measurement/ (helper) mapping for this slot
+variable,porewater_salinity,pore-water salinity,,,see vocab/measurement/ (helper) mapping for this slot
+variable,liquid_limit,Atterberg liquid limit,,,see vocab/measurement/ (helper) mapping for this slot
+variable,plastic_limit,Atterberg plastic limit,,,see vocab/measurement/ (helper) mapping for this slot
+variable,mercury_total_solid,total mercury in solids,,,see vocab/measurement/ (helper) mapping for this slot
+variable,c14_age_conventional,conventional radiocarbon age,,,see vocab/measurement/ (helper) mapping for this slot
+variable,grain_size_mean,mean grain size,,,see vocab/measurement/ (helper) mapping for this slot
+variable,sample_count,number of samples summarised,,,see vocab/measurement/ (helper) mapping for this slot
+variable,pollen_concentration,total pollen concentration,,,see vocab/measurement/ (helper) mapping for this slot
+location_accuracy,precise_method_unstated,"coordinates given with >=4 decimals, positioning method not stated",,,see vocab/measurement/ (helper) mapping for this slot
+licence,OGL-Canada,Open Government Licence - Canada,,,see vocab/measurement/ (helper) mapping for this slot
+variable,bulk_density_unspecified,"bulk density, wet/dry basis not stated by the source",,,see vocab/measurement/ (helper) mapping for this slot

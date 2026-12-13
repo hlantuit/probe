@@ -1,0 +1,55 @@
+scheme,source_term,source_limits,target,relation,ref,notes
+Wentworth (modified),clay,<0.004 mm,PS_CLAY_F|PS_CLAY_C|PS_SILT_F,lossy,FB2012 p. 2-45,USDA clay limit is 0.002 mm
+Wentworth (modified),silt,0.004-0.0625 mm,PS_SILT_F|PS_SILT_C|PS_SAND_VF,lossy,FB2012 p. 2-45,USDA silt/sand limit 0.05 mm
+Wentworth (modified),very fine sand,0.0625-0.125 mm,PS_SAND_VF|PS_SAND_F,lossy,FB2012 p. 2-45; WENT_HAW,
+Wentworth (modified),fine sand,0.125-0.25 mm,PS_SAND_F,narrower,FB2012 p. 2-45,USDA fine sand 0.1-0.25
+Wentworth (modified),medium sand,0.25-0.5 mm,PS_SAND_M,exact,FB2012 p. 2-45,
+Wentworth (modified),coarse sand,0.5-1 mm,PS_SAND_C,exact,FB2012 p. 2-45,
+Wentworth (modified),very coarse sand,1-2 mm,PS_SAND_VC,exact,FB2012 p. 2-45,
+Wentworth (modified),granule (pebble <4 mm),2-4 mm,PS_GRAVEL_F,narrower,FB2012 p. 2-45; WENT_HAW,
+Wentworth (modified),pebble,4-64 mm,PS_GRAVEL_F|PS_GRAVEL_M|PS_GRAVEL_C,lossy,FB2012 p. 2-45,
+Wentworth (modified),cobble,64-256 mm,PS_GRAVEL_C|PS_COBBLE|PS_STONE,lossy,FB2012 p. 2-45,
+Wentworth (modified),boulder,>256 mm,PS_STONE|PS_BOULDER,lossy,FB2012 p. 2-45,
+Wentworth,mud,<0.0625 mm,PS_CLAY_F|PS_CLAY_C|PS_SILT_F|PS_SILT_C|PS_SAND_VF,lossy,WENT_HAW ('Mud' = silt + clay),Murton & French 'mud'
+International (ISSS),clay,<0.002 mm,PS_CLAY_F|PS_CLAY_C,exact,FB2012 p. 2-45,
+International (ISSS),silt,0.002-0.02 mm,PS_SILT_F,exact,FB2012 p. 2-45,
+International (ISSS),fine sand,0.02-0.2 mm,PS_SILT_C|PS_SAND_VF|PS_SAND_F,lossy,FB2012 p. 2-45,
+International (ISSS),coarse sand,0.2-2 mm,PS_SAND_F|PS_SAND_M|PS_SAND_C|PS_SAND_VC,lossy,FB2012 p. 2-45,
+FAO 2006,clay,<2 um,PS_CLAY_F|PS_CLAY_C,exact,FAO2006 Fig. 4,
+FAO 2006,"silt (fine 2-20, coarse 20-63 um)",2-63 um,PS_SILT_F|PS_SILT_C|PS_SAND_VF,lossy,FAO2006 Fig. 4,63 vs 50 um sand/silt limit
+FAO 2006,sand (very fine 63-125 ... very coarse 1250-2000 um),63-2000 um,PS_SAND_VF|PS_SAND_F|PS_SAND_M|PS_SAND_C|PS_SAND_VC,lossy,FAO2006 Fig. 4,FAO sand sub-limits 125/200/630/1250 um differ from USDA 100/250/500/1000
+FAO 2006,"textural classes S, LS, SL, L, SiL, Si, SCL, CL, SiCL, SC, SiC, C",,HS_TX_*,lossy,FAO2006 Fig. 4,same names as USDA but on the 63-um system; HC (heavy clay) has no USDA class -> HS_TX_C (broader)
+USCS,fines (silt or clay),<0.074 mm (No. 200),PS_CLAY_F|PS_CLAY_C|PS_SILT_F|PS_SILT_C|PS_SAND_VF,lossy,FB2012 p. 2-45,
+USCS,fine sand,0.074-0.42 mm,PS_SAND_VF|PS_SAND_F|PS_SAND_M,lossy,FB2012 p. 2-45,
+USCS,medium sand,0.42-2 mm,PS_SAND_M|PS_SAND_C|PS_SAND_VC,lossy,FB2012 p. 2-45,
+USCS,coarse sand,2-4.8 mm,PS_GRAVEL_F,lossy,FB2012 p. 2-45,USCS coarse sand is USDA fine gravel
+USCS,"gravel (fine 4.8-19, coarse 19-76 mm)",4.8-76 mm,PS_GRAVEL_F|PS_GRAVEL_M|PS_GRAVEL_C,lossy,FB2012 p. 2-45,
+USCS,GW / GP / GM / GC / GW-GM ...,gravels,HS_FAM_GRAVEL,lossy,"FM5472 App. B; GOST25100_2020 Tables Е.2, Е.4",
+USCS,SW / SP,clean sands,HS_FAM_SAND,lossy,FM5472 App. B,texture S/LS
+USCS,SM / SC / SW-SM ...,silty/clayey sands,HS_FAM_SAND|HS_FAM_LOAM,lossy,FM5472 App. B,
+USCS,ML,"silt, low plasticity",HS_FAM_SILT,lossy,"FM5472 App. B; GOST25100_2020 Table Е.5 (ML ~ 'супесь', 'суглинок легкий')","plasticity-based, not grain-size based"
+USCS,MH,elastic silt,HS_FAM_SILT|HS_FAM_CLAY,lossy,GOST25100_2020 Table Е.5,
+USCS,CL / CL-ML,lean clay / silty clay,HS_FAM_LOAM|HS_FAM_CLAY|HS_FAM_SILT,lossy,GOST25100_2020 Table Е.5,
+USCS,CH,fat clay,HS_FAM_CLAY,lossy,GOST25100_2020 Table Е.5,
+USCS,OL / OH,organic silt/clay (organic matter >=5 %),HS_MIN_ORGRICH,lossy,GOST25100_2020 Е.3.5,USDA organic needs >=12 % OC
+USCS,Pt,peat (>50 % undecomposed organic matter),HS_FAM_PEAT,lossy,GOST25100_2020 Е.3.5; PJ1963 App. A,
+GOST 25100-2020,валунный (глыбовый) грунт / boulder soil,>200 mm particles >50 %,HS_FAM_GRAVEL,lossy,GOST25100_2020 Table Б.7,
+GOST 25100-2020,галечниковый (щебенистый) / pebble (gravel-crushed) soil,>10 mm particles >50 %,HS_FAM_GRAVEL,lossy,GOST25100_2020 Table Б.7,
+GOST 25100-2020,гравийный (дресвяный) / gravel (grus) soil,>2 mm particles >50 %,HS_FAM_GRAVEL,lossy,GOST25100_2020 Table Б.7,
+GOST 25100-2020,песок гравелистый / gravelly sand,>2 mm particles >25 %,HS_FAM_SAND|HS_FAM_GRAVEL,lossy,GOST25100_2020 Table Б.7,
+GOST 25100-2020,песок крупный / coarse sand,>0.5 mm particles >50 %,HS_TX_S|HS_TX_COS,lossy,GOST25100_2020 Table Б.7,
+GOST 25100-2020,песок средней крупности / medium sand,>0.25 mm particles >50 %,HS_TX_S,lossy,GOST25100_2020 Table Б.7,
+GOST 25100-2020,песок мелкий / fine sand,>0.10 mm particles >=75 %,HS_TX_S|HS_TX_FS,lossy,GOST25100_2020 Table Б.7,
+GOST 25100-2020,песок пылеватый / silty sand,>0.10 mm particles <75 %,HS_TX_S|HS_TX_LS|HS_TX_VFS|HS_TX_LVFS,lossy,GOST25100_2020 Table Б.7; Table Е.4 (-> ML/SM),
+GOST 25100-2020,супесь / sandy loam (Russian),0.01 <= Ip <= 0.07,HS_FAM_LOAM|HS_FAM_SILT|HS_FAM_SAND,lossy,"GOST25100_2020 Table Б.13; Table Е.5 (-> CL, CL-ML, ML)",plasticity-based: NOT the USDA 'sandy loam'
+GOST 25100-2020,супесь песчанистая / sandy supes',"Ip 0.01-0.07, sand >=50 %",HS_TX_SL|HS_TX_LS,lossy,GOST25100_2020 Table Б.14,
+GOST 25100-2020,супесь пылеватая / silty supes',"Ip 0.01-0.07, sand <50 %",HS_TX_SIL|HS_TX_L|HS_TX_SI,lossy,GOST25100_2020 Table Б.14,frequent Yedoma host
+GOST 25100-2020,"суглинок / loam (Russian, 'suglinok')",0.07 < Ip <= 0.17,HS_FAM_LOAM|HS_FAM_SILT|HS_FAM_CLAY,lossy,"GOST25100_2020 Table Б.13; Table Е.5 (-> CL, CH, ML, MH)",
+GOST 25100-2020,суглинок легкий/тяжелый пылеватый / light/heavy silty suglinok,"Ip 0.07-0.12 / 0.12-0.17, sand <40 %",HS_TX_SIL|HS_TX_SICL,lossy,GOST25100_2020 Table Б.14,
+GOST 25100-2020,суглинок легкий/тяжелый песчанистый / sandy suglinok,"Ip 0.07-0.17, sand >=40 %",HS_TX_L|HS_TX_SCL|HS_TX_CL,lossy,GOST25100_2020 Table Б.14,
+GOST 25100-2020,глина / clay,Ip > 0.17,HS_FAM_CLAY,lossy,"GOST25100_2020 Table Б.13; Table Е.5 (-> CH, CL, MH)",
+GOST 25100-2020,торф / peat,Ir >= 0.50,HS_FAM_PEAT,lossy,GOST25100_2020 Table Б.19,KST organic soil material starts at 12 % OC
+GOST 25100-2020,сильнозаторфованный / strongly peaty,0.40 < Ir < 0.50,HS_FAM_ORGMIN|HS_ORG,lossy,GOST25100_2020 Table Б.19,
+GOST 25100-2020,среднезаторфованный / medium peaty,0.25 < Ir <= 0.40,HS_FAM_ORGMIN,lossy,GOST25100_2020 Table Б.19,
+GOST 25100-2020,слабозаторфованный / slightly peaty,0.10 < Ir <= 0.25,HS_FAM_ORGMIN,lossy,GOST25100_2020 Table Б.19,
+GOST 25100-2020,с примесью органического вещества / with organic admixture,Ir <= 0.10,HS_MIN_ORGRICH,lossy,GOST25100_2020 Table Б.19,

@@ -1,0 +1,44 @@
+provisional_code,provisional_label,provisional_unit,provisional_family,variable_code,family,canonical_unit,match,note
+d18O_water,delta 18O of water/ice,permil_VSMOW,water_chemistry_isotopes,d18o_water,HYD,[ppth],exact,
+dD_water,delta D of water/ice,permil_VSMOW,water_chemistry_isotopes,d2h_water,HYD,[ppth],exact,
+d_excess,deuterium excess,permil,water_chemistry_isotopes,d_excess,HYD,[ppth],exact,
+dD_d18O_slope,slope of dD vs d18O regression,dimensionless,water_chemistry_isotopes,,,,none,"statistic over a set of samples; belongs to aggregate-level results, not a sample variable"
+dD_d18O_intercept,intercept of dD vs d18O regression,permil,water_chemistry_isotopes,,,,none,as dD_d18O_slope
+dD_d18O_r2,R2 of dD vs d18O regression,dimensionless,water_chemistry_isotopes,,,,none,as dD_d18O_slope
+ec_water,electrical conductivity of water,uS_per_cm,water_chemistry_isotopes,electrical_conductivity_water,HYD,uS/cm,exact,
+ph_water,pH of water,pH,water_chemistry_isotopes,ph_water,HYD,[pH],exact,
+doc_water,dissolved organic carbon,mg_per_L,organic_carbon,doc_concentration,OM,mg/L,broader,ours also covers leachates; matrix comes from sample.material_type_code
+dic_water,dissolved inorganic carbon,mg_per_L,water_chemistry_isotopes,dic,HYD,mg/L,exact,
+chloride_water,Cl- in water,mg_per_L,water_chemistry_isotopes,cl,HYD,mg/L,exact,
+sulfate_water,SO4 2- in water,mg_per_L,water_chemistry_isotopes,so4,HYD,mg/L,exact,
+nitrate_water,NO3- in water,mg_per_L,water_chemistry_isotopes,no3,HYD,mg/L,exact,
+bicarbonate_water,HCO3- in water,mg_per_L,water_chemistry_isotopes,hco3,HYD,mg/L,exact,
+calcium_water,Ca2+ in water,mg_per_L,water_chemistry_isotopes,ca,HYD,mg/L,exact,
+potassium_water,K+ in water,mg_per_L,water_chemistry_isotopes,k,HYD,mg/L,exact,
+magnesium_water,Mg2+ in water,mg_per_L,water_chemistry_isotopes,mg,HYD,mg/L,exact,
+sodium_water,Na+ in water,mg_per_L,water_chemistry_isotopes,na,HYD,mg/L,exact,
+toc_mass_fraction,total organic carbon of solids,percent,organic_carbon,total_organic_carbon,OM,%,exact,
+tn_mass_fraction,total nitrogen of solids,percent,organic_carbon,total_nitrogen,OM,%,exact,
+tc_mass_fraction,total carbon of solids,percent,organic_carbon,total_carbon,OM,%,exact,
+tic_mass_fraction,total inorganic carbon of solids,percent,organic_carbon,total_inorganic_carbon,OM,%,exact,
+ts_mass_fraction,total sulfur of solids,percent,sediment,total_sulfur,SED,%,exact,
+c_n_ratio,TOC/TN mass ratio,dimensionless,organic_carbon,toc_tn_ratio_mass,OM,1,exact,both are TOC/TN by mass
+d13C_org,delta 13C of organic carbon,permil_VPDB,organic_carbon,d13c_toc,OM,[ppth],exact,
+hydrogen_index,Rock-Eval hydrogen index,mg_per_g,organic_carbon,hydrogen_index,OM,mg/g,exact,
+oxygen_index,Rock-Eval oxygen index,mg_per_g,organic_carbon,oxygen_index,OM,mg/g,exact,
+dry_bulk_density,dry bulk density,g_per_cm3,sediment,dry_bulk_density,SED,g/cm3,exact,
+magnetic_susceptibility_vol,volume magnetic susceptibility,1e-6_SI,sediment,magnetic_susceptibility_volume,SED,10*-6,exact,
+water_content_dry_basis_as_labelled,"water content labelled 'dry mass' by the source (basis questionable, see qc)",percent,cryostratigraphy,water_content_gravimetric_dry,GEOTECH,%,lossy,source label says dry basis but basis is questionable; keep the schema's qc flag
+gravimetric_water_content_dry_basis,gravimetric moisture content (% of dry mass),percent,cryostratigraphy,water_content_gravimetric_dry,GEOTECH,%,exact,
+volumetric_water_content,volumetric water content (% of volume),percent,cryostratigraphy,water_content_volumetric,GEOTECH,%,exact,
+water_mass_per_volume,water mass per sample volume,g_per_cm3,cryostratigraphy,,,,none,no equivalent here; derivable from water content x bulk density - PI to decide
+visible_ice_volume_fraction,visible ice estimated by volume,percent,cryostratigraphy,visible_ice_content,CRYO,%,exact,
+porewater_salinity,pore-water salinity,g_per_kg,geotechnical_thermal,salinity,GEOTECH,[ppth],broader,"ours also covers salinity of sample melt; provisional unit g/kg, ours [ppth]"
+liquid_limit,Atterberg liquid limit,percent,geotechnical_thermal,liquid_limit,GEOTECH,%,exact,
+plastic_limit,Atterberg plastic limit,percent,geotechnical_thermal,plastic_limit,GEOTECH,%,exact,
+mercury_total_solid,total mercury in solids,ng_per_g,contaminants,hg_total,CONTAM,ug/kg,exact,ng/g = ug/kg
+c14_age_conventional,conventional radiocarbon age,yr_BP,geochronology,radiocarbon_age,GEOCHRON,a,exact,
+grain_size_mean,mean grain size,um,sediment,grain_size_mean,SED,um,exact,
+sample_count,number of samples summarised,count,meta,,,,none,"metadata of an aggregate, not a measurement"
+pollen_concentration,total pollen concentration,count_per_cm3,palaeoecology,pollen_concentration,PALEO,/cm3,exact,
+bulk_density_unspecified,"bulk density, wet/dry basis not stated by the source",g_per_cm3,sediment,bulk_density_unspecified,SED,g/cm3,exact,

@@ -1,0 +1,14 @@
+code,label,fair_sample_type,relation_to_fair_sample_type,fair_site_type,relation_to_fair_site_type,oms_sample_type_by_geometry,oms_common_name_example,provisional_code,provisional_to_ours,pangaea_event_methods
+core,Core,Core,exact,,,Curve Sample,Borehole,core,exact,PANGAEA event METHOD/DEVICE 'Core' [CORE] (method10902; 12 datasets in methods harvest)
+composite_core,Composite core,Core,narrower,,,Curve Sample,Borehole,,,PANGAEA event METHOD/DEVICE 'Composite Core' [COMPCORE] (method10895; 138 datasets in methods harvest)
+borehole,Borehole (no curated core),Bore Hole,exact,,,Curve Sample,Borehole,borehole,exact,
+exposure,Natural exposure,Terrestrial Section,narrower,,,Surface Sample,Section,exposure,exact,PANGAEA event METHOD/DEVICE 'Exposure' [EXPO] (method11839; 11 datasets in methods harvest); PANGAEA event METHOD/DEVICE 'Outcrop sample' [OUTCROP] (method11405; 51 datasets in methods harvest)
+outcrop_face,Outcrop face,Terrestrial Section,narrower,,,Surface Sample,Section,,,
+coastal_cliff_section,Coastal cliff section,Terrestrial Section,narrower,,,Surface Sample,Section,,,PANGAEA event METHOD/DEVICE 'Coastal section' [CSEC] (method10887; 5 datasets in methods harvest)
+thaw_slump_headwall,Thaw-slump headwall,Terrestrial Section,narrower,,,Surface Sample,Section,thaw_slump_headwall,exact,
+transect_vertical,Vertical sampling profile,,,Depth profile,exact,Curve Sample,Profile,transect_vertical,exact,PANGAEA event METHOD/DEVICE 'Geological profile sampling' [GEOPRO] (method11068; 25 datasets in methods harvest); PANGAEA event METHOD/DEVICE 'Profile sampling' [PROFILE] (method11483; 16 datasets in methods harvest)
+transect_horizontal,Horizontal sampling transect,,,Transect,narrower,Curve Sample,Traverse,transect_horizontal,exact,
+pit,Pit,,,Soil Pit,exact,Curve Sample,Profile,pit,exact,PANGAEA event METHOD/DEVICE 'Soil pit' [SPIT] (method11841; 18 datasets in methods harvest); PANGAEA event METHOD/DEVICE 'Digging pit' [DPIT] (method10950; 3 datasets in methods harvest); PANGAEA event METHOD/DEVICE 'Soil profile' [SOIL] (method11637; 28 datasets in methods harvest)
+ice_body,Ice body,Other,no-equivalent,,,Solid Sample,,ice_body,exact,
+grab_locality,Grab locality,Grab,lossy,,,Point Sample,Spot,grab_locality,exact,
+literature_site_record,Literature site record,Site,narrower,,,Point Sample,Station,literature_site_record,exact,

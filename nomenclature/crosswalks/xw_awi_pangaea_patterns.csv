@@ -1,0 +1,35 @@
+scheme,pattern,canonical_term,target,relation,notes
+AWI/PANGAEA usage,\blens-?like reticulated?\b|\blenslike retikulated\b,lens-like reticulated,CS_RT,lossy,Russian-style 'линзовидно-сетчатая'; lenses forming a net
+AWI/PANGAEA usage,\blens-?like\b(?! reticul),lens-like,CS_LEN,exact,
+AWI/PANGAEA usage,\bmicro ?lens|\bmicro-?lenticular|\bmicro lens-like,micro lenses / micro-lenticular,CS_MLEN,exact,
+AWI/PANGAEA usage,\bmacro ?lens|\bmacro-lenses,macro lenses,CS_LEN,lossy,AWI 'macro' = >1 mm? not defined in the dataset headers read
+AWI/PANGAEA usage,\bbanded\b|\bbands?\b|\bice band,banded / ice bands,CS_LAY|CS_BLT,lossy,'band' used for both repeated layers and isolated belts
+AWI/PANGAEA usage,\bbelts?\b|\bbelt-like\b,ice belts,CS_BLT,exact,
+AWI/PANGAEA usage,\bnet-?like\b|\blattice-?like\b|\bfine-?mesh\b,net-like / lattice-like / fine-mesh,CS_RT,lossy,
+AWI/PANGAEA usage,\breticulat|\bretikul|\breticular\b,reticulate(d),CS_RT,exact,
+AWI/PANGAEA usage,\bchaotic\b,chaotic,CS_RTCH,lossy,
+AWI/PANGAEA usage,\bbasal\b,basal,CS_SUS,narrower,Russian базальная
+AWI/PANGAEA usage,\bataxit,ataxitic,CS_SUS,exact,
+AWI/PANGAEA usage,\bsuspended\b,suspended,CS_SUS,exact,
+AWI/PANGAEA usage,\bporphyr,porphyritic,CS_PRH,exact,'macro-porphyritic' (914874) -> CS_PRH
+AWI/PANGAEA usage,\bstructureless\b.*non-?visible|\bnon-?visible\b|\bnot visible\b,structureless non-visible,CS_PS,exact,AWI 'structureless non-visible' = AND2026 porous
+AWI/PANGAEA usage,\bstructureless\b,structureless,CS_NS,lossy,visibility not stated
+AWI/PANGAEA usage,\bmassive\b(?! ice),massive (cryotexture),CS_NS,lossy,Russian-style 'massive' = pore ice; NOT massive ice
+AWI/PANGAEA usage,\bmassive ice\b|\btabular massive,massive ice,CS_MA,exact,form FORM_TABULAR if 'tabular'/'bed'
+AWI/PANGAEA usage,\bdistributed\b|\bpolozatik\b,distributed / polozatik,,no-equivalent,'polozatik' looks like a transliteration (полосатик? 'striped'); meaning UNVERIFIED
+AWI/PANGAEA usage,\bice wedge|\bIW\b|\bhIW\b|\bpIW\b|\bPSI\b,"ice wedge (IW, hIW, pIW, PSI)",GEN_WEDGE,exact,"hIW Holocene, pIW Late Pleistocene, PSI present growing syngenetic (dataset legends)"
+AWI/PANGAEA usage,\bsegregat,segregated ice / SIS,GEN_SEG,exact,'Segregated ice schlieren (SIS)'
+AWI/PANGAEA usage,\bpore ice\b|\(PI\),pore ice (PI),GEN_PORE,exact,
+AWI/PANGAEA usage,\bintrasedimental\b,intrasedimental ice,GEN_SEGINTR,exact,
+AWI/PANGAEA usage,\bsegregated-intrusive\b,segregated-intrusive ice,GEN_SEGINTR,exact,
+AWI/PANGAEA usage,\bbasal glacier ice\b,basal glacier ice,GEN_BUR_GLAC_BAS,exact,
+AWI/PANGAEA usage,\bburied lake ice\b,buried lake ice,GEN_BUR_LAKE,exact,
+AWI/PANGAEA usage,\baufeis\b|\bicing\b,aufeis / icing,GEN_BUR_ICING,lossy,modern icing = MAT_WATER_REF
+AWI/PANGAEA usage,\bice soil\b|\bice-soil\b,ice soil,FORM_ICE_SOIL,exact,
+AWI/PANGAEA usage,\babsolut,ice content 'absolute' (wt%),ICQ_GIC_WET,exact,STR2014: absolute ice content = related to the wet sample weight
+AWI/PANGAEA usage,\bgravimetric\b,ice content 'gravimetric' (wt%),ICQ_GIC_DRY,exact,PANGAEA comment: ratio of ice mass to dry sample mass (van Everdingen 1998)
+AWI/PANGAEA usage,\bvol ?%|\bvolumetric\b,ice content vol%,ICQ_VIC,exact,
+AWI/PANGAEA usage,\bvisual description\b,ice content by visual description,ICQ_VISIBLE,lossy,METHOD/DEVICE: Visual description
+AWI/PANGAEA usage,\bwet based\b,wet based,ICQ_GIC_WET,exact,dataset 859262
+AWI/PANGAEA usage,\bdry based\b,dry based,ICQ_GIC_DRY,exact,dataset 859262
+AWI/PANGAEA usage,\byedoma\b,Yedoma,CTX_U_YEDOMA,exact,IRYP v2 field_sites 'stratigrap' (442 of 442 records)
